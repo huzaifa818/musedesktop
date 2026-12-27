@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Iilwimi](README.md) · isiXhosa · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Eyona nkqubo ivulelekileyo inokuthatha indawo ye-OpenAI Skydive
-
 **IMuseDesktop ngumncedisi we-AI wasimahla we-macOS, Windows ne-Linux.** Mcele ngelizwi okanye ngokubhala ukuba avule ii-app, acofe amaqhosha aze achwetheze kwiifestile ezahlukeneyo. Sebenzisa i[Codex](#connections) ngeCodex okanye ukhethe i[Gemini Live](#connections). Ukuba awunayo i-intanethi, sebenzisa i[Ollama](#local) ne[Whisper](#local).
-
-**[Khuphela](#download)** · [Thenga ngelizwi · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Qalisa ukusebenzisa](#quick-start) · [Umahluko phakathi kweMuseDesktop neOpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Thenga ngelizwi · 33 s"></a>
@@ -95,21 +93,11 @@ Kumboniso iMuseDesktop yafumana i-Instax Mini 13 epinki kwi-JB Hi-Fi, yavula uph
 
 <a id="compare"></a>
 
-## Umahluko phakathi kweMuseDesktop neOpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Khuphela | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Khetha uqhagamshelwano | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Iindleko](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Ngaba ndiyayidinga iCodex?** Hayi. Imiyalelo eyakhelwe ngaphakathi isebenza ngaphandle kweakhawunti. Iinkonzo zelifu zisenokubiza imali eyongezelelweyo.
 
 **Ndingasebenzisa ilizwi ngaphandle kweintanethi?** Ewe. **Keep it on this Mac** / **this PC** — Iyimfihlo kwaye simahla emva kokukhuphela i-1.9 GB kube kanye. [Iimodeli zasekhompyutheni](#local)
 
 **Ndingacela ntoni kwiMuseDesktop?** “Ndibonise iqhosha lokuthulisa imayikrofoni.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ IGemini Live neMiniCPM Live zabelana ngemayikhrofoni nesikrini esiphambili nasek
 <a id="latency"></a>
 
 ## Isantya sokuphendula
-
-Kwisikrini sovavanyo umbala watshintsha ukusuka koluhlaza okwesibhakabhaka ukuya kobomvu ngexesha lentetho. Zonke iimpendulo ezisibhozo zathi ubomvu. Uqhagamshelo nexesha ukusuka ekupheleni kwentetho kude kube sisicelo sokuqala zathatha 0.83 no-1.31 s kwiGemini 4 Live kunye no-3.47 no-1.16 s kwiGemini 3.8 Live ngeOpenRouter. Ukucofa akubalwa. IGemini ithumela [isakhelo esinye ngomzuzwana](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Uvavanyo lwe[Skydive](https://developers.openai.com/codex) lubala ukubona utshintsho nokucofa.
 
 KwiM3 Max ene-48 GB, iWhisper esele ilungile icele ukuskrola emva kwe-369 ms ukusuka kwisandi sokugqibela, emva kwe-309 ms kuphinda. Umfanekiso awufunekanga. `label` ithathe i-7.7 ms embindini weemvavanyo ezingama-20 ibha ivuliwe. Itheyibhile ibala imizamo esixhenxe ngemodeli, ukusuka kumfanekiso kwimemori ukuya kujongo lophawu. IMiniCPM ichonge umbala omtsha izihlandlo ezintandathu kwezintandathu kwi-1.31 s. IMemory Saver yehlise eyona memori isetyenzisiweyo isuka kwi-11.47 isiya kwi-9.89 GiB kolunye uvavanyo.
 
