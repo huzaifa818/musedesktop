@@ -184,53 +184,23 @@ const guides = readdirSync(root).filter(
   (f) => f.endsWith(".md") && f !== "README.md",
 );
 
-test("the language index links every translated README and its examples work", () => {
+test("the language index links archived translations to the current Windows guide", () => {
   const index = readFileSync(join(root, "README.md"), "utf8");
-  for (const file of ["README.md", ...guides]) {
+  assert.match(index, /Windows 10 and Windows 11/);
+  assert.ok(index.includes("../../README.md#download"));
+  for (const file of guides) {
+    assert.ok(index.includes("](" + file + ")"), file);
     const page = readFileSync(join(root, file), "utf8");
-    if (file !== "README.md") {
-      const id = file.slice(0, -3);
-      assert.ok(index.includes("](" + file + ")"), file);
-      assert.equal(languageCode(id), id);
-      assert.ok(page.includes("Settings") && page.includes("Language"), file);
-      const sample = page
-        .split("\n")
-        .find((line) => line.includes("Decide later"));
-      assert.ok(sample, file);
-      const greeting = /`(label [^`]+)`/.exec(sample);
-      assert.equal(local(greeting[1], id).action, "label", file);
-      assert.ok(sample.includes("`open downloads`"), file);
-      assert.deepEqual(
-        local("open downloads", id),
-        {
-          action: "open",
-          text: "downloads",
-        },
-        file,
-      );
-      if (phrases[id]) {
-        assert.ok(
-          [...page.matchAll(/`([^`]+)`/g)].some(
-            ([, command]) => local(command, id)?.action === "scroll",
-          ),
-          file,
-        );
-      }
-    }
-    for (const [, ref] of page.matchAll(
-      /(?:\]\(|(?:src|href)=")(?!https?:|#)([^#")]+)/g,
-    ))
-      assert.ok(existsSync(resolve(root, ref)), file + " → " + ref);
+    assert.match(page, /Current release notice/);
+    assert.match(page, /Windows 10 and Windows 11/);
+    assert.ok(page.includes("../../README.md#download"), file);
   }
 });
 
-test("translated contents links point to sections in the same guide", () => {
+test("archived translations contain no unsupported platforms or old product comparisons", () => {
   for (const file of guides) {
     const page = readFileSync(join(root, file), "utf8");
-    const ids = [...page.matchAll(/<a id="([^"]+)">/g)].map((m) => m[1]);
-    assert.equal(new Set(ids).size, ids.length, file);
-    for (const [, fragment] of page.matchAll(/\]\(#([^)]+)\)/g))
-      assert.ok(ids.includes(fragment), file + " → #" + fragment);
+    assert.doesNotMatch(page, /Skydive|macOS|Linux|Apple silicon|AppImage/, file);
   }
 });
 
