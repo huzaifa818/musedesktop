@@ -57,8 +57,8 @@ jobs:
           $entries = Get-Content -LiteralPath "SHA256SUMS"
           foreach ($name in @("$prefix-Setup.exe", "$prefix-Setup.exe.blockmap", "$prefix.zip", "latest.yml")) {
             $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $name).Hash.ToLowerInvariant()
-            $expected = $entries | Where-Object { $_ -match "^[0-9a-fA-F]{64}  $([regex]::Escape($name))$" }
-            if (@($expected).Count -ne 1 -or $expected[0].Substring(0,64).ToLowerInvariant() -ne $actual) {
+            $expected = @($entries | Where-Object { $_ -match "^[0-9a-fA-F]{64}  $([regex]::Escape($name))$" })
+            if ($expected.Count -ne 1 -or $expected[0].Substring(0,64).ToLowerInvariant() -ne $actual) {
               throw "SHA-256 mismatch or missing checksum for $name"
             }
             Write-Host "Verified $name ($actual)"
