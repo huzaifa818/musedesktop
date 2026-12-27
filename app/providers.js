@@ -209,7 +209,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
     slow: !!prefs.slow,
     reviewMode: reviewModes.includes(prefs.reviewMode)
       ? prefs.reviewMode
-      : reviewLevel(config),
+      : reviewLevel({ ...config, onboarded: true }),
     shareControls: sharesNames(id) && prefs.shareControls === true,
     localVoice:
       id === "codex" && typeof prefs.localVoice === "boolean"
