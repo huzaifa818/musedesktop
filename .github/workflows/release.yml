@@ -84,6 +84,7 @@ jobs:
           path: |
             dist/MuseDesktop-*-win-x64-Setup.exe
             dist/MuseDesktop-*-win-x64.zip
+            dist/MuseDesktop-*-win-x64-Setup.exe.blockmap
             dist/latest.yml
           if-no-files-found: error
           compression-level: 0
@@ -107,7 +108,8 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           setup="MuseDesktop-$version-win-x64-Setup.exe"
           portable="MuseDesktop-$version-win-x64.zip"
-          for file in "$setup" "$portable" latest.yml; do
+          blockmap="${setup}.blockmap"
+          for file in "$setup" "$portable" "$blockmap" latest.yml; do
             test -s "$file" || { echo "Missing or empty release asset: $file" >&2; exit 1; }
           done
           grep -Fx "version: $version" latest.yml
@@ -124,6 +126,9 @@ jobs:
         run: |
           set -euo pipefail
           cd artifacts
+          version="${TAG#v}"
+          setup="MuseDesktop-$version-win-x64-Setup.exe"
+          portable="MuseDesktop-$version-win-x64.zip"
           cat > notes.md <<EOF
           MuseDesktop $TAG is a Windows desktop assistant for Muse.
 
@@ -139,4 +144,4 @@ jobs:
             echo "Release $TAG already exists. Refusing to overwrite published assets; publish a new version tag instead." >&2
             exit 1
           fi
-          gh release create "$TAG" MuseDesktop-*-win-x64-Setup.exe MuseDesktop-*-win-x64.zip latest.yml SHA256SUMS --title "MuseDesktop $TAG" --notes-file notes.md --repo "$REPOSITORY"
+          gh release create "$TAG" MuseDesktop-*-win-x64-Setup.exe MuseDesktop-*-win-x64.zip MuseDesktop-*-win-x64-Setup.exe.blockmap latest.yml SHA256SUMS --title "MuseDesktop $TAG" --notes-file notes.md --repo "$REPOSITORY"
