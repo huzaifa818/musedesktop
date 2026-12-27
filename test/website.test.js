@@ -30,9 +30,7 @@ test("the website offers the current version for each system", () => {
   const base = `https://github.com/huzaifa818/musedesktop/releases/download/v${version}/MuseDesktop-${version}-`;
   assert.deepEqual(
     downloads,
-    ["mac-arm64.dmg", "win-x64-Setup.exe", "linux-x64.AppImage"].map(
-      (name) => base + name,
-    ),
+    ["win-x64-Setup.exe"].map((name) => base + name),
   );
   assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
 });

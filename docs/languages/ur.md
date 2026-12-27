@@ -26,9 +26,7 @@
 
 | نظام | ڈاؤن لوڈ | انسٹالیشن |
 | --- | --- | --- |
-| macOS · Apple Silicon · 1.0.0 | [**DMG**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | DMG کھولیں اور MuseDesktop کو **Applications** میں گھسیٹیں۔ |
 | Windows · x64 · 1.0.0 | [**EXE**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | `Setup.exe` چلائیں۔ ZIP کے لیے پورا فولڈر نکالیں اور `MuseDesktop.exe` کھولیں۔ |
-| Linux · x64 · 1.0.0 | [**AppImage**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | [ڈیسک ٹاپ اوزار](../linux.md) لگائیں، آرکائیو کھولیں اور `./musedesktop` چلائیں۔ AppImage چلانے کے لیے (`chmod +x MuseDesktop-1.0.0-linux-x64.AppImage && ./MuseDesktop-1.0.0-linux-x64.AppImage`). |
 
 Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ایپ اور ڈسک امیج کی تصدیق کی ہے۔ X11 میں `xdotool` استعمال ہوتا ہے۔ Omarchy میں بار کو تیرتا رکھنے اور شارٹ کٹ کے لیے Hyprland گائیڈ دیکھیں۔ Hyprland میں صرف ایک ڈسپلے فعال رکھیں۔
 

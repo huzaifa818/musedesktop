@@ -26,9 +26,7 @@
 
 | Platforma | Pobierz | Instalacja |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | Na Macu otwórz plik DMG i przeciągnij MuseDesktop do folderu **Applications**. |
 | Windows · x64 | [Setup.exe](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | W Windows uruchom `Setup.exe`. Dla przenośnego ZIP, wyciągnij cały folder i uruchomić `MuseDesktop.exe`. |
-| Linux · x64 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | **AppImage** — `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage` → `./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** — W Linuksie zainstaluj potrzebne narzędzia, rozpakuj archiwum i uruchom `./musedesktop`. [Przewodnik Linux](../linux.md) |
 
 Aktualizacji szukaj w zasobniku systemowym lub w **Settings → More → Updates**. MuseDesktop raz dziennie pobiera nowe wersje z GitHuba i instaluje je, gdy go zamkniesz. Archiwum `tar.gz` aktualizujesz samodzielnie.
 

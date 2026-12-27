@@ -28,9 +28,7 @@
 
 | OS | 下載 | 安裝 |
 | --- | --- | --- |
-| macOS · Apple Silicon · 1.0.0 | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | 打開 DMG，將 MuseDesktop 拖入「應用程式」（**Applications**）。 |
 | Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | 執行安裝程式。用 ZIP 嘅話就解壓成個資料夾，再開 `MuseDesktop.exe`。 |
-| Linux · x64 · 1.0.0 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | 用 AppImage 就行 `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage && ./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** · 裝好[桌面工具](../linux.md)，解壓後喺個資料夾入面執行 `./musedesktop`。 |
 
 Mac 同 Windows 嘅下載檔都有簽署。Apple 已經公證 Mac 應用程式同磁碟映像檔。用 Omarchy / Hyprland 嗰陣，只可以開一個螢幕。X11 用 `xdotool`。
 

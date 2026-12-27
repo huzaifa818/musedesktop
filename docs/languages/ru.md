@@ -28,9 +28,7 @@
 
 | OS | Скачать | Установка |
 | --- | --- | --- |
-| macOS · Apple Silicon · 1.0.0 | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | Откройте DMG и перетащите MuseDesktop в **Applications**. |
 | Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | Запустите установщик. Если скачали ZIP, распакуйте всю папку и откройте `MuseDesktop.exe`. |
-| Linux · x64 · 1.0.0 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | Для AppImage выполните `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage && ./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** · Установите [утилиты для рабочего стола](../linux.md), распакуйте архив и запустите `./musedesktop`. |
 
 Загрузки для Mac и Windows подписаны. Apple также нотариально заверила приложение и образ диска Mac. В Omarchy с Hyprland оставьте активным только один дисплей. В X11 используется `xdotool`.
 

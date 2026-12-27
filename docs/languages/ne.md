@@ -28,9 +28,7 @@
 
 | OS | डाउनलोड | स्थापना |
 | --- | --- | --- |
-| macOS · Apple Silicon · 1.0.0 | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | DMG खोल्नुहोस् र MuseDesktop लाई **Applications** फोल्डरमा तान्नुहोस्। |
 | Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | इन्स्टलर चलाउनुहोस्। ZIP भए पूरै फोल्डर निकालेर `MuseDesktop.exe` खोल्नुहोस्। |
-| Linux · x64 · 1.0.0 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | AppImage का लागि `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage && ./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** · [डेस्कटप उपकरण](../linux.md) स्थापना गरी आर्काइभ निकाल्नुहोस् र `./musedesktop` चलाउनुहोस्। |
 
 Mac र Windows का डाउनलोड डिजिटल हस्ताक्षर गरिएका छन्। Apple ले Mac एप र डिस्क इमेज नोटराइज पनि गरेको छ। Omarchy / Hyprland मा एउटा मात्र स्क्रिन सक्रिय राख्नुहोस्। X11 मा `xdotool` प्रयोग हुन्छ।
 

@@ -26,9 +26,7 @@
 
 | ስርዓት | ማውረድ | መጫን |
 | --- | --- | --- |
-| macOS · Apple Silicon · 1.0.0 | [**DMG**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | DMG ይክፈቱና MuseDesktopን ወደ **Applications** ይጎትቱ። |
 | Windows · x64 · 1.0.0 | [**EXE**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | `Setup.exe` ያስኪዱ። ZIP ከመረጡ ሙሉ ማኅደሩን ፈትተው `MuseDesktop.exe` ይክፈቱ። |
-| Linux · x64 · 1.0.0 | [**AppImage**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | [የዴስክቶፕ መሣሪያዎችን](../linux.md) ይጫኑ፣ ፋይሉን ይፍቱና `./musedesktop` ያስኪዱ። ለAppImage (`chmod +x MuseDesktop-1.0.0-linux-x64.AppImage && ./MuseDesktop-1.0.0-linux-x64.AppImage`). |
 
 የMac እና Windows ጥቅሎች በዲጂታል ተፈርመዋል። Apple የMac ፕሮግራሙንና የዲስክ ምስሉን አረጋግጧል። X11 ላይ `xdotool` ያስፈልጋል። Omarchy ላይ ተንሳፋፊ አሞሌና አቋራጮችን ለማዘጋጀት የHyprland መመሪያውን ይከተሉ። Hyprland አንድ ንቁ ማሳያ ይጠይቃል።
 

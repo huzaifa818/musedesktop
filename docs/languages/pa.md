@@ -28,9 +28,7 @@
 
 | OS | ਡਾਊਨਲੋਡ | ਇੰਸਟਾਲ ਕਰੋ |
 | --- | --- | --- |
-| macOS · Apple Silicon · 1.0.0 | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | DMG ਖੋਲ੍ਹ ਕੇ MuseDesktop ਨੂੰ **Applications** ਫੋਲਡਰ ਵਿੱਚ ਖਿੱਚੋ। |
 | Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | ਇੰਸਟਾਲਰ ਚਲਾਓ। ZIP ਹੋਵੇ ਤਾਂ ਪੂਰਾ ਫੋਲਡਰ ਕੱਢ ਕੇ `MuseDesktop.exe` ਚਲਾਓ। |
-| Linux · x64 · 1.0.0 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | AppImage ਲਈ `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage && ./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** · [ਡੈਸਕਟਾਪ ਟੂਲ](../linux.md) ਇੰਸਟਾਲ ਕਰੋ, ਆਰਕਾਈਵ ਕੱਢੋ ਅਤੇ `./musedesktop` ਚਲਾਓ। |
 
 Mac ਅਤੇ Windows ਦੇ ਡਾਊਨਲੋਡ ਡਿਜ਼ਿਟਲ ਤੌਰ ਉੱਤੇ ਦਸਤਖ਼ਤ ਕੀਤੇ ਹੋਏ ਹਨ। Apple ਨੇ Mac ਐਪ ਅਤੇ ਡਿਸਕ ਇਮੇਜ ਨੂੰ ਨੋਟਰੀ ਪ੍ਰਮਾਣਿਤ ਕੀਤਾ ਹੈ। Omarchy / Hyprland ਵਿੱਚ ਸਿਰਫ਼ ਇੱਕ ਡਿਸਪਲੇਅ ਚਾਲੂ ਰੱਖੋ। X11 ਵਿੱਚ `xdotool` ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।
 

@@ -1,7 +1,7 @@
 # MuseDesktop
 
 <p align="center">
-  <strong>MuseDesktop v1 — your desktop assistant for Muse.</strong><br>
+  <strong>MuseDesktop v1 — your Windows desktop assistant for Muse.</strong><br>
   Control your computer by voice or text: open apps, click, scroll, type and get answers without leaving what you are doing.
 </p>
 
@@ -71,8 +71,6 @@ Download **MuseDesktop 1.0.0** for your system:
 | Desktop | Download | Requirements |
 | --- | --- | --- |
 | **Windows** | [Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | Windows 10/11 |
-| **macOS** | [Disk image (.dmg)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [Archive (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | macOS 13+ (Apple silicon) |
-| **Linux** | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [Archive (.tar.gz)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | Ubuntu 22.04+ |
 
 > Verify downloads with [SHA256SUMS](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/SHA256SUMS).
 >
@@ -97,8 +95,6 @@ Prefer no installer? Download the Portable (.zip), extract it anywhere, and run 
 **Linux**
 
 1. Download the AppImage.
-2. Make it executable: `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage`
-3. Run it: `./MuseDesktop-1.0.0-linux-x64.AppImage`
 
 Keep the AppImage in a folder you can write to so updates work smoothly. Desktop-specific notes are in [`docs/linux.md`](docs/linux.md).
 

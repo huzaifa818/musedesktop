@@ -26,9 +26,7 @@
 
 | Plattform | Download | Installatie |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | Sleep op de Mac MuseDesktop vanuit het DMG-bestand naar **Applications**. |
 | Windows · x64 | [Setup.exe](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | Start onder Windows `Setup.exe`. Voor de draagbare ZIP, haal de hele map uit en start `MuseDesktop.exe`. |
-| Linux · x64 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | **AppImage** — `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage` → `./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** — Installeer onder Linux de hulpmiddelen, pak het archief uit en voer `./musedesktop` uit. [Linux gids](../linux.md) |
 
 Zoek updates via het systeemvak of onder **Settings → More → Updates**. MuseDesktop haalt één keer per dag nieuwe versies van GitHub en installeert ze wanneer je het afsluit. Het `tar.gz`-archief werk je zelf bij.
 

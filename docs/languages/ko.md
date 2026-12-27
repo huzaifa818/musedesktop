@@ -28,9 +28,7 @@
 
 | OS | 다운로드 | 설치 |
 | --- | --- | --- |
-| macOS · Apple Silicon · 1.0.0 | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | DMG를 열어 MuseDesktop를 **Applications** 폴더로 끌어다 놓습니다. |
 | Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | 설치 파일을 실행합니다. ZIP은 폴더 전체를 압축 해제한 뒤 `MuseDesktop.exe`를 실행합니다. |
-| Linux · x64 · 1.0.0 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | AppImage를 사용한다면 `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage && ./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** · [데스크톱 도구](../linux.md)를 설치하고 압축을 푼 디렉터리에서 `./musedesktop`를 실행합니다. |
 
 Mac과 Windows 다운로드 파일은 서명되었습니다. Apple은 Mac 앱과 디스크 이미지도 공증했습니다. Hyprland에서는 디스플레이를 하나만 활성화하세요. X11에는 `xdotool`이 필요합니다.
 
