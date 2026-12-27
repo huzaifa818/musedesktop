@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Kasa ahorow](README.md) · Akan · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Dwumadi a ne koodu da hɔ ma obiara a eye paa a wubetumi de asi OpenAI Skydive ananmu
-
 **MuseDesktop yɛ AI boafo a wubetumi de adi dwuma kwa wɔ macOS, Windows ne Linux so.** Fa wo nne anaa nkyerɛwee ka kyerɛ no sɛ ɛmmue dwumadi bi, ɛnklik anaa ɛnkyerɛw wɔ mfɛnsere ahorow mu. Fa [Codex](#connections) di dwuma fa Codex so, paw [Gemini Live](#connections) anaa fa [Ollama](#local) ne [Whisper](#local) di dwuma a intanɛt nni hɔ.
-
-**[Twe MuseDesktop](#download)** · [Fa nne tɔ ade · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Hyɛ ase](#quick-start) · [MuseDesktop ne OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Fa nne tɔ ade · 33 s"></a>
@@ -95,21 +93,11 @@ Wɔ video no mu no, MuseDesktop huu Instax Mini 13 a ne kɔla yɛ pink wɔ JB Hi
 
 <a id="compare"></a>
 
-## MuseDesktop ne OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Twe MuseDesktop | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Paw nkitahodi | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Ɛka](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Mehia Codex anaa?** Dabi. Wubetumi de ahyɛde a ɛka dwumadi no ho no adi dwuma a wunni akontaabu. Ebia intanɛt so nnwuma bi begye sika.
 
 **Metumi de me nne adi dwuma a minnya intanɛt anaa?** Yiw. **Keep it on this Mac** / **this PC** — Ɛyɛ kokoam na wontua hwee, bere a woatwe 1.9 GB pɛnkoro no. [AI a ɛyɛ adwuma wɔ wo kɔmputa no so](#local)
 
 **Dɛn na metumi abisa?** “Kyerɛ me bɔtn a wɔde dum maekrofon no.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live ne MiniCPM Live kyɛ maekrofon ne skrin titiriw no sɛ woyɛ dinn mp
 <a id="latency"></a>
 
 ## Mmuae no ahoɔhare
-
-Wɔ sɔhwɛ mu no, akyi kɔla sesaa fii bruu kɔɔ kɔkɔɔ wɔ kasa no mfinimfini. Mmuae awotwe nyinaa kae sɛ kɔkɔɔ. Bere a ɛde hyehyɛ nkitahodi ne bere a efi kasa awiei kɔ abisade a edi kan no yɛ 0.83 ne 1.31 s ma Gemini 4 Live, ne 3.47 ne 1.16 s ma Gemini 3.8 Live wɔ OpenRouter. Wɔankan bɔtn a ɛmia no. Gemini tumi mena [mfonini baako simasin biara](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://developers.openai.com/codex) sɔhwɛ no susuw bere a ɛde hu nsakrae na ɛmia bɔtn.
 
 Wɔ M3 Max a ɛwɔ 48 GB so, Whisper a ayɛ krado no de ahyɛde a ɛpia krataafa no mena 369 ms wɔ nne a etwa to no akyi, na ɛyɛɛ 309 ms bere a wɔsan yɛe. Anhia mfonini. `label` sɔhwɛ 20 a adwumahyɛbea no abue no mfinimfini yɛ 7.7 ms. Tebea no kyerɛ sɔhwɛ ason wɔ AI biara ho, fi mfonini a ɛwɔ memory mu kosi sɛ wɔhwɛ agyiraehyɛde no. MiniCPM huu kɔla foforo no mprɛnsa abien nyinaa, 1.31 s wɔ mfinimfini. Wɔ sɔhwɛ foforo mu, Memory Saver tew memory a ɛdɔɔso sen biara fi 11.47 kɔ 9.89 GiB.
 
