@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Mga wika](README.md) · Filipino · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Ang pinakamahusay na open-source na alternatibo sa OpenAI Skydive
-
 **Ang MuseDesktop ay libreng AI assistant para sa macOS, Windows at Linux.** Sabihin o i-type kung aling app ang bubuksan, saan magki-click at ano ang ita-type sa iba’t ibang window. Gamitin ang [Codex](#connections) sa pamamagitan ng Codex o piliin ang [Gemini Live](#connections). Para magamit ito offline, piliin ang [Ollama](#local) at [Whisper](#local).
-
-**[I-download](#download)** · [Pamimili gamit ang boses · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Pagsisimula](#quick-start) · [Paghahambing ng MuseDesktop at OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Pamimili gamit ang boses · 33 s"></a>
@@ -79,21 +77,11 @@ Buksan ang **Settings → Voice → Language**. Piliin ang **Automatic** kung na
 
 <a id="compare"></a>
 
-## Paghahambing ng MuseDesktop at OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| I-download | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Piliin ang koneksyon at modelo | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Gastos](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Kailangan ko ba ng Codex?** Hindi. Gumagana ang mga built-in na utos kahit walang account. Maaaring may dagdag na bayad ang mga serbisyo sa cloud.
 
 **Puwede ba akong magbigay ng utos gamit ang boses kahit offline?** Oo. **Keep it on this Mac** / **this PC** — Pribado at libre pagkatapos ng isang 1.9 GB na download. [Patakbuhin sa sariling computer](#local)
 
 **Ano ang puwede kong hilingin sa MuseDesktop?** “Ituro mo ang pindutan para i-mute ang mikropono.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,8 +129,6 @@ npm run musedesktop -- whisper
 
 Isinulat ko kung kailan kumukuha ng screenshot ang app, kung bakit sabay-sabay na mintis sa isang checkbox ang ilang modelo, at kung ano ang nakita ko sa live na audio at video. [Artikulo tungkol sa app](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Nakikinig at tumitingin ang Skydive habang kumikilos. Wala akong nahanap na pampublikong OpenAI API para sa buong desktop session. Patuloy na nakakatanggap ng updates ang Gemini Live, hanggang isang frame bawat segundo. Tinitingnan muna ng MuseDesktop kung built-in ang utos at saka kumukuha ng screenshot kung kailangan.
-
 Sa test, nagbago mula asul hanggang pula ang simulated na screen sa gitna ng pagsasalita. Pula ang sagot sa lahat ng walong run. Ang median ng pagkonekta ng Gemini 4 Live at Gemini 3.8 Live ay 0.83 at 3.47 segundo. Mula matapos ang boses hanggang unang action request, 1.31 at 1.16 segundo. Gumamit ng sintetikong boses at totoong API. Huminto ang timer bago mag-click o mag-type.
 
 Sa 48 GB M3 Max, umabot ng 369 ms at 309 ms sa pag-ulit ang scroll request gamit ang handa nang Whisper at walang screenshot. Nasa table ang median mula sa imaheng nasa memory hanggang sa pag-verify ng lokasyon sa pitong control, pati ang bilang ng tama. Kasama sa oras ang sumablay na pagtatangka.
@@ -156,8 +142,6 @@ Sa 48 GB M3 Max, umabot ng 369 ms at 309 ms sa pag-ulit ang scroll request gamit
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 Tama ang bagong kulay sa lahat ng anim na warm trial ng MiniCPM Live, na may 1.31 segundong median na text reply. Sa hiwalay na test, ibinaba ng **Memory Saver** ang nasukat na pinakamataas na memory mula 11.47 GiB sa 9.89 GiB.
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
