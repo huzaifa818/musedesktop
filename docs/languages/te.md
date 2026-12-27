@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← భాషలు](README.md) · తెలుగు · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — OpenAI Skydiveకు ఉత్తమ ఓపెన్ సోర్స్ ప్రత్యామ్నాయం
-
 **MuseDesktop అనేది macOS, Windows, Linux కోసం ఉచిత AI డెస్క్‌టాప్ సహాయకం.** యాప్‌లు తెరవమని, వేర్వేరు విండోల్లో క్లిక్ చేయమని, టైప్ చేయమని మాట్లాడి లేదా రాసి అడగండి. Codex ద్వారా [Codex](#connections)ని వాడండి లేదా [Gemini Live](#connections)ని ఎంచుకోండి. ఇంటర్నెట్ లేకుండా పనిచేయడానికి [Ollama](#local), [Whisper](#local) వాడండి.
-
-**[డౌన్‌లోడ్](#download)** · [మాట్లాడి కొనుగోలు · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [త్వరగా ప్రారంభించండి](#quick-start) · [MuseDesktop, OpenAI Skydive మధ్య పోలిక](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="మాట్లాడి కొనుగోలు · 33 s"></a>
@@ -79,21 +77,11 @@ Mac, Windows లో వాయిస్ ముందే ఉంటుంది. �
 
 <a id="compare"></a>
 
-## MuseDesktop, OpenAI Skydive మధ్య పోలిక
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| డౌన్‌లోడ్ | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| కనెక్షన్, మోడల్ ఎంచుకోండి | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [ఖర్చు](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Codex అవసరమా?** లేదు. యాప్‌లోని కమాండ్‌లకు ఖాతా అవసరం లేదు. క్లౌడ్ సేవలకు అదనపు రుసుము ఉండవచ్చు.
 
 **ఇంటర్నెట్ లేకుండా వాయిస్ కమాండ్‌లు ఇవ్వవచ్చా?** అవును. **Keep it on this Mac** / **this PC** — ఒకసారి 1.9 GB డౌన్‌లోడ్ తర్వాత ప్రైవేట్, ఉచితం. [మీ కంప్యూటర్‌లోనే నడపండి](#local)
 
 **నేను MuseDesktopని ఏమి అడగవచ్చు?** “మైక్ మ్యూట్ చేసే బటన్ చూపించు.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,8 +129,6 @@ npm run musedesktop -- whisper
 
 యాప్ ఎప్పుడు తెర చిత్రాన్ని తీస్తుంది, కొన్ని మోడళ్లు ఒకే చెక్‌బాక్స్‌ను ఎందుకు తప్పించాయి, ప్రత్యక్ష ఆడియో, వీడియో పరీక్షల్లో ఏం తెలిసిందో రాశాను. [సాంకేతిక వ్యాసం](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive పని చేస్తూనే తెరను చూసి, మాట వింటుంది. పూర్తి డెస్క్‌టాప్ సెషన్ కోసం OpenAI పబ్లిక్ API నాకు దొరకలేదు. Gemini Live పని మధ్యలో తెర మార్పులు తీసుకుంటుంది, వీడియో సెకనుకు ఒక ఫ్రేమ్ పరిమితి. MuseDesktop మొదట అంతర్నిర్మిత ఆదేశం చూస్తుంది, అవసరమైతే తెరను చిత్రిస్తుంది.
-
 మాట మధ్యలో నకిలీ తెరను నీలం నుంచి ఎరుపుకు మార్చాను. ఎనిమిది ప్రయత్నాల్లో ఎరుపు గుర్తించింది. Gemini 4 Live, Gemini 3.8 Live కనెక్షన్ మధ్య విలువలు 0.83, 3.47 సెకన్లు; మాట ముగింపు నుంచి మొదటి పని అభ్యర్థన వరకు 1.31, 1.16 సెకన్లు. కృత్రిమ మాట, నిజమైన API వాడాం. క్లిక్ లేదా టైపింగ్‌కు ముందే సమయం ఆపాం.
 
 48 GB M3 Maxలో సిద్ధమైన Whisper స్క్రోల్ అభ్యర్థన 369 msలో, మళ్లీ 309 msలో ఇచ్చింది. తెర చిత్రం తీయలేదు. చిత్రం మెమరీలో ఉన్నప్పటి నుంచి స్థానం నిర్ధారణ వరకు మధ్య విలువ, ఏడింటిలో సరిగ్గా చూపినవి పట్టికలో ఉన్నాయి. తప్పిన ప్రయత్నాల సమయమూ ఉంది.
@@ -156,8 +142,6 @@ Skydive పని చేస్తూనే తెరను చూసి, మా�
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live సిద్ధంగా ఉన్న ఆరు పరీక్షల్లో కొత్త రంగు చెప్పింది. టెక్స్ట్ జవాబు మధ్య విలువ 1.31 సెకన్లు. వేరే పరీక్షలో **Memory Saver** కొలిచిన గరిష్ఠ మెమరీని 11.47 నుంచి 9.89 GiBకు తగ్గించింది.
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
