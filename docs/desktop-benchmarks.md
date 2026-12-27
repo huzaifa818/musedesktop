@@ -1,5 +1,7 @@
 # Desktop benchmarks
 
+> **Current release scope:** This is historical benchmark documentation. Mac and Linux references describe older test environments, not supported release targets. MuseDesktop 1.0.0 supports Windows 10/11 (64-bit) only. See the [current Windows guide](../README.md#download).
+
 Run these checks from a reviewed checkout after the [development setup](../CONTRIBUTING.md). They need no provider, API key, microphone, screen sharing or accessibility permission. Each run creates temporary workflows and deletes them when it finishes.
 
 ```sh
