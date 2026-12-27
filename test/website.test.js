@@ -20,14 +20,18 @@ test("every link inside the website leads somewhere", () => {
     if (file) assert.ok(existsSync(join(docs, file)), link);
     else assert.ok(ids.has(hash), hash);
   }
-  for (const id of ["demo", "stargazing", "recording", "latency", "questions"]) {
+  for (const id of [
+    "demo",
+    "stargazing",
+    "recording",
+    "latency",
+    "questions",
+  ]) {
     assert.ok(ids.has(id), id);
   }
 });
 
-test(
-  "the website offers only the current Windows installer and portable archive",
-  () => {
+test("the website exposes Windows downloads only", () => {
   const downloads = links.filter(
     (link) => link.includes("/releases/") && link.includes("/download/"),
   );
@@ -64,9 +68,7 @@ test("the website loads nothing from other servers", () => {
     );
 });
 
-test(
-  "release workflows verify all Windows assets and never overwrite a published release",
-  () => {
+test("release workflows verify Windows assets and preserve releases", () => {
   const release = readFileSync(
     join(__dirname, "../.github/workflows/release.yml"),
     "utf8",
