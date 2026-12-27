@@ -228,7 +228,8 @@ async function main() {
   );
   if (!chosen.length) throw Error("Choose from " + tasks.map((t) => t.id));
   if (device) {
-    if (!folder) throw Error("Choose a folder for the model: MUSEDESKTOP_MODELS");
+    if (!folder)
+      throw Error("Choose a folder for the model: MUSEDESKTOP_MODELS");
     await device.download();
     await device.start();
   }

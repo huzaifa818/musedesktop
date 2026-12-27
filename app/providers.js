@@ -61,7 +61,11 @@ const variables = {
 function takeProviderEnvironment(env) {
   const settings = Object.create(null);
   const names = new Set(Object.values(variables));
-  for (const name of [...names, "MUSEDESKTOP_CUSTOM_BASE_URL", "MUSEDESKTOP_MODEL"]) {
+  for (const name of [
+    ...names,
+    "MUSEDESKTOP_CUSTOM_BASE_URL",
+    "MUSEDESKTOP_MODEL",
+  ]) {
     if (env[name] !== undefined) settings[name] = env[name];
   }
   // Windows names are case-insensitive. A spread copy of process.env isn't.
@@ -118,7 +122,8 @@ function modelSettings(config, env = process.env) {
 }
 // A custom key only applies to its configured root, including any tenant path.
 function customEnvRoot(env) {
-  if (!env.MUSEDESKTOP_CUSTOM_API_KEY || !env.MUSEDESKTOP_CUSTOM_BASE_URL) return "";
+  if (!env.MUSEDESKTOP_CUSTOM_API_KEY || !env.MUSEDESKTOP_CUSTOM_BASE_URL)
+    return "";
   try {
     return normalizeBaseUrl(env.MUSEDESKTOP_CUSTOM_BASE_URL);
   } catch {

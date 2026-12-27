@@ -38,7 +38,8 @@ delete process.env.OPENAI_API_KEY;
 delete process.env.AI_GATEWAY_API_KEY;
 delete process.env.DEEPSEEK_API_KEY;
 process.env.MUSEDESKTOP_CUSTOM_API_KEY = "synthetic-gateway-key";
-process.env.MUSEDESKTOP_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
+process.env.MUSEDESKTOP_CUSTOM_BASE_URL =
+  "https://gateway.example.com/team/v1/";
 delete process.env.OPENROUTER_API_KEY;
 delete process.env.TRUSTEDROUTER_API_KEY;
 delete process.env.GEMINI_API_KEY;

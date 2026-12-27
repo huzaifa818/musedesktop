@@ -264,7 +264,9 @@ function unanswered(why, effect, tr) {
   return {
     id: timeout ? "timeout" : "cancelled",
     title: tr(
-      timeout ? "No answer, so MuseDesktop stopped" : stopped[effect] || "Stopped",
+      timeout
+        ? "No answer, so MuseDesktop stopped"
+        : stopped[effect] || "Stopped",
     ),
     text: tr(
       timeout

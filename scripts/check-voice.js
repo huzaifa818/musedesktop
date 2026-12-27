@@ -19,7 +19,9 @@ const voices = (process.env.MUSEDESKTOP_VOICES || "Samantha,Daniel").split(",");
 const language = process.env.MUSEDESKTOP_LANGUAGE || "auto";
 // Other builds of the pipeline can be compared with this one.
 const { Speech } = require(
-  resolve(process.env.MUSEDESKTOP_SPEECH || join(__dirname, "../app/speech.js")),
+  resolve(
+    process.env.MUSEDESKTOP_SPEECH || join(__dirname, "../app/speech.js"),
+  ),
 );
 // What people ask a computer for, from short commands to whole tasks.
 const requests = [

@@ -45,7 +45,8 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
       : [],
   );
   const extra = entries.find(
-    (s) => !/^\/(app|assets|extension|node_modules|package\.json)(\/|$)/.test(s),
+    (s) =>
+      !/^\/(app|assets|extension|node_modules|package\.json)(\/|$)/.test(s),
   );
   if (extra || !entries.includes("/app/main.js"))
     throw Error(

@@ -758,7 +758,9 @@ const screens = {
           ".from",
           null,
           known.unknown
-            ? tr("MuseDesktop doesn’t recognize this key. It works with keys from")
+            ? tr(
+                "MuseDesktop doesn’t recognize this key. It works with keys from",
+              )
             : tr("Works with keys from these. Choose one to get a key."),
           h(
             ".chips",
@@ -1220,7 +1222,9 @@ const screens = {
       ),
       foot(
         prefs.startAtLoginAvailable && toggle,
-        primary(tr("Start using MuseDesktop"), () => sky.invoke("setup", "finish")),
+        primary(tr("Start using MuseDesktop"), () =>
+          sky.invoke("setup", "finish"),
+        ),
       ),
     );
   },

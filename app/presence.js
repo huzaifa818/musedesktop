@@ -53,7 +53,11 @@ function entries({
       label: tr(updateReady ? "Restart to update" : "Check for updates"),
     });
   if (!list.at(-1).line) list.push({ line: true });
-  list.push({ id: "quit", label: tr("Quit MuseDesktop"), hint: mac ? "⌘ Q" : "" });
+  list.push({
+    id: "quit",
+    label: tr("Quit MuseDesktop"),
+    hint: mac ? "⌘ Q" : "",
+  });
   return list;
 }
 

@@ -10,7 +10,9 @@ const { translate } = require("../app/i18n");
 const release = (version, ...names) => ({
   tag_name: "v" + version,
   assets: names.map((name) => ({
-    name: name.startsWith("latest") ? name : "MuseDesktop-" + version + "-" + name,
+    name: name.startsWith("latest")
+      ? name
+      : "MuseDesktop-" + version + "-" + name,
     state: "uploaded",
   })),
 });
@@ -378,7 +380,9 @@ test("only an installed copy replaces itself", () => {
   assert.ok(installs("win32", "/Programs/MuseDesktop/MuseDesktop.exe"));
   assert.ok(!installs("win32", "/Downloads/MuseDesktop/MuseDesktop.exe"));
   const image = (folder) =>
-    installs("linux", "/tmp/musedesktop", { APPIMAGE: folder + "/MuseDesktop" });
+    installs("linux", "/tmp/musedesktop", {
+      APPIMAGE: folder + "/MuseDesktop",
+    });
   assert.ok(image("/home/sam/Apps"));
   assert.ok(!image("/opt"));
   assert.ok(!installs("linux", "/opt/musedesktop/musedesktop"));

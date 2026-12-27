@@ -105,7 +105,9 @@ function installsItself({
   if (platform === "darwin")
     return !/^\/Volumes\/|\/AppTranslocation\//.test(execPath);
   if (platform === "win32")
-    return exists(path.join(path.dirname(execPath), "Uninstall MuseDesktop.exe"));
+    return exists(
+      path.join(path.dirname(execPath), "Uninstall MuseDesktop.exe"),
+    );
   return !!env.APPIMAGE && writable(path.dirname(env.APPIMAGE));
 }
 
@@ -273,7 +275,9 @@ class Updates {
         );
       if (
         await this.confirm(
-          this.tr("MuseDesktop {version} is ready", { version: update.version }),
+          this.tr("MuseDesktop {version} is ready", {
+            version: update.version,
+          }),
           this.tr("It restarts in a few seconds and keeps your settings."),
           "Restart",
         )

@@ -471,7 +471,9 @@ test(
   "the Windows helper refuses impossible places",
   { skip: process.platform !== "win32" },
   (t) => {
-    const folder = fs.mkdtempSync(path.join(os.tmpdir(), "musedesktop-helper-"));
+    const folder = fs.mkdtempSync(
+      path.join(os.tmpdir(), "musedesktop-helper-"),
+    );
     t.after(() => fs.rmSync(folder, { recursive: true, force: true }));
     const at = (name) => path.join(folder, name);
     fs.copyFileSync(helper, at("musedesktop-controls.exe"));

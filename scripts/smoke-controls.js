@@ -60,7 +60,9 @@ module.exports = async function checkControls(bar) {
     // than that to get to the end of these checks.
     const early =
       allow &&
-      once(ipcMain, "musedesktop:read", { signal }).then(([event]) => press(event));
+      once(ipcMain, "musedesktop:read", { signal }).then(([event]) =>
+        press(event),
+      );
     const visibility = [];
     const created = once(app, "browser-window-created", { signal });
     const approval = approve(

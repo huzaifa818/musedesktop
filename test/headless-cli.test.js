@@ -108,7 +108,9 @@ test("a custom gateway needs a base URL and a model, and the key is optional", (
   const custom = selectProvider({ model: "vision" }, env);
   assert.equal(custom.id, "custom");
   assert.equal(custom.key, "");
-  assert.deepEqual(custom.options, { baseUrl: env.MUSEDESKTOP_CUSTOM_BASE_URL });
+  assert.deepEqual(custom.options, {
+    baseUrl: env.MUSEDESKTOP_CUSTOM_BASE_URL,
+  });
   const keyed = selectProvider(
     { model: "vision" },
     { ...env, MUSEDESKTOP_CUSTOM_API_KEY: "secret" },

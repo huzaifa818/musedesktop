@@ -73,7 +73,8 @@ const korean = {
   "Update downloaded": "업데이트 다운로드 완료",
   "Stop what MuseDesktop is doing, then check for updates again to restart.":
     "MuseDesktop의 작업을 중지한 뒤 업데이트를 다시 확인하여 재시작하세요.",
-  "MuseDesktop {version} is ready": "MuseDesktop {version}이(가) 준비되었습니다",
+  "MuseDesktop {version} is ready":
+    "MuseDesktop {version}이(가) 준비되었습니다",
   "A session is active": "작업이 진행 중입니다",
   "Stop the session before restarting.":
     "다시 시작하기 전에 작업을 중지하세요.",
@@ -95,7 +96,8 @@ const korean = {
   "Needs to see the screen and answer quickly":
     "화면을 보고 빠르게 답할 수 있어야 합니다",
   "Connecting ChatGPT": "ChatGPT 연결 중",
-  "MuseDesktop handles each of these for you.": "MuseDesktop가 모두 알아서 처리합니다.",
+  "MuseDesktop handles each of these for you.":
+    "MuseDesktop가 모두 알아서 처리합니다.",
   "{done} of {total} MB": "{done} / {total}MB",
   "{done} of {total} GB": "{done} / {total}GB",
   Added: "추가됨",
@@ -259,7 +261,8 @@ const korean = {
   "Sign-in cancelled.": "로그인이 취소되었습니다.",
   "Turn on Voice first.": "먼저 음성을 켜세요.",
   "That setting couldn’t be changed.": "이 설정을 변경할 수 없습니다.",
-  "MuseDesktop couldn’t see the screen.": "MuseDesktop가 화면을 볼 수 없습니다.",
+  "MuseDesktop couldn’t see the screen.":
+    "MuseDesktop가 화면을 볼 수 없습니다.",
   "MuseDesktop couldn’t see the screen. Check screen capture in Windows Settings.":
     "MuseDesktop가 화면을 볼 수 없습니다. Windows 설정에서 화면 캡처를 확인하세요.",
   "MuseDesktop can’t turn this language into text on this computer yet. Type instead, or choose another language.":
@@ -402,7 +405,8 @@ const korean = {
   "Some access is still off": "일부 권한이 아직 꺼져 있습니다",
   "You can turn it on now, or carry on and do it later.":
     "지금 켜거나 일단 계속하고 나중에 켤 수 있습니다.",
-  "Let MuseDesktop help on screen": "MuseDesktop가 화면에서 도울 수 있게 해 주세요",
+  "Let MuseDesktop help on screen":
+    "MuseDesktop가 화면에서 도울 수 있게 해 주세요",
   "macOS asks you to allow two things. Drag MuseDesktop into each list and you’re done.":
     "macOS에서 두 가지를 허용해야 합니다. 각 목록에 MuseDesktop를 끌어다 놓으면 끝입니다.",
   "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.":
@@ -581,7 +585,8 @@ const korean = {
   "Slower. You approve each step.": "더 느립니다. 단계마다 승인합니다.",
   Never: "안 함",
   "Never asks": "확인하지 않음",
-  "MuseDesktop acts without checking with you.": "MuseDesktop가 확인 없이 작업합니다.",
+  "MuseDesktop acts without checking with you.":
+    "MuseDesktop가 확인 없이 작업합니다.",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "잘못 클릭하면 전송, 구매 또는 삭제될 수 있습니다. 언제든지 중지할 수 있습니다.",
   "You can always say or press Stop.":
@@ -672,7 +677,8 @@ const korean = {
     "요청과 함께 {service}(으)로 전송됩니다. 비밀번호는 입력하지 마세요.",
   Save: "저장",
   "Check every day": "매일 확인",
-  "MuseDesktop keeps itself up to date": "MuseDesktop가 스스로 최신 상태를 유지합니다",
+  "MuseDesktop keeps itself up to date":
+    "MuseDesktop가 스스로 최신 상태를 유지합니다",
   "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.":
     "하루에 한 번 GitHub에서 새 버전을 받아 종료할 때 설치합니다. GitHub에는 인터넷 주소만 보이고, 말하거나 하는 일은 전달되지 않습니다.",
   "This copy can’t update itself. Download the new one.":
@@ -752,7 +758,8 @@ const korean = {
   "MuseDesktop will press {keys}.": "MuseDesktop가 {keys} 키를 누릅니다.",
   "MuseDesktop will click “{name}” in {app}.":
     "MuseDesktop가 {app}에서 “{name}”을(를) 클릭합니다.",
-  "MuseDesktop will click “{name}”.": "MuseDesktop가 “{name}”을(를) 클릭합니다.",
+  "MuseDesktop will click “{name}”.":
+    "MuseDesktop가 “{name}”을(를) 클릭합니다.",
   "MuseDesktop can’t read what this button does. Check the picture first.":
     "MuseDesktop가 이 버튼의 기능을 읽을 수 없습니다. 먼저 그림을 확인하세요.",
   "Pay for this?": "결제할까요?",
@@ -886,7 +893,8 @@ const korean = {
   Working: "작업 중",
 
   "Quit MuseDesktop": "MuseDesktop 종료",
-  "MuseDesktop · Sharing screen and microphone": "MuseDesktop · 화면 및 마이크 공유 중",
+  "MuseDesktop · Sharing screen and microphone":
+    "MuseDesktop · 화면 및 마이크 공유 중",
   "MuseDesktop · Listening": "MuseDesktop · 듣는 중",
   "MuseDesktop · Working": "MuseDesktop · 작업 중",
   "Listening…": "듣는 중…",
@@ -1025,7 +1033,8 @@ const simplifiedChinese = {
   "Pick the best model on your plan": "选择你套餐中最合适的模型",
   "Needs to see the screen and answer quickly": "需要能看屏幕并快速回答",
   "Connecting ChatGPT": "正在连接 ChatGPT",
-  "MuseDesktop handles each of these for you.": "MuseDesktop 会替你完成每一步。",
+  "MuseDesktop handles each of these for you.":
+    "MuseDesktop 会替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",
   Added: "已添加",
@@ -1485,7 +1494,8 @@ const simplifiedChinese = {
   "Slower. You approve each step.": "较慢。每一步都由你批准。",
   Never: "从不",
   "Never asks": "从不询问",
-  "MuseDesktop acts without checking with you.": "MuseDesktop 会直接操作，不再询问。",
+  "MuseDesktop acts without checking with you.":
+    "MuseDesktop 会直接操作，不再询问。",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "误点可能会发送、购买或删除内容。你仍可随时停止。",
   "You can always say or press Stop.": "你随时可以说“停止”或按停止。",
@@ -1547,7 +1557,8 @@ const simplifiedChinese = {
   "Testing…": "正在测试…",
   "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens MuseDesktop.":
     "你的桌面不允许应用设置快捷键。请在键盘设置中添加打开 MuseDesktop 的快捷键。",
-  "Opens and hides MuseDesktop from any app.": "在任何应用中打开或隐藏 MuseDesktop。",
+  "Opens and hides MuseDesktop from any app.":
+    "在任何应用中打开或隐藏 MuseDesktop。",
   "What you can say": "你可以说什么",
   "Quick commands that skip your AI": "无需 AI 的快捷指令",
   Instructions: "指令",
@@ -1643,7 +1654,8 @@ const simplifiedChinese = {
   "Click “{name}”?": "点按“{name}”？",
   "Double-click “{name}”?": "双击“{name}”？",
   "Right-click “{name}”?": "右键点按“{name}”？",
-  "MuseDesktop will press {keys} in {app}.": "MuseDesktop 将在 {app} 中按下 {keys}。",
+  "MuseDesktop will press {keys} in {app}.":
+    "MuseDesktop 将在 {app} 中按下 {keys}。",
   "MuseDesktop will press {keys}.": "MuseDesktop 将按下 {keys}。",
   "MuseDesktop will click “{name}” in {app}.":
     "MuseDesktop 将在 {app} 中点按“{name}”。",
@@ -1773,7 +1785,8 @@ const simplifiedChinese = {
   Working: "正在处理",
 
   "Quit MuseDesktop": "退出 MuseDesktop",
-  "MuseDesktop · Sharing screen and microphone": "MuseDesktop · 正在共享屏幕和麦克风",
+  "MuseDesktop · Sharing screen and microphone":
+    "MuseDesktop · 正在共享屏幕和麦克风",
   "MuseDesktop · Listening": "MuseDesktop · 正在聆听",
   "MuseDesktop · Working": "MuseDesktop · 正在处理",
   "Listening…": "正在聆听…",
@@ -1975,7 +1988,8 @@ const traditionalChinese = {
   "Pick the best model on your plan": "選擇你方案中最合適的模型",
   "Needs to see the screen and answer quickly": "需要能看螢幕並快速回答",
   "Connecting ChatGPT": "正在連接 ChatGPT",
-  "MuseDesktop handles each of these for you.": "MuseDesktop 會替你完成每一步。",
+  "MuseDesktop handles each of these for you.":
+    "MuseDesktop 會替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",
   Added: "已加入",
@@ -2435,7 +2449,8 @@ const traditionalChinese = {
   "Slower. You approve each step.": "較慢，每一步都由你核准。",
   Never: "從不",
   "Never asks": "從不詢問",
-  "MuseDesktop acts without checking with you.": "MuseDesktop 會直接操作，不再詢問。",
+  "MuseDesktop acts without checking with you.":
+    "MuseDesktop 會直接操作，不再詢問。",
   "A wrong click could send, buy or delete something. Stop still works at any time.":
     "誤按可能會傳送、購買或刪除內容。你仍可隨時停止。",
   "You can always say or press Stop.": "你隨時可以說「停止」或按停止。",
@@ -2594,7 +2609,8 @@ const traditionalChinese = {
   "Click “{name}”?": "要按一下「{name}」嗎？",
   "Double-click “{name}”?": "要按兩下「{name}」嗎？",
   "Right-click “{name}”?": "要在「{name}」上按右鍵嗎？",
-  "MuseDesktop will press {keys} in {app}.": "MuseDesktop 會在 {app} 中按下 {keys}。",
+  "MuseDesktop will press {keys} in {app}.":
+    "MuseDesktop 會在 {app} 中按下 {keys}。",
   "MuseDesktop will press {keys}.": "MuseDesktop 會按下 {keys}。",
   "MuseDesktop will click “{name}” in {app}.":
     "MuseDesktop 會在 {app} 中按一下「{name}」。",
@@ -2724,7 +2740,8 @@ const traditionalChinese = {
   Working: "正在處理",
 
   "Quit MuseDesktop": "結束 MuseDesktop",
-  "MuseDesktop · Sharing screen and microphone": "MuseDesktop · 正在分享螢幕與麥克風",
+  "MuseDesktop · Sharing screen and microphone":
+    "MuseDesktop · 正在分享螢幕與麥克風",
   "MuseDesktop · Listening": "MuseDesktop · 正在聆聽",
   "MuseDesktop · Working": "MuseDesktop · 正在處理",
   "Listening…": "正在聆聽…",

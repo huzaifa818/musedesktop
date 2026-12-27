@@ -204,7 +204,8 @@ Quanto costa la spedizione
 };
 
 async function main() {
-  const { MUSEDESKTOP_LLAMA: programs, MUSEDESKTOP_MODELS: folder } = process.env;
+  const { MUSEDESKTOP_LLAMA: programs, MUSEDESKTOP_MODELS: folder } =
+    process.env;
   if (!programs || !folder)
     throw Error("Set MUSEDESKTOP_LLAMA and MUSEDESKTOP_MODELS first.");
   const device = new OnDevice({ programs, folder });

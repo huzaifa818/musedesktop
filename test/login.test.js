@@ -123,7 +123,10 @@ test("Linux leaves an entry that's off, changed or someone else's alone", (t) =>
   const login = new Login({
     app: { isPackaged: true },
     platform: "linux",
-    env: { XDG_CONFIG_HOME: xdg, APPIMAGE: "/gone/MuseDesktop-0.9.11.AppImage" },
+    env: {
+      XDG_CONFIG_HOME: xdg,
+      APPIMAGE: "/gone/MuseDesktop-0.9.11.AppImage",
+    },
   });
   // Nobody turned it on.
   login.repair();

@@ -115,7 +115,8 @@ async function run(target, mode) {
     if (windows.status === 1) return;
     if (windows.status !== 0) throw Error("Could not query Xvfb");
     const ids = windows.stdout.trim().split(/\s+/);
-    if (ids.length !== 1) throw Error("Expected one visible MuseDesktop window");
+    if (ids.length !== 1)
+      throw Error("Expected one visible MuseDesktop window");
     const pid = Number(execFileSync("xdotool", ["getwindowpid", ids[0]], opts));
     if (!Number.isSafeInteger(pid) || pid < 2)
       throw Error("Missing window owner");
