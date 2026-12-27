@@ -70,8 +70,6 @@ If you keep talking, MuseDesktop discards the early transcript. It starts one ah
 
 If the AI gets a voice clip directly, MuseDesktop has no words to look at. It waits for 1.2 seconds of quiet, or 0.9 seconds with Codex’s **Fast** mode.
 
-[OpenAI’s Skydive](https://openai.com/index/meet-skydive/) streams voice and screen video while it acts. In MuseDesktop, [Gemini Live](../app/gemini.js) comes closest. The microphone stays live, background samples go out about once a second when the screen changes, and tool feedback can include a fresh image. The [Codex route](../app/codex.js) uses a screenshot when the model needs one. A change between samples can cost time. The local scrolling shortcut avoids that wait entirely.
-
 ## How I measured it
 
 I played “Scroll down” and “Scroll up” in real time through the voice pipeline, alternating directions. I used two generated clips, one per direction. Each run started on the green middle section of a three-color page. The controller sent a wheel event to a hidden Electron window. The test checked both the expected new color at the edge of the page and the direction of the document’s scroll position.
@@ -86,8 +84,6 @@ Both medians fall in my **200–300 ms** target range for a familiar voice short
 - **Start** is delivery of the last loud 20 ms block. **Finish** is the first matching paint event in a 500 × 352 offscreen window set to 60 fps. Each log retains a separate warm-up trial, excluded from the table.
 - **Machine** was an Apple M3 Max with 48 GB of memory, macOS 27.2.1 and Electron 45.7.0. I used the [speech code at 28cee97](https://github.com/huzaifa818/musedesktop/tree/28cee97/app), macOS Samantha, 16 kHz mono PCM, English, multilingual Whisper `base` and [whisper.cpp](https://github.com/ggml-org/whisper.cpp/tree/96ec4d9823e9d0211944172da35f9f29134af990) with four threads.
 - **Limits** include repeated synthetic clips, a warm server and a single machine. The test skips microphone hardware, OS input injection, other applications and physical display scanout. It fails on a screenshot request or a remote model turn. The signed-in test includes an account check and session setup outside the timed section.
-
-[OpenAI’s visual reaction test](https://openai.com/index/meet-skydive/) starts when new information appears on screen and ends at a click. A full desktop task can require many such decisions. The scroll timings above answer a different question and can’t establish a speed advantage over [Skydive](https://developers.openai.com/codex).
 
 ## How well it hears
 
