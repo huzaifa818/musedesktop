@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml"><img alt="Windows CI" src="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-1767d6">
+  <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-1767d6">
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-1767d6">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
 </p>
@@ -34,8 +34,8 @@ MuseDesktop is an open-source Windows desktop assistant. Bring up its compact ba
 
 | Package | Use it when | Download |
 | --- | --- | --- |
-| **Setup installer** | You want a normal per-user Windows installation, Start menu shortcut, and automatic update support. | [MuseDesktop 1.0.0 Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) |
-| **Portable archive** | You want to extract the app and run it without installing it. | [MuseDesktop 1.0.0 Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) |
+| **Setup installer** | You want a normal per-user Windows installation, Start menu shortcut, and automatic update support. | [MuseDesktop 1.0.1 Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.1/MuseDesktop-1.0.1-win-x64-Setup.exe) |
+| **Portable archive** | You want to extract the app and run it without installing it. | [MuseDesktop 1.0.1 Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.1/MuseDesktop-1.0.1-win-x64.zip) |
 
 Verify a download against the [SHA-256 checksums](https://github.com/huzaifa818/musedesktop/releases/latest/download/SHA256SUMS). Release files and notes are published on the [GitHub Releases page](https://github.com/huzaifa818/musedesktop/releases).
 

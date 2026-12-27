@@ -18,7 +18,7 @@ using System.Windows.Automation;
 
 [assembly: AssemblyTitle("MuseDesktop screen controls")]
 [assembly: AssemblyProduct("MuseDesktop")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 public sealed class ControlInfo {
   public string id, role, name;

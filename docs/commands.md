@@ -1,4 +1,4 @@
-> **Current release scope:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Any Mac or Linux examples below are historical notes from older versions, not supported v1.0.0 instructions. See the [current Windows guide](../README.md#download).
+> **Current release scope:** MuseDesktop 1.0.1 supports Windows 10 and Windows 11 (64-bit) only. Any Mac or Linux examples below are historical notes from older versions, not supported v1.0.1 instructions. See the [current Windows guide](../README.md#download).
 
 [← MuseDesktop](../README.md) · [Language guides](languages/README.md) · [Local voice setup](local.md#add-voice-with-whisper)
 
@@ -15,7 +15,7 @@ reset zoom
 open downloads
 ```
 
-[MuseDesktop 1.0.0](../README.md#download) includes [numbered navigation](#choose-a-control-by-number) and [saved workflows](#save-and-replay-a-workflow). Both work with typed commands or local Whisper on supported connections.
+[MuseDesktop 1.0.1](../README.md#download) includes [numbered navigation](#choose-a-control-by-number) and [saved workflows](#save-and-replay-a-workflow). Both work with typed commands or local Whisper on supported connections.
 
 ## What runs locally?
 

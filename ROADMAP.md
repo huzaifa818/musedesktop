@@ -1,6 +1,6 @@
 # MuseDesktop roadmap
 
-> **Current release scope:** MuseDesktop 1.0.0 is now a Windows-only desktop release (Windows 10/11, 64-bit). Release notes below v1.0.0 are historical and may describe macOS or Linux behavior that is no longer shipped or supported. See the [current download guide](README.md#download).
+> **Current release scope:** MuseDesktop 1.0.1 is now a Windows-only desktop release (Windows 10/11, 64-bit). Release notes below v1.0.1 are historical and may describe macOS or Linux behavior that is no longer shipped or supported. See the [current download guide](README.md#download).
 
 **First, make everyday commands dependable.** You should be able to install MuseDesktop, open an app, scroll a page, type in the intended window and stop the moment you take over. A missed command is frustrating. A command that reaches the wrong window can do harm. We fix that risk first.
 
@@ -8,9 +8,9 @@ Until 31 December 2026, we’re focusing on fixing bugs instead of adding new fe
 
 The [latest release](https://github.com/huzaifa818/musedesktop/releases/latest) tells you what you can download. A change merged into `main` can still be waiting for a release. [Join the discussion about priorities](https://github.com/huzaifa818/musedesktop/discussions/296) or read the [original roadmap conversation](https://github.com/huzaifa818/musedesktop/issues/144).
 
-## Now · 1.0.0 and reliability
+## Now · 1.0.1 and reliability
 
-[MuseDesktop 1.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.0) pauses far less when nothing has gone wrong. It notices more scrolls on web pages, and it can tell that a click worked even if the result shows elsewhere in the window. An AI that makes a mistake can correct itself, also in a live conversation. MuseDesktop rarely asks before it accepts cookies, and its messages name the real cause, such as a used-up quota, instead of your internet connection. Steps on Windows 11 are faster, a crash on Macs is fixed, and typing and buttons work in GNOME’s newer apps and in apps built with Qt on X11.
+[MuseDesktop 1.0.1](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.1) pauses far less when nothing has gone wrong. It notices more scrolls on web pages, and it can tell that a click worked even if the result shows elsewhere in the window. An AI that makes a mistake can correct itself, also in a live conversation. MuseDesktop rarely asks before it accepts cookies, and its messages name the real cause, such as a used-up quota, instead of your internet connection. Steps on Windows 11 are faster, a crash on Macs is fixed, and typing and buttons work in GNOME’s newer apps and in apps built with Qt on X11.
 
 [MuseDesktop 0.9.17](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.17) finishes more of what you ask for. A long request pauses so you can carry on, instead of ending as a failure, and an AI that asks for an impossible close-up can correct itself. A small AI on your own computer makes MuseDesktop ask far less often before harmless clicks. “Stop” ends listening in more than 60 languages. On Macs, the first click in another window counts. On Windows 11 26H2, MuseDesktop can see the screen again. On Linux, it finds the right screen on more computers with two monitors, and `musedesktop-cli` can type when you answer over SSH.
 
