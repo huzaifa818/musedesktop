@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← اللغات](README.md) · العربية · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — أفضل بديل مفتوح المصدر لـ OpenAI Skydive
-
 **MuseDesktop وكيل ذكاء اصطناعي مجاني لسطح المكتب يعمل على macOS وWindows وLinux.** اطلب منه صوتيًا أو كتابةً أن يفتح التطبيقات وينقر ويكتب في نوافذ مختلفة. استخدم [Codex](#connections) عبر Codex أو اختر [Gemini Live](#connections). وللعمل دون اتصال بالإنترنت، استخدم [Ollama](#local) و[Whisper](#local).
-
-**[التنزيل](#download)** · [التسوّق بالصوت · ٣٣ ثانية](https://huzaifa818.github.io/musedesktop/#demo) · [الإعداد الأول](#quick-start) · [مقارنة بين MuseDesktop وOpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="التسوّق بالصوت · ٣٣ ثانية"></a>
@@ -95,21 +93,11 @@
 
 <a id="compare"></a>
 
-## مقارنة بين MuseDesktop وOpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| التنزيل | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| اختيار الاتصال | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [التكاليف](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **هل أحتاج إلى Codex؟** لا. تعمل الأوامر المدمجة دون حساب. قد تفرض الخدمات السحابية رسومًا إضافية.
 
 **هل يمكنني استخدام الصوت دون إنترنت؟** نعم. **Keep it on this Mac** / **this PC** — خاص ومجاني بعد تنزيل واحد حجمه 1.9 GB. [تشغيل النماذج محليًا](#local)
 
 **ماذا يمكنني أن أطلب من MuseDesktop؟** «أشر إلى زر كتم الصوت.»
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ npm run musedesktop -- whisper
 <a id="latency"></a>
 
 ## سرعة الاستجابة
-
-في اختبار على سطح مكتب مُحاكى، تغيّرت الخلفية من الأزرق إلى الأحمر أثناء الكلام. سمّت الإجابات الثماني اللون الأحمر. وسيط الاتصال ثم من نهاية الكلام حتى طلب أول إجراء كان 0.83 و1.31 ثانية لـ Gemini 4 Live من Google و3.47 و1.16 ثانية لـ Gemini 3.8 Live من OpenRouter. يتوقّف القياس قبل النقر. حدّ Gemini Live هو [إطار واحد في الثانية](https://aistudio.google.com/docs/live-api/capabilities#sending-video). يواصل [Skydive](https://developers.openai.com/codex) المشاهدة والاستماع أثناء العمل، ويقيس اختباره رؤية التغيّر والنقر.
 
 على M3 Max بذاكرة 48 GB استغرق التمرير عبر Whisper الجاهز 369 ملّي ثانية من آخر صوت حتى طلب التمرير، و309 في الإعادة. لم يحتج الأمر إلى لقطة. في 20 محاولة مع شريط مفتوح، كان وسيط `label` يساوي 7.7 ملّي ثانية. يحسب الجدول سبع محاولات لكل نموذج، من الصورة في الذاكرة إلى التحقّق من العلامة. تعرّف MiniCPM على اللون الجديد ست مرات من ست، بوسيط 1.31 ثانية للنص. وفي اختبار مستقل خفّض Memory Saver الذروة من 11.47 إلى 9.89 GiB.
 
