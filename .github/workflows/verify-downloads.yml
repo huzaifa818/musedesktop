@@ -19,11 +19,12 @@ jobs:
     name: Verify Windows release assets
     runs-on: windows-latest
     timeout-minutes: 10
+    env:
+      TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag || 'v1.0.0' }}
     steps:
       - name: Download the published release files
         shell: pwsh
         env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name || 'v1.0.0' }}
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = "Stop"
@@ -47,8 +48,6 @@ jobs:
           }
       - name: Verify SHA-256 checksums and updater manifest
         shell: pwsh
-        env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name || 'v1.0.0' }}
         run: |
           $ErrorActionPreference = "Stop"
           $version = $env:TAG.Substring(1)
