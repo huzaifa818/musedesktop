@@ -109,6 +109,7 @@ class MuseBridge {
         : "waiting";
   }
   async ask(text, { timeoutMs = 180_000, image = null, signal } = {}) {
+    if (signal?.aborted) return Promise.reject(Error("Cancelled"));
     const id = this.nextId++;
     const reply = new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
