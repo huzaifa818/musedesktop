@@ -24,7 +24,7 @@
 
 | Shopping | Stargazing |
 | --- | --- |
-| <a href="https://huzaifa818.github.io/musedesktop/#shopping"><img src="docs/demo/shopping-preview.jpg" width="420" alt="Shopping demo"></a> | [![Stargazing demo](docs/demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing) |
+| [![Shopping demo](docs/demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#shopping) | [![Stargazing demo](docs/demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing) |
 
 <p align="center">
   <a href="#download"><strong>Download</strong></a> ·
