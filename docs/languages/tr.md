@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Diller](README.md) · Türkçe · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — OpenAI Skydive’a en iyi açık kaynaklı alternatif
-
 **MuseDesktop, macOS, Windows ve Linux için ücretsiz bir yapay zekâ asistanıdır.** Hangi uygulamaları açacağını, nereye tıklayacağını ve farklı pencerelere ne yazacağını sesle veya metinle belirtin. [Codex](#connections)’yi Codex üzerinden kullanın ya da [Gemini Live](#connections)’ı seçin. [Ollama](#local) ve [Whisper](#local) ile çevrimdışı çalışabilirsiniz.
-
-**[İndirme](#download)** · [Sesle alışveriş · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [İlk kurulum](#quick-start) · [MuseDesktop ve OpenAI Skydive karşılaştırması](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Sesle alışveriş · 33 s"></a>
@@ -95,21 +93,11 @@ Videoda MuseDesktop, JB Hi‑Fi’de pembe bir Instax Mini 13 buluyor, incelemel
 
 <a id="compare"></a>
 
-## MuseDesktop ve OpenAI Skydive karşılaştırması
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| İndirme | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Bağlantı ve model seçimi | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Ücretler](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Codex gerekli mi?** Hayır. Yerleşik komutlar hesap olmadan çalışır. Bulut hizmetleri ek ücret alabilir.
 
 **İnternet olmadan sesli komut verebilir miyim?** Evet. **Keep it on this Mac** / **this PC** — Tek bir 1.9 GB indirmeden sonra özel ve ücretsiz. [Yerel modelleri çalıştırma](#local)
 
 **MuseDesktop’den ne isteyebilirim?** “Mikrofonu sessize alma düğmesini göster.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live ve MiniCPM Live sessizlikte de mikrofonu ve birincil ekranı paylaş
 <a id="latency"></a>
 
 ## Yanıt süresi
-
-Benzetilmiş masaüstü testinde konuşma sırasında arka plan maviden kırmızıya değişti ve sekiz denemenin tamamında yanıt kırmızı oldu. Gemini 4 Live’da bağlantı 0.83 s, konuşma sonundan ilk eylem isteğine 1.31 s sürdü. OpenRouter üzerinden Gemini 3.8 Live’da bu medyanlar 3.47 ve 1.16 s idi. Ölçüm eylem uygulanmadan durur. Gemini Live [saniyede bir kare](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ile sınırlıdır. [Skydive](https://developers.openai.com/codex) eylem sırasında izleyip dinler. OpenAI ölçümü değişikliğin görülmesini ve tıklamayı süreye dahil eder.
 
 48 GB bellekli M3 Max’te hazır Whisper ile kaydırma komutu, son ses ile kaydırma isteği arasında 369 ms, tekrarda 309 ms sürdü. Görüntü alınmadı. Çubuk açıkken 20 `label` denemesinde ekran yenilenmeden önceki süre için medyan 7.7 ms, 95. yüzdelik 10.1 ms oldu. Tabloda her model için bellekteki görüntüyle başlayıp işareti doğrulayan yedi deneme var. MiniCPM yeni rengi altı denemenin altısında belirledi ve metin yanıtı medyanı 1.31 s oldu. Ayrı bir oturumda Memory Saver ölçülen tepe belleği 11.47 GiB’den 9.89 GiB’ye düşürdü.
 
