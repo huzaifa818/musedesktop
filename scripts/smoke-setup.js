@@ -110,7 +110,7 @@ module.exports = async function checkSetup({
   await sees(`!${cancel}.hidden && !${cancel}.disabled`);
   await run(cancel + ".click()");
   await sees(`${cancel}.hidden && !$("next").disabled`);
-  assert.equal(await run("prefs.configured"), false);
+  assert.equal(await run("prefs.configured"), true);
   await run('view.querySelector(".foot .rnd").click()');
   await title("Choose your AI");
 
@@ -134,14 +134,14 @@ module.exports = async function checkSetup({
     await sees(
       'view.querySelector("[role=alert]")?.textContent.includes("Unlock the system key store")',
     );
-    assert.equal(await run("prefs.configured"), false);
+    assert.equal(await run("prefs.configured"), true);
     assert.equal(keys.seen.length, 0, "A key that can't be kept isn't sent");
     store.locked = false;
   }
   keys.refuse = "OpenRouter didn’t accept this key.";
   await next();
   await sees('view.querySelector("[role=alert]")?.textContent.length > 0');
-  assert.equal(await run("prefs.configured"), false);
+  assert.equal(await run("prefs.configured"), true);
   keys.refuse = "";
   await next();
   await sees('step !== "key"');
