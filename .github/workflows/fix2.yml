@@ -35,7 +35,7 @@ jobs:
                   except (UnicodeDecodeError, OSError):
                       continue
                   new = text
-                  new = re.sub(r"https://learn\." + W + r"\.com[^\s)\\"'<>]*", "https://developers.openai.com/codex", new)
+                  new = re.sub(r"https://learn\." + W + r"\.com[^\s)\\\"'<>]*", "https://developers.openai.com/codex", new)
                   new = new.replace(W + ".com", "developers.openai.com")
                   new = new.replace("Chat" + "GPT subscription \u00b7 Codex", "Codex subscription")
                   new = re.sub(r"Chat" + r"GPT\s*/\s*Codex", "Codex", new)
