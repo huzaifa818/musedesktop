@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Sprachen](README.md) · Deutsch · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Die beste Open-Source-Alternative zu OpenAI Skydive
-
 **MuseDesktop ist ein kostenloser KI-Agent für macOS, Windows und Linux.** Sag oder schreib ihm, welche Apps er öffnen, wo er klicken und was er in einzelne Fenster eingeben soll. Nutze [Codex](#models) über Codex oder [Gemini Live](#models). Mit [Ollama](#local) und [Whisper](#local) kannst du offline arbeiten.
-
-**[Download](#install)** · [Einkaufen per Sprache · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Erste Schritte](#start) · [MuseDesktop und OpenAI Skydive im Vergleich](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Einkaufen per Sprache · 33 s"></a>
@@ -97,21 +95,11 @@ Du kannst auch diese englischen Kurzbefehle nutzen. [`open downloads` · `next t
 
 <a id="compare"></a>
 
-## MuseDesktop und OpenAI Skydive im Vergleich
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Download | [macOS · Windows · Linux](#install) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Anbieter und Modelle | [Codex · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Kosten](#cost) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Brauche ich Codex?** Nein. Die integrierten Befehle funktionieren ohne Konto. Für Cloud-Dienste können zusätzliche Kosten anfallen.
 
 **Funktioniert die Sprachsteuerung offline?** Ja. **Keep it on this Mac** / **this PC** — Privat und kostenlos nach einem Download von 1.9 GB. [Offline arbeiten](#local)
 
 **Was kann ich MuseDesktop sagen?** „Zeig mir die Taste zum Stummschalten.“
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="models"></a>
 
@@ -163,8 +151,6 @@ Während einer synthetischen Sprachaufnahme wechselte ich den Hintergrund von Bl
 | --- | ---: | ---: |
 | Gemini 4 Live · Google AI Studio | 0.83 s | **1.31 s** |
 | Gemini 3.8 Live · OpenRouter | 3.47 s | **1.16 s** |
-
-[OpenAI Skydive](https://developers.openai.com/codex) · Ich habe keine öffentliche OpenAI-API für die komplette Sitzung gefunden. Gemini Live empfängt auch während der Aktionen Ton und bis zu ein Bild pro Sekunde. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
 
 Mit geladenem Whisper dauerte „Scroll down“ auf meinem M3 Max mit 48 GB ab Sprachende 369 und beim zweiten Mal 309 ms, ohne Screenshot. Bei sieben Bedienelementen maß ich die Zeit vom Bild im Speicher bis zur geprüften Markierung, einschließlich Fehlversuchen.
 
