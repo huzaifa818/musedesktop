@@ -1,5 +1,7 @@
 # How I got a page to scroll in 266 ms
 
+> **Current release scope:** This is historical voice and latency research. Mac and Linux test notes refer to older test environments, not current desktop support. MuseDesktop 1.0.0 supports Windows 10/11 (64-bit) only. See the [current Windows guide](../README.md#download).
+
 When I say “scroll down”, my computer already knows which window has focus. Sending a picture of it to a model adds a round trip. I let Whisper start transcribing the command during the pause at the end of my sentence. By the time MuseDesktop decides I’ve stopped speaking, the words are usually ready.
 
 **266 ms** was the median time from the last voiced audio block to the first changed pixels in my test window. I had Codex connected and GPT-6.1 Terra selected. **Whisper alone took 267 ms.** Neither set of scrolls called a vision model. I wouldn't buy an API key to speed up a scroll.
