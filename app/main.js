@@ -15,8 +15,8 @@ const {
   shell,
 } = require("electron");
 
-if (process.platform !== "win32") {
-  console.error("MuseDesktop supports Windows 10 and Windows 11 only.");
+if (app.isPackaged && process.platform !== "win32") {
+  console.error("MuseDesktop 1.0.0 supports Windows 10 and Windows 11 only.");
   app.exit?.(1);
   return;
 }
