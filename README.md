@@ -9,7 +9,7 @@
   <a href="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-1767d6">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
-  <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-1767d6">
+  <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-1767d6">
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@
 
 MuseDesktop is a free, open-source desktop assistant. Press a shortcut, speak or type what you want, and MuseDesktop works across your open windows — opening apps, pointing at controls, clicking, scrolling, typing and answering questions in a small bar that stays out of your way.
 
-Version 1 focuses on a fast, dependable Windows experience, with macOS and Linux builds produced from the same codebase. The interface is in English, with Roman Urdu and English voice matching, so natural commands such as “scroll karo” and “open downloads” both work.
+Version 1 focuses on a fast, dependable Windows experience. The interface is in English, with Roman Urdu and English voice matching, so natural commands such as “scroll karo” and “open downloads” both work.
 
 You choose how MuseDesktop thinks:
 
@@ -66,7 +66,7 @@ You choose how MuseDesktop thinks:
 
 ## Download
 
-Download **MuseDesktop 1.0.0** for your system:
+Download **MuseDesktop 1.0.0** for Windows:
 
 | Desktop | Download | Requirements |
 | --- | --- | --- |
@@ -86,22 +86,10 @@ Download **MuseDesktop 1.0.0** for your system:
 
 Prefer no installer? Download the Portable (.zip), extract it anywhere, and run `MuseDesktop.exe` from the extracted folder.
 
-**macOS**
-
-1. Download the disk image (.dmg).
-2. Open it and drag **MuseDesktop** into **Applications**.
-3. Launch MuseDesktop and allow the microphone and accessibility permissions setup asks for.
-
-**Linux**
-
-1. Download the AppImage.
-
-Keep the AppImage in a folder you can write to so updates work smoothly. Desktop-specific notes are in [`docs/linux.md`](docs/linux.md).
-
 ## Quick start
 
 1. Open MuseDesktop and follow setup. It checks your microphone, helps you choose an AI connection, and turns on the permissions you approve.
-2. Press **Ctrl + Space** (or choose **Ask MuseDesktop** from the tray/menu bar) to show the bar.
+2. Press **Ctrl + Space** (or choose **Ask MuseDesktop** from the tray) to show the bar.
 3. Speak, or type a request and press **Enter**.
 4. Press **Stop** at any time to end the current task. Press `Esc` during a task to stop, and again to hide the bar.
 
@@ -121,7 +109,7 @@ scroll down
 | `scroll down` · `scroll up 400` | Scrolls under the pointer |
 | `click` | Clicks at the pointer |
 | `type Hello` | Types into the active app |
-| `press primary+a` | Sends Ctrl+A on Windows/Linux, Command+A on macOS |
+| `press primary+a` | Sends Ctrl+A on Windows |
 | `label Look here` | Shows a temporary label on screen |
 | `screenshot` | Copies the screen to the clipboard |
 | `next tab` · `zoom in` | Browser and window navigation |
@@ -158,7 +146,7 @@ Change any level at any time in **Settings**. Recommended starting point: keep e
 
 What each permission is for:
 
-- **Microphone** — voice commands. On Windows and macOS, speech is turned into text on your computer by default. Check **Settings → Voice** to see who hears you with your chosen AI connection.
+- **Microphone** — voice commands. On Windows, speech is turned into text on your computer by default. Check **Settings → Voice** to see who hears you with your chosen AI connection.
 - **Screen** — screenshots are taken only when a request needs to see the screen, or during a live conversation you start.
 - **Accessibility / automation** — clicking, scrolling and typing in other apps.
 - **Files and folders** — opening folders and files you ask for, such as Downloads.
@@ -175,7 +163,7 @@ Privacy notes:
 | Connection | How it works | What you need |
 | --- | --- | --- |
 | **Muse extension** | Connects through the bundled browser extension | The extension in `extension/`; no API key |
-| **Keep it on this PC/Mac** | Speech and screen understanding run locally | One download during setup |
+| **Keep it on this PC** | Speech and screen understanding run locally | One download during setup |
 | **API key** | Sends text and a screenshot on demand to your provider | A key from a supported provider |
 | **Your own server** | Sends requests to an address you control | A compatible server, such as Ollama or LM Studio |
 
@@ -183,7 +171,7 @@ You can change connection later in **Settings → Your AI**. The current connect
 
 ## Build from source
 
-Use **Node.js 24** and npm. On Linux, install the desktop tools in [`docs/linux.md`](docs/linux.md) first.
+Use **Node.js 24** and npm on Windows.
 
 ```bash
 git clone https://github.com/huzaifa818/musedesktop.git
@@ -199,8 +187,8 @@ Useful commands:
 | `npm run check` | Check formatting and run the offline tests |
 | `npm run smoke` | Launch an isolated graphical test with synthetic screen data |
 | `npm run cli -- "request"` | Run a text request from the command line |
-| `npm run pack` | Build and inspect an unpacked app for your OS |
-| `npm run dist` | Build installers and archives for your platform |
+| `npm run pack` | Build and inspect an unpacked Windows app |
+| `npm run dist` | Build Windows Setup and Portable archives |
 | `npm run audit:deps` | Check dependencies for known vulnerabilities |
 
 ## Project structure
