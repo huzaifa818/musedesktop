@@ -44,20 +44,25 @@ jobs:
               return t
           sub(root/'package-lock.json', lock)
           targets = set(root.glob('*.md'))
-          targets |= set(root.glob('docs/**/*.md'))
-          targets |= set(root.glob('docs/**/*.html'))
+          targets |= set(root.glob('docs/*.md'))
+          targets |= set(root.glob('docs/*.html'))
           targets.add(root/'.github/workflows/verify-downloads.yml')
           targets.add(root/'extension/manifest.json')
           targets.add(root/'test/website.test.js')
           for p in sorted(targets):
               if p.exists():
                   sub(p, lambda t: t.replace(old, new).replace('1\\.0\\.0', '1\\.0\\.1'))
+          def languages(t):
+              t = t.replace('Windows 1.0.0 release clearly', 'Windows 1.0.1 release clearly')
+              return t.replace('1\\.0\\.0', '1\\.0\\.1')
+          sub(root/'test/languages.test.js', languages)
           sub(root/'app/updates.js', lambda t: t.replace(f'MuseDesktop {old} publishes', f'MuseDesktop {new} publishes'))
-          sub(root/'app/main.js', lambda t: t.replace(f'VERSION = "{old}"', f'VERSION = "{new}"'))
+          sub(root/'app/main.js', lambda t: t.replace(f'MuseDesktop {old} supports', f'MuseDesktop {new} supports'))
           def assembly(t):
               t = t.replace(f'AssemblyVersion("{old}.0")', f'AssemblyVersion("{new}.0")')
-              return t.replace(f'AssemblyFileVersion("{old}.0")', f'AssemblyFileVersion("{new}.0")')
-          for p in root.glob('native/**/*.cs'):
+              t = t.replace(f'AssemblyFileVersion("{old}.0")', f'AssemblyFileVersion("{new}.0")')
+              return t.replace(f'"{old}.0"', f'"{new}.0"')
+          for p in list(root.glob('app/**/*.cs')) + list(root.glob('native/**/*.cs')):
               sub(p, assembly)
           def commands(t):
               t = re.sub(r'\|maria\b', '', t)
