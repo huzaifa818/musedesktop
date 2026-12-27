@@ -18,21 +18,39 @@ test("every link inside the website leads somewhere", () => {
     if (/^https:/.test(link)) continue;
     const [file, hash] = link.split("#");
     if (file) assert.ok(existsSync(join(docs, file)), link);
-    else assert.ok(ids.has(hash), link);
+    else assert.ok(ids.has(hash), hash);
   }
-  // Other pages and the README link to these.
-  for (const id of ["demo", "stargazing", "recording", "latency", "questions"])
+  for (const id of [
+    "demo",
+    "stargazing",
+    "recording",
+    "latency",
+    "questions",
+  ]) {
     assert.ok(ids.has(id), id);
+  }
 });
 
-test("the website offers the current version for each system", () => {
-  const downloads = links.filter((link) => link.includes("/download/"));
-  const base = `https://github.com/huzaifa818/musedesktop/releases/download/v${version}/MuseDesktop-${version}-`;
-  assert.deepEqual(
-    downloads,
-    ["win-x64-Setup.exe"].map((name) => base + name),
+test("the website exposes Windows downloads only", () => {
+  const downloads = links.filter(
+    (link) => link.includes("/releases/") && link.includes("/download/"),
   );
+  const base = `https://github.com/huzaifa818/musedesktop/releases/download/v${version}/MuseDesktop-${version}-`;
+  assert.deepEqual(downloads, [
+    base + "win-x64-Setup.exe",
+    `https://github.com/huzaifa818/musedesktop/releases/download/v${version}/MuseDesktop-${version}-win-x64.zip`,
+  ]);
   assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
+  assert.match(page, /Windows 10 and Windows 11/);
+  assert.doesNotMatch(page, /Skydive|macOS|AppImage|Apple silicon/);
+});
+
+test("package metadata and Electron builder targets are Windows-only", () => {
+  const manifest = require("../package.json");
+  assert.deepEqual(manifest.os, ["win32"]);
+  assert.equal(manifest.build.mac, undefined);
+  assert.equal(manifest.build.linux, undefined);
+  assert.deepEqual(manifest.build.win.target, ["nsis", "zip"]);
 });
 
 test("the website loads nothing from other servers", () => {
@@ -48,4 +66,39 @@ test("the website loads nothing from other servers", () => {
       readFileSync(join(docs, file), "utf8"),
       /https?:|fetch\(|XMLHttpRequest|sendBeacon/,
     );
+});
+
+test("release workflows verify Windows assets and preserve releases", () => {
+  const release = readFileSync(
+    join(__dirname, "../.github/workflows/release.yml"),
+    "utf8",
+  );
+  const verify = readFileSync(
+    join(__dirname, "../.github/workflows/verify-downloads.yml"),
+    "utf8",
+  );
+  for (const file of [
+    "dist/MuseDesktop-*-win-x64-Setup.exe",
+    "dist/MuseDesktop-*-win-x64-Setup.exe.blockmap",
+    "dist/MuseDesktop-*-win-x64.zip",
+    "dist/latest.yml",
+  ])
+    assert.ok(release.includes(file), "release workflow: " + file);
+  for (const name of [
+    "$prefix-Setup.exe",
+    "$prefix-Setup.exe.blockmap",
+    "$prefix.zip",
+    "latest.yml",
+    "SHA256SUMS",
+  ])
+    assert.ok(verify.includes(name), "verify workflow: " + name);
+  assert.match(
+    release,
+    /sha256sum "\$setup" "\$blockmap" "\$portable" latest\.yml/,
+  );
+  assert.match(release, /Refusing to overwrite published assets/);
+  assert.doesNotMatch(release, /--clobber/);
+  assert.match(verify, /pull_request:/);
+  assert.match(verify, /v1\.0\.0/);
+  assert.match(verify, /SHA-256 mismatch or missing checksum/);
 });

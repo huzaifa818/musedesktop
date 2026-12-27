@@ -8,21 +8,83 @@ const { validate, maxRounds, LocalCommands } = require("./commands");
 const { View } = require("./zoom");
 
 const PORT = Number(process.env.MUSEDESKTOP_PORT || 8766);
+const PAIRING_MAX_FAILURES = 5;
+const PAIRING_WINDOW_MS = 60_000;
+const PAIRING_LOCK_MS = 60_000;
 const hash = (v) => crypto.createHash("sha256").update(String(v)).digest("hex");
 const safeEqual = (a, b) =>
   a.length === b.length &&
   crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 class MuseBridge {
-  constructor({ tokenHash = null, onTokenHash = null } = {}) {
+  constructor({
+    tokenHash = null,
+    onTokenHash = null,
+    pairingState = null,
+    onPairingState = null,
+  } = {}) {
     this.queue = [];
+    this.queueEpoch = crypto.randomUUID();
     this.waiters = new Map();
     this.pairing = null;
     this.tokenHash = tokenHash;
     this.onTokenHash = onTokenHash;
+    this.pairingState = {
+      failures: Number.isSafeInteger(pairingState?.failures)
+        ? Math.max(0, Math.min(PAIRING_MAX_FAILURES, pairingState.failures))
+        : 0,
+      windowStartedAt: Number.isFinite(pairingState?.windowStartedAt)
+        ? Math.max(0, pairingState.windowStartedAt)
+        : 0,
+      lockedUntil: Number.isFinite(pairingState?.lockedUntil)
+        ? Math.max(0, pairingState.lockedUntil)
+        : 0,
+    };
+    this.onPairingState = onPairingState;
     this.lastHeartbeat = 0;
     this.server = null;
     this.nextId = 1;
+  }
+  savePairingState() {
+    this.onPairingState?.({ ...this.pairingState });
+  }
+  pairingLockout(now = Date.now()) {
+    if (this.pairingState.lockedUntil > now)
+      return Math.ceil((this.pairingState.lockedUntil - now) / 1000);
+    if (
+      this.pairingState.windowStartedAt &&
+      now - this.pairingState.windowStartedAt >= PAIRING_WINDOW_MS
+    ) {
+      this.pairingState = {
+        failures: 0,
+        windowStartedAt: now,
+        lockedUntil: 0,
+      };
+      this.savePairingState();
+    }
+    return 0;
+  }
+  failedPairing(now = Date.now()) {
+    this.pairingLockout(now);
+    if (!this.pairingState.windowStartedAt)
+      this.pairingState.windowStartedAt = now;
+    this.pairingState.failures++;
+    if (this.pairingState.failures >= PAIRING_MAX_FAILURES) {
+      this.pairingState.failures = PAIRING_MAX_FAILURES;
+      this.pairingState.lockedUntil = now + PAIRING_LOCK_MS;
+    }
+    this.savePairingState();
+    return this.pairingState.lockedUntil > now
+      ? Math.ceil((this.pairingState.lockedUntil - now) / 1000)
+      : 0;
+  }
+  resetPairingFailures() {
+    this.pairingState = {
+      failures: 0,
+      windowStartedAt: 0,
+      lockedUntil: 0,
+    };
+    this.savePairingState();
   }
   startPairing() {
     const code = String(crypto.randomInt(100000, 1000000));
@@ -47,6 +109,7 @@ class MuseBridge {
         : "waiting";
   }
   async ask(text, { timeoutMs = 180_000, image = null, signal } = {}) {
+    if (signal?.aborted) return Promise.reject(Error("Cancelled"));
     const id = this.nextId++;
     const reply = new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -84,10 +147,11 @@ class MuseBridge {
     return reply;
   }
   handleReply(id, text) {
-    const waiter =
-      this.waiters.get(Number(id)) || [...this.waiters.values()][0];
+    const messageId = Number(id);
+    if (!Number.isSafeInteger(messageId) || messageId < 1) return false;
+    const waiter = this.waiters.get(messageId);
     if (!waiter) return false;
-    this.waiters.clear();
+    this.waiters.delete(messageId);
     waiter.resolve(String(text || ""));
     return true;
   }
@@ -112,28 +176,38 @@ class MuseBridge {
           return send(res, 400, { error: "bad_json" });
         }
         if (req.method === "POST" && url.pathname === "/pair/confirm") {
-          if (!this.pairing || this.pairing.expiresAt < Date.now())
+          const now = Date.now();
+          const retryAfterSeconds = this.pairingLockout(now);
+          if (retryAfterSeconds)
+            return send(res, 429, {
+              error: "pairing_locked",
+              retryAfterSeconds,
+              message:
+                "Too many incorrect codes. Try pairing again after the lockout.",
+            });
+          if (!this.pairing || this.pairing.expiresAt < now)
             return send(res, 410, { error: "pairing_expired" });
           if (!safeEqual(hash(body.code || ""), this.pairing.codeHash)) {
-            this.pairing.attempts = (this.pairing.attempts || 0) + 1;
-            if (this.pairing.attempts >= 5) {
-              this.pairing = null;
+            const retryAfter = this.failedPairing(now);
+            if (retryAfter)
               return send(res, 429, {
                 error: "pairing_locked",
+                retryAfterSeconds: retryAfter,
                 message:
-                  "Too many incorrect codes. Start pairing again in MuseDesktop.",
+                  "Too many incorrect codes. Try pairing again after the lockout.",
               });
-            }
             return send(res, 401, {
               error: "pairing_code_mismatch",
-              attemptsRemaining: 5 - this.pairing.attempts,
+              attemptsRemaining:
+                PAIRING_MAX_FAILURES - this.pairingState.failures,
             });
           }
           const token = crypto.randomBytes(32).toString("hex");
           this.tokenHash = hash(token);
           this.onTokenHash?.(this.tokenHash);
           this.pairing = null;
-          this.lastHeartbeat = Date.now();
+          this.resetPairingFailures();
+          this.lastHeartbeat = now;
           return send(res, 200, { ok: true, token });
         }
         const token = (req.headers.authorization || "").replace(
@@ -158,19 +232,23 @@ class MuseBridge {
         if (url.pathname === "/muse/queue") {
           const rawSince = url.searchParams.get("since");
           const since = rawSince === null ? 0 : Number(rawSince);
-          if (!Number.isInteger(since) || since < 0)
+          if (!Number.isSafeInteger(since) || since < 0)
             return send(res, 400, { error: "invalid_since" });
           const messages = this.queue.filter((m) => m.id > since);
-          // queue cursor
-          const latestId = this.queue.length
-            ? this.queue[this.queue.length - 1].id
-            : 0;
+          const latestId = this.nextId - 1;
+          const oldestId = this.queue[0]?.id ?? latestId + 1;
+          const cursor = messages.length
+            ? messages[messages.length - 1].id
+            : Math.max(since, latestId);
           return send(res, 200, {
             ok: true,
+            queueEpoch: this.queueEpoch,
             messages,
             items: messages,
-            cursor: messages.length ? messages[messages.length - 1].id : since,
+            cursor,
+            oldestId,
             latestId,
+            truncated: since > 0 && since < oldestId - 1,
           });
         }
         if (url.pathname === "/muse/reply")
@@ -178,13 +256,20 @@ class MuseBridge {
         return send(res, 404, { error: "not_found" });
       });
     });
-    this.server.on("error", () => {});
-    this.server.listen(port, "127.0.0.1");
-    return this.server;
+    const server = this.server;
+    server.once("error", (error) => {
+      this.serverError = error;
+      if (this.server === server) this.server = null;
+      console.error("MuseDesktop local bridge failed:", error.message);
+    });
+    server.listen(port, "127.0.0.1");
+    return server;
   }
-  close() {
-    this.server?.close();
+  close(callback) {
+    const server = this.server;
     this.server = null;
+    if (server?.listening) server.close(callback);
+    else callback?.();
   }
 }
 

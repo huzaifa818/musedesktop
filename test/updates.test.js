@@ -16,48 +16,33 @@ const release = (version, ...names) => ({
     state: "uploaded",
   })),
 });
-const mac = release("0.10.1", "mac-arm64.zip", "latest-mac.yml");
+const windows = release("1.0.1", "win-x64-Setup.exe", "latest.yml");
 const manifest = {
-  version: "0.10.1",
+  version: "1.0.1",
   files: [
     {
-      url: "MuseDesktop-0.10.1-mac-arm64.zip",
+      url: "MuseDesktop-1.0.1-win-x64-Setup.exe",
       sha512: Buffer.alloc(64).toString("base64"),
     },
   ],
 };
-test("updates select the newest stable platform and architecture, even for split releases", () => {
+test("updates select only the newest stable Windows installer", () => {
   const list = [
-    { ...mac, draft: true, tag_name: "v1.0.0" },
-    { ...mac, prerelease: true, tag_name: "v2.0.0" },
-    release("4.0.0-beta", "mac-arm64.zip"),
-    release("0.9.9", "mac-arm64.zip"),
-    mac,
-    release(
-      "0.9.1",
-      "win-x64-Setup.exe",
-      "latest.yml",
-      "linux-x64.AppImage",
-      "latest-linux.yml",
-    ),
+    { ...windows, draft: true, tag_name: "v2.0.0" },
+    { ...windows, prerelease: true, tag_name: "v3.0.0" },
+    release("4.0.0-beta", "win-x64-Setup.exe"),
+    release("0.9.9", "win-x64-Setup.exe", "latest.yml"),
+    windows,
   ];
   const latest = (os, arch = "x64", version = "0.8.3") =>
     findUpdate(list, version, os, arch);
-  assert.equal(latest("darwin", "arm64").version, "0.10.1");
-  assert.equal(latest("darwin"), undefined);
-  assert.equal(latest("darwin", "arm64", "0.10.1"), undefined);
-  assert.equal(latest("win32").version, "0.9.1");
-  assert.ok(latest("linux").automatic);
-  assert.equal(latest("linux", "arm64"), undefined);
+  assert.equal(latest("win32").version, "1.0.1");
+  assert.equal(latest("win32", "arm64"), undefined);
   assert.equal(latest("win32", "x64", "1.0.1"), undefined);
-  assert.equal(
-    findUpdate([release("0.8.8", "linux-x64.tar.gz")], "0.8.0", "linux", "x64")
-      .automatic,
-    false,
-  );
+  assert.equal(latest("linux"), undefined);
 });
-test("manifest must match the selected version, filename and SHA-512 format", () => {
-  const target = findUpdate([mac], "0.6.1", "darwin", "arm64");
+test("manifest must match the Windows installer filename and SHA-512 format", () => {
+  const target = findUpdate([windows], "0.6.1", "win32", "x64");
   verifyManifest(manifest, target);
   for (const bad of [
     { version: "1.0.0" },
@@ -67,7 +52,15 @@ test("manifest must match the selected version, filename and SHA-512 format", ()
       files: [
         ...manifest.files,
         {
-          url: "https://example.org/foo.zip",
+          url: "https://example.org/foo.exe",
+          sha512: manifest.files[0].sha512,
+        },
+      ],
+    },
+    {
+      files: [
+        {
+          url: "MuseDesktop-1.0.1-win-x64.zip",
           sha512: manifest.files[0].sha512,
         },
       ],
@@ -91,14 +84,14 @@ function fixture(answers, overrides = {}) {
   };
   const client = new Updates({
     app: { getVersion: () => "0.6.2", isPackaged: true },
-    platform: "darwin",
-    arch: "arm64",
+    platform: "win32",
+    arch: "x64",
     request: async (url) => {
       assert.match(
         url,
         /^https:\/\/api.github.com\/repos\/huzaifa818\/musedesktop\/releases\?/,
       );
-      return Response.json([mac]);
+      return Response.json([windows]);
     },
     ask: async ({ action }) => {
       events.push(action || "OK");
@@ -121,7 +114,7 @@ test("download and restart are separate user choices", async () => {
   assert.equal(engine.autoDownload, false);
   assert.ok(
     events.includes(
-      "https://github.com/huzaifa818/musedesktop/releases/download/v0.10.1/",
+      "https://github.com/huzaifa818/musedesktop/releases/download/v1.0.1/",
     ),
   );
   assert.ok(!events.includes("install"));
@@ -144,7 +137,7 @@ test("Chinese update prompts preserve version numbers and the choice to defer", 
     });
     await client.check();
     assert.equal(prompt.action, download);
-    assert.match(prompt.title, /MuseDesktop 0\.10\.1/);
+    assert.match(prompt.title, /MuseDesktop 1\.0\.1/);
     assert.match(prompt.text, /0\.6\.2/);
     assert.deepEqual(events, []);
   }
@@ -170,7 +163,7 @@ test("a source build only opens the official release page", async () => {
   await client.check();
   assert.equal(
     target,
-    "https://github.com/huzaifa818/musedesktop/releases/tag/v0.10.1",
+    "https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.1",
   );
   assert.deepEqual(events, ["View release"]);
 });
@@ -186,7 +179,7 @@ async function daily(answers = [], overrides = {}) {
   return { ...all, offers };
 }
 const address =
-  "https://github.com/huzaifa818/musedesktop/releases/download/v0.10.1/";
+  "https://github.com/huzaifa818/musedesktop/releases/download/v1.0.1/";
 test("a daily check downloads quietly and then offers a restart", async () => {
   const shown = [];
   const { client, events, engine, offers } = await daily([], {
@@ -196,14 +189,14 @@ test("a daily check downloads quietly and then offers a restart", async () => {
   // No question and no window. Quitting installs it, and nothing restarts.
   assert.deepEqual(events, [address, "download"]);
   assert.deepEqual(shown, []);
-  assert.deepEqual(offers, ["0.10.1"]);
+  assert.deepEqual(offers, ["1.0.1"]);
   assert.equal(engine.autoInstallOnAppQuit, true);
   // Later means until the next check, which doesn't download it again.
   client.later();
   assert.equal(client.offer, null);
   await client.check(false);
   assert.deepEqual(events, [address, "download"]);
-  assert.equal(client.offer.version, "0.10.1");
+  assert.equal(client.offer.version, "1.0.1");
   await client.restart();
   assert.deepEqual(events.slice(2), ["stop", "install"]);
 });
@@ -233,14 +226,14 @@ test("a copy that can’t replace itself gets a link and no download", async () 
   });
   await client.check(false);
   assert.deepEqual(events, []);
-  assert.deepEqual(offers, ["0.10.1"]);
+  assert.deepEqual(offers, ["1.0.1"]);
   assert.equal(client.ready, undefined);
   await client.restart();
   assert.deepEqual(events, []);
   await client.page();
   assert.equal(
     opened,
-    "https://github.com/huzaifa818/musedesktop/releases/tag/v0.10.1",
+    "https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.1",
   );
 });
 test("Check now on a packaged copy that can’t install offers only the release page", async () => {
@@ -255,7 +248,7 @@ test("Check now on a packaged copy that can’t install offers only the release 
   await client.check();
   assert.deepEqual(events, ["View release", "View release"]);
   assert.deepEqual(opened, [
-    "https://github.com/huzaifa818/musedesktop/releases/tag/v0.10.1",
+    "https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.1",
   ]);
   assert.equal(client.ready, undefined);
 });
@@ -270,7 +263,7 @@ test("a daily check that fails says nothing and tries again", async () => {
   assert.deepEqual(offers, []);
   engine.downloadUpdate = downloadUpdate;
   await client.check(false);
-  assert.deepEqual(offers, ["0.10.1"]);
+  assert.deepEqual(offers, ["1.0.1"]);
 });
 test("Check now joins a download that already started", async () => {
   const shown = [];
@@ -287,7 +280,7 @@ test("Check now joins a download that already started", async () => {
   await started.promise;
   shown.length = 0;
   await client.check();
-  assert.deepEqual(shown, [["Getting MuseDesktop 0.10.1", 0]]);
+  assert.deepEqual(shown, [["Getting MuseDesktop 1.0.1", 0]]);
   file.resolve();
   await check;
   assert.deepEqual(events, [address, "Restart", "stop", "install"]);
@@ -314,8 +307,8 @@ test("Check now preserves progress when joining an in-progress download", async 
   await client.check();
   assert.equal(client.percent, 65);
   assert.deepEqual(shown, [
-    ["Getting MuseDesktop 0.10.1", 0],
-    ["Getting MuseDesktop 0.10.1", 65],
+    ["Getting MuseDesktop 1.0.1", 0],
+    ["Getting MuseDesktop 1.0.1", 65],
   ]);
   file.resolve();
   await check;
@@ -331,60 +324,44 @@ test("a rejected update takes its offer back", async () => {
   fail(Error("The signature doesn’t match"));
   assert.equal(client.ready, null);
   assert.equal(client.offer, null);
-  assert.deepEqual(offers, ["0.10.1", undefined]);
+  assert.deepEqual(offers, ["1.0.1", undefined]);
   await client.restart();
   assert.deepEqual(events, [address, "download"]);
 });
-test("an update that gets a new file name on Linux says so", async () => {
-  const names = [];
-  let renamed;
-  const { client, engine } = await daily([], {
-    renamed: (file) => names.push(file),
-  });
-  engine.on = (event, listener) => {
-    if (event === "appimage-filename-updated") renamed = listener;
-  };
-  await client.check(false);
-  renamed("/apps/MuseDesktop-0.10.1-linux-x64.AppImage");
-  assert.deepEqual(names, ["/apps/MuseDesktop-0.10.1-linux-x64.AppImage"]);
+test("the updater ignores legacy non-Windows release assets", () => {
+  const legacy = release(
+    "2.0.0",
+    "mac-arm64.zip",
+    "latest-mac.yml",
+    "linux-x64.AppImage",
+    "latest-linux.yml",
+  );
+  assert.equal(findUpdate([legacy], "1.0.0", "win32", "x64"), undefined);
+  assert.equal(findUpdate([legacy], "1.0.0", "linux", "x64"), undefined);
 });
+
 test("turning it off during the check stops before the download", async () => {
   const { client, events, offers } = await daily([], {
     request: async () => {
       client.schedule(false);
-      return Response.json([mac]);
+      return Response.json([windows]);
     },
   });
   await client.check(false);
   assert.deepEqual(events, []);
   assert.deepEqual(offers, []);
 });
-test("only an installed copy replaces itself", () => {
-  const files = new Set([
-    "/Programs/MuseDesktop/Uninstall MuseDesktop.exe",
-    "/home/sam/Apps",
-  ]);
-  const installs = (platform, execPath, env = {}) =>
+test("only an installed Windows copy replaces itself", () => {
+  const files = new Set(["C:/Programs/MuseDesktop/Uninstall MuseDesktop.exe"]);
+  const installs = (platform, execPath) =>
     installsItself({
       platform,
       execPath,
-      env,
       exists: (file) => files.has(file.replaceAll("\\", "/")),
-      writable: (folder) => files.has(folder),
     });
-  const app = "MuseDesktop.app/Contents/MacOS/MuseDesktop";
-  assert.ok(installs("darwin", "/Applications/" + app));
-  // A disk image, or a download macOS runs from a read-only copy.
-  assert.ok(!installs("darwin", "/Volumes/MuseDesktop/" + app));
-  assert.ok(!installs("darwin", "/private/var/x/AppTranslocation/1/d/" + app));
-  assert.ok(installs("win32", "/Programs/MuseDesktop/MuseDesktop.exe"));
-  assert.ok(!installs("win32", "/Downloads/MuseDesktop/MuseDesktop.exe"));
-  const image = (folder) =>
-    installs("linux", "/tmp/musedesktop", {
-      APPIMAGE: folder + "/MuseDesktop",
-    });
-  assert.ok(image("/home/sam/Apps"));
-  assert.ok(!image("/opt"));
+  assert.ok(installs("win32", "C:/Programs/MuseDesktop/MuseDesktop.exe"));
+  assert.ok(!installs("win32", "C:/Downloads/MuseDesktop/MuseDesktop.exe"));
+  assert.ok(!installs("darwin", "/Applications/MuseDesktop"));
   assert.ok(!installs("linux", "/opt/musedesktop/musedesktop"));
 });
 
@@ -438,17 +415,17 @@ test("findUpdate skips malformed releases without aborting the check", () => {
       { tag_name: "v9.0.0" },
       { tag_name: "v9.1.0", assets: null },
       { tag_name: "v9.2.0", assets: [null, { state: "uploaded", name: 123 }] },
-      mac,
+      windows,
     ],
     "0.6.2",
-    "darwin",
-    "arm64",
+    "win32",
+    "x64",
   );
-  assert.equal(found.version, "0.10.1");
+  assert.equal(found.version, "1.0.1");
 });
 
 test("verifyManifest throws a manifest error for non-array or null-entry files", () => {
-  const target = findUpdate([mac], "0.6.1", "darwin", "arm64");
+  const target = findUpdate([windows], "0.6.1", "win32", "x64");
   for (const bad of [
     { files: "not-an-array" },
     { files: {} },
@@ -490,7 +467,7 @@ test("download progress ignores non-finite percentages and clamps valid ones", a
   });
   await client.check();
   // Once when the download starts, then for every valid number.
-  const text = "Getting MuseDesktop 0.10.1";
+  const text = "Getting MuseDesktop 1.0.1";
   assert.deepEqual(progress, [
     [text, 0],
     [text, 0],

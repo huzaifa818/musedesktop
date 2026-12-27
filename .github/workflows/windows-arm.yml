@@ -45,6 +45,8 @@ jobs:
           node -e "require('node:assert/strict').equal(process.arch,'arm64')"
           node scripts/check-lockfile.js
       - run: npm ci --ignore-scripts
+      - name: Install the pinned Electron runtime
+        run: node node_modules/electron/install.js
       - run: node --test test/native-build.test.js test/verify-programs.test.js test/whisper.test.js test/on-device.test.js
       - name: Build and verify native Electron, Koffi and both local servers
         run: npm run pack -- --arm64 --publish never

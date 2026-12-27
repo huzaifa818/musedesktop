@@ -1,5 +1,7 @@
 # Command line
 
+> **Current release scope:** The CLI notes below include historical platform behavior from older versions. The MuseDesktop 1.0.0 desktop app and supported release packages are Windows 10/11 (64-bit) only. See the [current Windows guide](../README.md#download).
+
 `musedesktop-cli` runs MuseDesktop requests from a terminal or a script, without the bar, overlay or Electron. It uses the same model clients, tool contract and batch validation as the app. It controls the desktop it runs on, so run it in a graphical session.
 
 ```sh

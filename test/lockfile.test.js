@@ -62,3 +62,38 @@ test("a missing package map or older lockfile cannot skip the checks", () => {
     /v3 lockfile/,
   );
 });
+
+test("the lockfile root must match package identity, direct dependencies and platform", () => {
+  const manifest = {
+    name: "sample-app",
+    version: "1.2.3",
+    dependencies: { example: "1.2.3" },
+    devDependencies: {},
+    engines: { node: ">=22" },
+    os: ["win32"],
+  };
+  const lock = fixture();
+  lock.packages[""] = {
+    name: "sample-app",
+    version: "1.2.3",
+    dependencies: { example: "1.2.3" },
+    devDependencies: {},
+    engines: { node: ">=22" },
+    os: ["win32"],
+  };
+  checkLockfile(manifest, lock);
+  for (const [key, value] of [
+    ["name", "other-app"],
+    ["version", "1.2.4"],
+    ["dependencies", { other: "1.2.3" }],
+    ["engines", { node: ">=18" }],
+    ["os", ["darwin"]],
+  ]) {
+    const invalid = structuredClone(lock);
+    invalid.packages[""][key] = value;
+    assert.throws(
+      () => checkLockfile(manifest, invalid),
+      /lockfile root|operating-system|Node.js engine/,
+    );
+  }
+});

@@ -14,6 +14,17 @@ const {
   powerMonitor,
   shell,
 } = require("electron");
+
+if (
+  process.type === "browser" &&
+  app.isPackaged &&
+  process.platform !== "win32"
+) {
+  console.error("MuseDesktop 1.0.0 supports Windows 10 and Windows 11 only.");
+  app.exit?.(1);
+  return;
+}
+
 // The request must survive failed session detection. Exit before registering
 // provider handlers or loading saved auto-listen preferences on any fallback.
 const waylandOnly = process.env.MUSEDESKTOP_WAYLAND_LOCAL === "1";
@@ -201,6 +212,9 @@ function getMuseBridge() {
   museBridge ??= new MuseBridge({
     tokenHash: config.museTokenHash || null,
     onTokenHash: (museTokenHash) => write({ ...config, museTokenHash }),
+    pairingState: config.musePairingState || null,
+    onPairingState: (musePairingState) =>
+      write({ ...config, musePairingState }),
   });
   museBridge.listen();
   return museBridge;
@@ -792,7 +806,6 @@ const updates = new Updates({
       });
     });
   },
-  renamed: (file) => login.repair(file),
   // An update is waiting, or was taken back.
   offered: () => {
     presence?.refresh();
@@ -3506,7 +3519,7 @@ const links = {
   deepseek: "https://platform.deepseek.com/api_keys",
   trustedrouter: "https://trustedrouter.com/console/api-keys",
   voiceGuide:
-    "https://github.com/huzaifa818/musedesktop/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/huzaifa818/musedesktop/blob/main/docs/local.md#speech-and-privacy",
 };
 handle("getKey", (id) => {
   if (Object.hasOwn(links, id)) return shell.openExternal(links[id]);

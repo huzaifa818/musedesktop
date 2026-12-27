@@ -3,8 +3,35 @@ const { existsSync } = require("node:fs");
 const { join } = require("node:path");
 
 function checkLockfile(manifest, lock) {
-  if (lock.lockfileVersion !== 3 || !lock.packages?.[""])
+  const root = lock.packages?.[""];
+  if (lock.lockfileVersion !== 3 || !root)
     throw Error("Expected an npm v3 lockfile with a root package.");
+  if (root.name !== manifest.name || root.version !== manifest.version)
+    throw Error("The lockfile root does not match package.json.");
+  for (const section of [
+    "dependencies",
+    "devDependencies",
+    "optionalDependencies",
+  ]) {
+    if (
+      JSON.stringify(root[section] || {}) !==
+      JSON.stringify(manifest[section] || {})
+    )
+      throw Error(
+        "The lockfile root " + section + " do not match package.json.",
+      );
+  }
+  if (JSON.stringify(root.os || []) !== JSON.stringify(manifest.os || []))
+    throw Error(
+      "The lockfile operating-system restriction does not match package.json.",
+    );
+  if (
+    JSON.stringify(root.engines || {}) !==
+    JSON.stringify(manifest.engines || {})
+  )
+    throw Error(
+      "The lockfile Node.js engine requirement does not match package.json.",
+    );
 
   for (const hook of [
     "preinstall",
