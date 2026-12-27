@@ -1,0 +1,23 @@
+name: Inspect MuseDesktop repo
+"on": workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect images and failing tests
+        run: |
+          set +e
+          echo "== IMAGES =="
+          find . -path ./.git -prune -o -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" -o -iname "*.gif" -o -iname "*.svg" -o -iname "*.ico" \) -print | sort
+          echo "== README IMAGE AND DOWNLOAD REFS =="
+          grep -nE "!\\[|<img|releases/(download|tag)" README.md | head -n 60
+          echo "== GUIDE DOWNLOAD REFS =="
+          grep -hoE "releases/download/[^) ]*" docs/guides/de.md | sort -u
+          echo "== CONTROL GUARD TEST =="
+          sed -n "300,360p" test/control-guard.test.js
+          echo "== APPROVAL CODE =="
+          grep -rn "approval" app --include="*.js" | head -n 100
+          true
