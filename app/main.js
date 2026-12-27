@@ -3515,7 +3515,7 @@ const links = {
   deepseek: "https://platform.deepseek.com/api_keys",
   trustedrouter: "https://trustedrouter.com/console/api-keys",
   voiceGuide:
-    "https://github.com/huzaifa818/musedesktop/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/huzaifa818/musedesktop/blob/main/docs/local.md#speech-and-privacy",
 };
 handle("getKey", (id) => {
   if (Object.hasOwn(links, id)) return shell.openExternal(links[id]);
