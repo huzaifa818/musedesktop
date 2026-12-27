@@ -80,7 +80,7 @@ jobs:
           Get-Item $feed | Select-Object Name, Length
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: musedesktop-windows-v1.0.0
+          name: musedesktop-windows-${{ github.ref_name }}
           path: |
             dist/MuseDesktop-*-win-x64-Setup.exe
             dist/MuseDesktop-*-win-x64.zip
@@ -89,7 +89,7 @@ jobs:
           compression-level: 0
 
   publish:
-    name: Publish v1.0.0 release
+    name: Publish Windows release
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -97,7 +97,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: musedesktop-windows-v1.0.0
+          name: musedesktop-windows-${{ github.ref_name }}
           path: artifacts
       - name: Verify assets and create SHA-256 checksums
         shell: bash
@@ -124,19 +124,19 @@ jobs:
         run: |
           set -euo pipefail
           cd artifacts
-          cat > notes.md <<'EOF'
-          MuseDesktop v1.0.0 is a Windows desktop assistant for Muse.
+          cat > notes.md <<EOF
+          MuseDesktop $TAG is a Windows desktop assistant for Muse.
 
           ## Downloads
-          - **Setup installer:** MuseDesktop-1.0.0-win-x64-Setup.exe
-          - **Portable archive:** MuseDesktop-1.0.0-win-x64.zip
+          - **Setup installer:** $setup
+          - **Portable archive:** $portable
           - **Automatic updates:** latest.yml
 
           Verify the installer and archive with SHA256SUMS before running them.
           Supported operating systems: Windows 10 and Windows 11 (64-bit).
           EOF
           if gh release view "$TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" MuseDesktop-*-win-x64-Setup.exe MuseDesktop-*-win-x64.zip latest.yml SHA256SUMS --clobber --repo "$REPOSITORY"
-          else
-            gh release create "$TAG" MuseDesktop-*-win-x64-Setup.exe MuseDesktop-*-win-x64.zip latest.yml SHA256SUMS --title "MuseDesktop $TAG" --notes-file notes.md --repo "$REPOSITORY"
+            echo "Release $TAG already exists. Refusing to overwrite published assets; publish a new version tag instead." >&2
+            exit 1
           fi
+          gh release create "$TAG" MuseDesktop-*-win-x64-Setup.exe MuseDesktop-*-win-x64.zip latest.yml SHA256SUMS --title "MuseDesktop $TAG" --notes-file notes.md --repo "$REPOSITORY"
