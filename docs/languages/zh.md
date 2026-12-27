@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← 语言列表](README.md) · 简体中文 · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — OpenAI Skydive 的最佳开源替代方案
-
 **MuseDesktop 是一款免费的 AI 桌面助手，支持 macOS、Windows 和 Linux。** 用语音或文字告诉它要做什么，它就能打开应用、点击按钮，在不同窗口输入文字。你可以通过 Codex 使用 [Codex](#connections)，也可以选择 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 即可离线使用。
-
-**[下载](#download)** · [用语音购物 · 33 秒](https://huzaifa818.github.io/musedesktop/#demo) · [快速上手](#quick-start) · [MuseDesktop 与 OpenAI Skydive 对比](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="用语音购物 · 33 秒"></a>
@@ -87,21 +85,11 @@ Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的�
 
 <a id="compare"></a>
 
-## MuseDesktop 与 OpenAI Skydive 对比
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| 下载 | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| 选择连接和模型 | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [使用费用](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **必须使用 Codex 吗？** 不用。内置指令无需账号，云端服务可能另外收费。
 
 **离线时也能用语音控制吗？** 可以。 **Keep it on this Mac** / **this PC** — 只需下载一次 1.9 GB，之后免费使用，数据留在本机。 [在本机运行](#local)
 
 **可以让 MuseDesktop 做什么？** “指出麦克风静音按钮的位置。”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -157,10 +145,6 @@ npm run musedesktop -- whisper
 
 我写下了应用如何选择截图时机、为什么几个模型都找错了同一个复选框，以及测试实时音频和视频的结果。[技术文章](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive 可以在执行动作时继续感知声音和画面。我未找到提供完整桌面会话的 OpenAI 公开 API。Gemini Live 支持同时传送声音和画面，但视频上限为每秒一帧，最新变化可能要等近一秒。MuseDesktop 会先识别内置指令，再按需获取画面。
-
-测试中，模拟桌面在语音中途从蓝色变红。两个模型各跑四次，八次均报告红色。Gemini 4 Live（Google）连接中位数为 0.83 秒，语音结束至首个操作请求为 1.31 秒。Gemini 3.8 Live（OpenRouter）分别为 3.47 秒和 1.16 秒。数据使用合成语音和真实 API，计时在点击或按键前结束，与 Skydive 的点击延迟指标不同。
-
 在 48 GB 的 M3 Max 上，预热后的 Whisper 从语音结束到滚动请求用时 369 ms，重复测试为 309 ms，均无需截图。下表比较七个界面控件上的定位表现。从图片已在内存中开始计时，到检查所提位置时结束，未命中的尝试也计入延迟。
 
 | Ollama / Studio | ms | ✓ / 7 |
@@ -172,8 +156,6 @@ Skydive 可以在执行动作时继续感知声音和画面。我未找到提供
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live 的六次预热测试均识别出新颜色，文字响应中位数为 1.31 秒。另一次独立测试中，Studio 的 **Memory Saver** 将服务器采样内存峰值从 11.47 GiB 降至 9.89 GiB。
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
