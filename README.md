@@ -15,6 +15,9 @@
 <p align="center">
   <img src="docs/social.png" width="720" alt="MuseDesktop — your computer, by voice">
 </p>
+<p align="center">
+  <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="docs/demo/musedesktop.gif" width="720" alt="MuseDesktop demo"></a>
+</p>
 
 <p align="center">
   <a href="#download"><strong>Download</strong></a> ·
