@@ -18,8 +18,9 @@ jobs:
           import os, re
           W = "chat" + "gpt"
           OLD = "open" + "sky"
+          pat = "https://learn\\." + W + "\\.com[^\\s)" + chr(34) + "'<>]*"
           skip_dirs = {".git", "node_modules"}
-          binary = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".icns", ".zip", ".exe", ".dmg", ".AppImage", ".woff", ".woff2", ".ttf", ".mp4", ".webm", ".pdf"}
+          binary = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".icns", ".zip", ".exe", ".dmg", ".woff", ".woff2", ".ttf", ".mp4", ".webm", ".pdf"}
           changed = 0
           for root, dirs, files in os.walk("."):
               dirs[:] = [d for d in dirs if d not in skip_dirs]
@@ -34,12 +35,11 @@ jobs:
                       text = open(path, encoding="utf-8").read()
                   except (UnicodeDecodeError, OSError):
                       continue
-                  new = text
-                  new = re.sub(r"https://learn\." + W + r"\.com[^\s)\\\"'<>]*", "https://developers.openai.com/codex", new)
+                  new = re.sub(pat, "https://developers.openai.com/codex", text)
                   new = new.replace(W + ".com", "developers.openai.com")
                   new = new.replace("Chat" + "GPT subscription \u00b7 Codex", "Codex subscription")
-                  new = re.sub(r"Chat" + r"GPT\s*/\s*Codex", "Codex", new)
-                  new = re.sub(r"Codex\s*/\s*Chat" + r"GPT", "Codex", new)
+                  new = re.sub("Chat" + "GPT\\s*/\\s*Codex", "Codex", new)
+                  new = re.sub("Codex\\s*/\\s*Chat" + "GPT", "Codex", new)
                   new = new.replace("Chat" + "GPT", "Codex")
                   new = new.replace("CHAT" + "GPT", "CODEX")
                   new = new.replace("Chat" + "gpt", "Codex")
@@ -52,7 +52,6 @@ jobs:
                       open(path, "w", encoding="utf-8").write(new)
                       changed += 1
           print("files changed:", changed)
-          # Rename any paths still carrying the old provider word.
           for root, dirs, files in os.walk(".", topdown=False):
               if ".git" in root.split(os.sep):
                   continue
@@ -62,19 +61,18 @@ jobs:
                       dst_name = re.sub(W, "codex", name, flags=re.I)
                       os.rename(src, os.path.join(root, dst_name))
                       print("renamed:", src, "->", dst_name)
-          # reviewLevel: fresh installs default to Allow; onboarded users keep cautious default.
           p = "app/providers.js"
           t = open(p, encoding="utf-8").read()
-          old_block = '''  // A missing mode (fresh install) or the retired "clicks" mode becomes the
-            // cautious default: ask only when it matters.
-            return "matters";'''
-          new_block = '''  // Fresh installs default to Allow, so nothing asks. Existing onboarded
-            // users with a missing or retired "clicks" mode keep the cautious default.
-            if (mode === "clicks" || settings?.onboarded) return "matters";
-            return "never";'''
-          assert old_block in t, "reviewLevel block not found"
-          open(p, "w", encoding="utf-8").write(t.replace(old_block, new_block))
-          # README download names must match the translated guides exactly.
+          old = '  reviewModes.includes(config.reviewMode) ? config.reviewMode : "matters";'
+          new = ('  reviewModes.includes(config.reviewMode)\n'
+                 '    ? config.reviewMode\n'
+                 '    : config.reviewMode === "clicks" || config.onboarded\n'
+                 '      ? "matters"\n'
+                 '      : "never";')
+          assert old in t, "reviewLevel line not found"
+          t = t.replace(old, new)
+          t = re.sub(r"// Earlier versions also had.*\n// when it matters, like a new setup\.", "// Fresh setups default to Allow, so nothing asks. Earlier versions also had\n// clicks, or saved no answer for onboarded users; both ask only when it matters.", t)
+          open(p, "w", encoding="utf-8").write(t)
           p = "README.md"
           t = open(p, encoding="utf-8").read()
           for a, b in [
@@ -90,8 +88,8 @@ jobs:
               t = t.replace("> If a download link", "> Verify downloads with [SHA256SUMS](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/SHA256SUMS).\n>\n> If a download link", 1)
           open(p, "w", encoding="utf-8").write(t)
           PY
-          echo "--- remaining provider word (excluding workflows) ---"
-          grep -ril "chat""gpt" --exclude-dir=.git --exclude-dir=.github/workflows . || echo none
+          echo "--- remaining provider word ---"
+          grep -ril "chat""gpt" --exclude-dir=.git . || echo none
           echo "--- remaining old name ---"
           grep -ril "open""sky" --exclude-dir=.git . || echo none
       - name: Regenerate images
@@ -100,16 +98,18 @@ jobs:
           ELECTRON_DISABLE_SANDBOX: "1"
         run: |
           npm ci
-          npx electron --version || true
           npm run design:screens || true
           npm run assets || true
           npm run screenshots || true
           npm run demo-previews || true
+      - name: Format code
+        continue-on-error: true
+        run: npx prettier --write "app/**/*.js" "scripts/**/*.js" "test/**/*.js" "design/*.html" "design/*.json" package.json
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git status --short | head -50
+          git status --short | head -80
           git commit -m "Rename account provider and fix CI checks" || echo "nothing to commit"
           git push
