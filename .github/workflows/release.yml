@@ -85,7 +85,6 @@ jobs:
             dist/MuseDesktop-*-win-x64-Setup.exe
             dist/MuseDesktop-*-win-x64.zip
             dist/latest.yml
-            dist/*.blockmap
           if-no-files-found: error
           compression-level: 0
 
@@ -137,7 +136,7 @@ jobs:
           Supported operating systems: Windows 10 and Windows 11 (64-bit).
           EOF
           if gh release view "$TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" MuseDesktop-*-win-x64-Setup.exe MuseDesktop-*-win-x64.zip latest.yml SHA256SUMS *.blockmap --clobber --repo "$REPOSITORY"
+            gh release upload "$TAG" MuseDesktop-*-win-x64-Setup.exe MuseDesktop-*-win-x64.zip latest.yml SHA256SUMS --clobber --repo "$REPOSITORY"
           else
-            gh release create "$TAG" MuseDesktop-*-win-x64-Setup.exe MuseDesktop-*-win-x64.zip latest.yml SHA256SUMS *.blockmap --title "MuseDesktop $TAG" --notes-file notes.md --repo "$REPOSITORY"
+            gh release create "$TAG" MuseDesktop-*-win-x64-Setup.exe MuseDesktop-*-win-x64.zip latest.yml SHA256SUMS --title "MuseDesktop $TAG" --notes-file notes.md --repo "$REPOSITORY"
           fi
