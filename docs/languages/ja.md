@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← 言語一覧](README.md) · 日本語 · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — OpenAI Skydive に代わる最高のオープンソースアプリ
-
 **MuseDesktop は macOS、Windows、Linux で使える無料のデスクトップ AI エージェントです。** 音声やテキストで頼むと、アプリを開いたり、複数のウィンドウをまたいでクリックや文字入力をしたりできます。Codex 経由で [Codex](#connections) を使うことも、[Gemini Live](#connections) を選ぶこともできます。[Ollama](#local) と [Whisper](#local) を組み合わせればオフラインでも動作します。
-
-**[ダウンロード](#download)** · [音声で買い物 · 33 秒](https://huzaifa818.github.io/musedesktop/#demo) · [クイックスタート](#quick-start) · [MuseDesktop と OpenAI Skydive の違い](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="音声で買い物 · 33 秒"></a>
@@ -79,21 +77,11 @@ Mac と Windows では音声機能が含まれています。標準では、話�
 
 <a id="compare"></a>
 
-## MuseDesktop と OpenAI Skydive の違い
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| ダウンロード | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| 接続先とモデル | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [料金](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Codex は必要ですか？** いいえ。内蔵コマンドはアカウントなしで使えます。クラウドサービスには別途料金がかかる場合があります。
 
 **オフラインでも音声で操作できますか？** はい。 **Keep it on this Mac** / **this PC** — 1.9 GB を一度ダウンロードすれば、無料で、データは外に出ません。 [ローカルで動かす](#local)
 
 **どんなことを頼めますか？** 「ミュートボタンを指して。」
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,8 +129,6 @@ npm run musedesktop -- whisper
 
 画面をいつ取得するか、複数のモデルが同じチェックボックスをなぜ外したか、ライブの音声や映像を試して分かったことを記事にまとめました。[技術記事](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-元になった Skydive は操作中も画面と音声を追跡します。デスクトップの全機能を利用できる OpenAI の公開 API は見つかりませんでした。Gemini Live では操作中も情報を送れますが、動画は最大 1 fps なので画面の変化が届くまで最大約 1 秒かかります。MuseDesktop は組み込みの指示を先に処理し、必要な場合に画面を取得します。
-
 模擬デスクトップを発話の途中で青から赤にすると、2 モデル各 4 回の全試行で「赤」を選びました。音声の終わりから操作リクエストまでの中央値は Gemini 4 Live（Google）が 1.31 秒、Gemini 3.8 Live（OpenRouter）が 1.16 秒でした。接続はそれぞれ 0.83 秒、3.47 秒。合成音声と実 API を使い、クリック前に測定を止めています。
 
 M3 Max、48 GB では起動済みの Whisper で「scroll down」が 369 ms、再試行は 309 ms で操作リクエストになりました。以下はメモリー内の画像から指定の位置を検証するまでの中央値と、7 個の部品への命中数です。外れた試行も時間に含みます。
@@ -156,8 +142,6 @@ M3 Max、48 GB では起動済みの Whisper で「scroll down」が 369 ms、�
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live は変化後の色を 6 回すべてで正答し、起動済みの状態で文字の応答は中央値 1.31 秒でした。別の計測で Studio の **Memory Saver** はサーバーの最大メモリーを 11.47 GiB から 9.89 GiB に抑えました。
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
