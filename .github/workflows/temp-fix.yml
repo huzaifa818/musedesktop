@@ -55,8 +55,8 @@ jobs:
           }).catch(() => {});"""),
             ('async function refresh() {', """async function refresh() {
             await lastIdReady;"""),
-            ("const data = await api(`/muse/queue?since=${lastId}`);", """const data = await api(`/muse/queue?since=${lastId}`);
-          if (Number.isInteger(data.latestId) && data.latestId < lastId) { lastId = 0; await chrome.storage.local.set({ musedesktopPopupLastId: 0 }); return refresh(); }"""),
+            ("const { messages } = await api(`/muse/queue?since=${lastId}`);", """let { messages, latestId } = await api(`/muse/queue?since=${lastId}`);
+          if (Number.isInteger(latestId) && latestId < lastId) { lastId = 0; await chrome.storage.local.set({ musedesktopPopupLastId: 0 }); ({ messages } = await api('/muse/queue?since=0')); }"""),
             ('lastId = Math.max(lastId, m.id);', """lastId = Math.max(lastId, m.id);
             chrome.storage.local.set({ musedesktopPopupLastId: lastId });"""),
           ])
