@@ -1,0 +1,54 @@
+name: Format Windows release files
+on:
+  push:
+    branches:
+      - fix/v1-windows-release-hardening
+
+permissions:
+  contents: write
+
+concurrency:
+  group: format-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  format:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked tools without running third-party install scripts
+        run: npm ci --ignore-scripts
+      - name: Format only the files reported by Prettier
+        run: >-
+          npx prettier --write
+          app/muse-provider.js
+          app/updates.js
+          scripts/check-lockfile.js
+          test/lockfile.test.js
+          test/muse-provider.test.js
+          test/queue-cursor.test.js
+          test/updates.test.js
+          test/website.test.js
+      - name: Commit formatting changes to the PR branch
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/muse-provider.js app/updates.js scripts/check-lockfile.js test/lockfile.test.js test/muse-provider.test.js test/queue-cursor.test.js test/updates.test.js test/website.test.js
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "The changed files are already formatted."
+            exit 0
+          }
+          git commit -m "Format Windows release changes with pinned Prettier"
+          git push origin "HEAD:$env:GITHUB_REF_NAME"
