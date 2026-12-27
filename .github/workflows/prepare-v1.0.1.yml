@@ -46,7 +46,6 @@ jobs:
           targets = set(root.glob('*.md'))
           targets |= set(root.glob('docs/*.md'))
           targets |= set(root.glob('docs/*.html'))
-          targets.add(root/'.github/workflows/verify-downloads.yml')
           targets.add(root/'extension/manifest.json')
           targets.add(root/'test/website.test.js')
           for p in sorted(targets):
@@ -96,6 +95,8 @@ jobs:
           for needle in ['latest.yml', 'SHA256SUMS', 'windows-latest']:
               assert needle in release, needle
           assert 'macos-' not in release
+          verify = (root/'.github/workflows/verify-downloads.yml').read_text()
+          assert f'v{new}' in verify and f'v{old}' not in verify
           print('Changed files:', len(changed))
           for c in changed: print(' -', c)
           PY
@@ -105,10 +106,9 @@ jobs:
       - name: Commit version bump
         shell: bash
         run: |
-          rm .github/workflows/prepare-v1.0.1.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A
+          git add -A -- ':!.github/workflows/prepare-v1.0.1.yml'
           git status --short
           git diff --cached --stat
           git commit -m 'Release MuseDesktop v1.0.1'
