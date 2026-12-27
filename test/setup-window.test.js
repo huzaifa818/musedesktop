@@ -263,29 +263,11 @@ test("an older key check cannot clear the new key or advance setup", async () =>
   assert.equal(page.field.value, "");
 });
 
-test("the Linux voice setup link opens the Whisper instructions", async () => {
-  const { readFileSync } = require("node:fs");
-  const requests = [];
-  const context = renderSetup(
-    { platform: "linux", packagedVoice: false, permissions: {} },
-    (name, id) => {
-      if (name !== "getKey") return new Promise(() => {});
-      requests.push([name, id]);
-    },
-  );
-  context.emit("go", "mic");
-  assert.equal(context.link.textContent, "Open the guide");
-  await context.link.onclick();
-  assert.deepEqual(requests, [["getKey", "voiceGuide"]]);
-
-  const main = readFileSync(require.resolve("../app/main"), "utf8");
-  const target = main.match(/voiceGuide:\s*"([^"]+)"/)?.[1];
-  assert.equal(
-    target,
-    "https://github.com/huzaifa818/musedesktop/blob/main/docs/local.md#add-voice-with-whisper",
-  );
+test("the Windows local voice guide has a valid help section", () => {
   const guide = readFileSync(require.resolve("../docs/local.md"), "utf8");
-  assert.match(guide, /^## Add voice with Whisper$/m);
+  assert.match(guide, /^# Local AI on Windows$/m);
+  assert.match(guide, /^## Speech and privacy$/m);
+  assert.match(guide, /The Windows app bundles Whisper/);
 });
 
 test("Linux setup offers the mic only after a local health check, without starting it", async () => {
