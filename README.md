@@ -34,8 +34,8 @@ MuseDesktop is an open-source Windows desktop assistant. Bring up its compact ba
 
 | Package | Use it when | Download |
 | --- | --- | --- |
-| **Setup installer** | You want a normal per-user Windows installation, Start menu shortcut, and automatic update support. | [MuseDesktop 1.0.0 Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/latest/download/MuseDesktop-1.0.0-win-x64-Setup.exe) |
-| **Portable archive** | You want to extract the app and run it without installing it. | [MuseDesktop 1.0.0 Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/latest/download/MuseDesktop-1.0.0-win-x64.zip) |
+| **Setup installer** | You want a normal per-user Windows installation, Start menu shortcut, and automatic update support. | [MuseDesktop 1.0.0 Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) |
+| **Portable archive** | You want to extract the app and run it without installing it. | [MuseDesktop 1.0.0 Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) |
 
 Verify a download against the [SHA-256 checksums](https://github.com/huzaifa818/musedesktop/releases/latest/download/SHA256SUMS). Release files and notes are published on the [GitHub Releases page](https://github.com/huzaifa818/musedesktop/releases).
 
