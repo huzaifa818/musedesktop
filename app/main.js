@@ -15,9 +15,10 @@ const {
   shell,
 } = require("electron");
 
-if (process.platform !== "win32") {
+if (app.isPackaged && process.platform !== "win32") {
   console.error("MuseDesktop 1.0.0 supports Windows 10 and Windows 11 only.");
-  return app.exit(1);
+  app.exit?.(1);
+  return;
 }
 
 // The request must survive failed session detection. Exit before registering
