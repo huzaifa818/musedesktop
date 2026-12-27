@@ -31,7 +31,7 @@ test("the website offers only the current Windows installer and portable archive
   const base = `https://github.com/huzaifa818/musedesktop/releases/download/v${version}/MuseDesktop-${version}-`;
   assert.deepEqual(downloads, [
     base + "win-x64-Setup.exe",
-    `https://github.com/huzaifa818/musedesktop/releases/latest/download/MuseDesktop-${version}-win-x64.zip`,
+    `https://github.com/huzaifa818/musedesktop/releases/download/v${version}/MuseDesktop-${version}-win-x64.zip`,
   ]);
   assert.match(
     page,
