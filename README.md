@@ -20,6 +20,13 @@
 </p>
 
 <p align="center">
+  </p>
+
+| Shopping | Stargazing |
+| --- | --- |
+| [![Shopping demo](docs/demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo) | [![Stargazing demo](docs/demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing) |
+
+<p align="center">
   <a href="#download"><strong>Download</strong></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#features">Features</a> ·
