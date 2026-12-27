@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Ngôn ngữ](README.md) · Tiếng Việt · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Lựa chọn mã nguồn mở tốt nhất thay thế OpenAI Skydive
-
 **MuseDesktop là trợ lý AI miễn phí cho macOS, Windows và Linux.** Hãy nói hoặc gõ yêu cầu để MuseDesktop mở ứng dụng, nhấp nút và nhập văn bản trong nhiều cửa sổ. Dùng [Codex](#connections) qua Codex hoặc chọn [Gemini Live](#connections). Bạn có thể làm việc ngoại tuyến với [Ollama](#local) và [Whisper](#local).
-
-**[Tải xuống](#download)** · [Mua sắm bằng giọng nói · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Bắt đầu nhanh](#quick-start) · [So sánh MuseDesktop và OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Mua sắm bằng giọng nói · 33 s"></a>
@@ -79,21 +77,11 @@ Mở **Settings → Voice → Language**. Giữ **Automatic** để đổi qua l
 
 <a id="compare"></a>
 
-## So sánh MuseDesktop và OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Tải xuống | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Chọn kết nối và mô hình | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Chi phí](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Tôi có cần Codex không?** Không. Các lệnh tích hợp sẵn hoạt động mà không cần tài khoản. Dịch vụ đám mây có thể tính thêm phí.
 
 **Tôi có thể điều khiển bằng giọng nói khi không có mạng không?** Có. **Keep it on this Mac** / **this PC** — Riêng tư và miễn phí sau một lần tải 1.9 GB. [Chạy trên máy cá nhân](#local)
 
 **Tôi có thể yêu cầu MuseDesktop làm gì?** “Chỉ cho tôi nút tắt mic.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,8 +129,6 @@ npm run musedesktop -- whisper
 
 Tôi viết về cách ứng dụng quyết định lúc nào cần chụp màn hình, vì sao nhiều mô hình bỏ sót cùng một ô chọn, và những gì tôi học được khi thử âm thanh và video trực tiếp. [Bài viết kỹ thuật](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive vẫn nhìn và nghe trong lúc thao tác. Tôi chưa tìm được API công khai của OpenAI cho phiên điều khiển toàn bộ màn hình nền. Gemini Live vẫn gửi cập nhật nhưng bị giới hạn một khung hình mỗi giây. MuseDesktop kiểm tra lệnh có sẵn trước và chỉ chụp màn hình khi cần.
-
 Trong thử nghiệm, màn hình mô phỏng chuyển từ xanh sang đỏ giữa câu nói. Cả tám lần đều nhận đúng màu đỏ. Trung vị để kết nối Gemini 4 Live và Gemini 3.8 Live lần lượt 0,83 và 3,47 giây. Từ cuối câu nói đến yêu cầu thao tác đầu tiên là 1,31 và 1,16 giây. Dùng giọng tổng hợp và API thật, dừng đồng hồ trước lúc nhấp hoặc gõ.
 
 Trên M3 Max 48 GB, Whisper đã khởi động nhận lệnh cuộn sau 369 ms và 309 ms khi lặp lại, không cần ảnh màn hình. Bảng là trung vị từ khi ảnh đã vào bộ nhớ đến khi xác minh tọa độ và số lần trúng trong bảy nút hoặc ô điều khiển. Thời gian gồm cả lần chỉ sai.
@@ -156,8 +142,6 @@ Trên M3 Max 48 GB, Whisper đã khởi động nhận lệnh cuộn sau 369 ms 
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live nhận ra màu mới cả sáu lần chạy khi mô hình đã sẵn sàng, với trung vị phản hồi văn bản 1,31 giây. Ở phiên khác, **Memory Saver** giảm mức bộ nhớ đỉnh đo được từ 11,47 xuống 9,89 GiB.
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
