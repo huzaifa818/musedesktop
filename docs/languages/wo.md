@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Làkk yi](README.md) · Wolof · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Porogaraam bi gën ci yi man a wuutu OpenAI Skydive te seen kóod ubbeeku
-
 **MuseDesktop ndimbal la bu AI bu ñuy jëfandikoo ci macOS, Windows ak Linux te doo fey dara.** Waxal walla nga bind ngir mu ubbi porogaraam yi, bës ci butoŋ yi te bind ci palanteer yu wuute. Jëfandikool [Codex](#connections) jaarale ko ci Codex walla tànnal [Gemini Live](#connections). Boo amul internet, jëfandikool [Ollama](#local) ak [Whisper](#local).
-
-**[Yebbil MuseDesktop](#download)** · [Jënd ak sa baat · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Tàmbali liggéey](#quick-start) · [Wuute gi nekk ci diggante MuseDesktop ak OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Jënd ak sa baat · 33 s"></a>
@@ -95,21 +93,11 @@ Ci wideo bi MuseDesktop gis na Instax Mini 13 bu roos ci JB Hi-Fi, ubbi xalaati 
 
 <a id="compare"></a>
 
-## Wuute gi nekk ci diggante MuseDesktop ak OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Yebbil MuseDesktop | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Tànnal jokkoo | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Njëg](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Damaa soxla Codex?** Déedéet. Ndigal yi ci porogaraam bi dañuy dox te soxlawuloo kont. Sarwiis yi ci internet mën nañu la laaj xaalis.
 
 **Mën naa joxe ndigal ak sama baat su internet amul?** Waaw. **Keep it on this Mac** / **this PC** — Sutura la te amul fay, ginaaw yebb 1.9 GB benn yoon. [Model yi dox ci ordinatër bi](#local)
 
 **Lan laa man a laaj MuseDesktop?** “Won ma butoŋ bi ngay bës ngir fay mikro bi.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live ak MiniCPM Live dañuy séddoo mikrofóŋ ak seetu bu njëkk bi doon
 <a id="latency"></a>
 
 ## Gaawaayu tontu
-
-Ci nattu bi, melo bi soppeeku na ci baxa ba xonq ci diggu wax ji. Juróom ñetti tontu yi ñépp wax nañu xonq. Diiru jokkoo ak li dale ci jeexitu wax ji ba ci laaj jëf bu njëkk 0.83 ak 1.31 s ci Gemini 4 Live, 3.47 ak 1.16 s ci Gemini 3.8 Live bu OpenRouter. Ñu nattul diiru bës bi. Gemini mën na yónnee [benn nataal ci saa su nekk](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Nattu [Skydive](https://developers.openai.com/codex) dafay natt gis soppiku ak bës.
 
 Ci M3 Max bu am 48 GB, Whisper bu waaj na laaj yëngal xët wi 369 ms gannaaw baat bu mujj bi, 309 ms bi ñu ko defaatee. Soxlawul nataal. `label` am na diiru digg bu 7.7 ms ci 20 nattu. Tablo bi lim na juróom ñaari jéem ci model bu nekk, dale ci nataal ci memwaar ba ci seet màndarga. MiniCPM xam na melo mu bees juróom benni yoon ci juróom benn, 1.31 s ci digg. Ci beneen nattu Memory Saver wàññi na memwaar bu ëpp 11.47 ba 9.89 GiB.
 
