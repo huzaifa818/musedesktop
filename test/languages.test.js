@@ -234,79 +234,35 @@ test("translated contents links point to sections in the same guide", () => {
   }
 });
 
-test("README animations and play previews link to their own players", () => {
-  for (const file of ["../../README.md", ...guides]) {
-    const page = readFileSync(join(root, file), "utf8");
-    assert.match(
-      page,
-      /href="https:\/\/huzaifa818\.github\.io\/musedesktop\/#demo"><img src="(?:docs|\.\.)\/demo\/musedesktop\.gif"/,
-      file,
-    );
-    for (const [demo, anchor] of [
-      ["shopping", "demo"],
-      ["stargazing", "stargazing"],
-    ]) {
-      const link = `/demo/${demo}-preview.jpg)](https://huzaifa818.github.io/musedesktop/#${anchor})`;
-      assert.ok(page.includes(link), file + " → " + demo);
-    }
-  }
+test("the English README presents the Windows 1.0.0 release clearly", () => {
+  const page = readFileSync(join(root, "../../README.md"), "utf8");
+  assert.match(page, /Your Windows desktop assistant for Muse/);
+  assert.match(page, /Windows 10 and Windows 11/);
+  assert.match(page, /MuseDesktop-1\.0\.0-win-x64-Setup\.exe/);
+  assert.match(page, /MuseDesktop-1\.0\.0-win-x64\.zip/);
+  assert.match(page, /Muse browser extension/);
+  assert.match(page, /Privacy and control/);
+  assert.doesNotMatch(page, /macOS|Apple silicon|AppImage|Skydive/);
 });
 
-test("translated READMEs keep installation, provider and support details current", () => {
-  const downloads = (page) =>
+test("translated READMEs are marked as archived for the Windows-only 1.0.0 release", () => {
+  const windowsDownloads = (page) =>
     new Set(
-      page.match(
+      (page.match(
         /https:\/\/github\.com\/huzaifa818\/musedesktop\/releases\/download\/[^)\s"]+/g,
+      ) || []).filter((url) =>
+        /MuseDesktop-1\.0\.0-win-x64-(?:Setup\.exe|\.zip)$/.test(url),
       ),
     );
-  const expected = downloads(
+  const expected = windowsDownloads(
     readFileSync(join(root, "../../README.md"), "utf8"),
   );
-  assert.ok(expected.size > 0);
-  const providers = {
-    gemini: "Google AI Studio",
-    routerlive: "OpenRouter",
-    api: "OpenAI API",
-    vercel: "Vercel AI Gateway",
-    openrouter: "OpenRouter API",
-  };
+  assert.equal(expected.size, 2);
   for (const file of guides) {
     const page = readFileSync(join(root, file), "utf8");
-    assert.deepEqual(downloads(page), expected, file);
-    for (const term of [
-      "Settings → More → Updates",
-      "npm ci",
-      "npm start",
-      "MiniCPM",
-      "Whisper",
-      "../screenshots/setup-access.png",
-      "../commands.md",
-      "../latency.md",
-      "../costs.md",
-      "../../CONTRIBUTING.md",
-      "../../LICENSE",
-      "#stargazing",
-    ])
-      assert.ok(page.includes(term), file + " → " + term);
-    // Names that were in the app before 0.9.0.
-    for (const old of [
-      "Settings → Connection",
-      "Settings → Permissions",
-      "Settings → Preferences",
-      "Skip for now",
-      "Check for Updates",
-      "Show MuseDesktop",
-      "**Refresh**",
-      "Listen automatically",
-    ])
-      assert.ok(!page.includes(old), file + " still says " + old);
-    const rows = page.split("\n").filter((line) => line.startsWith("|"));
-    for (const [id, label] of Object.entries(providers)) {
-      const model = "`" + defaults[id] + "`";
-      assert.ok(
-        rows.some((row) => row.includes(label) && row.includes(model)),
-        file + " → " + label + " " + model,
-      );
-    }
+    assert.deepEqual(windowsDownloads(page), expected, file);
+    assert.match(page, /Current release notice/);
+    assert.match(page, /Windows 10 and Windows 11/);
+    assert.ok(page.includes("../../README.md#download"), file);
   }
 });
