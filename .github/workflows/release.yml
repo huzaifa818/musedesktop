@@ -24,7 +24,7 @@ jobs:
             servers: "true"
             command: npx electron-builder --win zip nsis --x64 --publish never
           - name: macos
-            os: macos-14
+            os: macos-latest
             servers: "true"
             command: npx electron-builder --mac zip dmg --arm64 --publish never
           - name: linux
