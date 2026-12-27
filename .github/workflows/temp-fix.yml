@@ -33,9 +33,9 @@ jobs:
             ('const since = Number(url.searchParams.get("since") || 0);', """const rawSince = url.searchParams.get("since");
             const since = rawSince === null ? 0 : Number(rawSince);
             if (!Number.isInteger(since) || since < 0) return send(res, 400, { error: "invalid_since" });"""),
-            ('return send(res, 200, { messages: this.queue.filter((message) => message.id > since) });', """const messages = this.queue.filter((message) => message.id > since);
+            ('return send(res, 200, { ok: true, messages, items: messages });', """// queue cursor
             const latestId = this.queue.length ? this.queue[this.queue.length - 1].id : 0;
-            return send(res, 200, { messages, cursor: messages.length ? messages[messages.length - 1].id : since, latestId });"""),
+            return send(res, 200, { ok: true, messages, items: messages, cursor: messages.length ? messages[messages.length - 1].id : since, latestId });"""),
           ])
           patch('extension/background.js', [
             ("const { messages } = await api('/muse/queue?since=0');", """const since = Number.isInteger(lastSeenId) && lastSeenId > 0 ? lastSeenId : 0;
