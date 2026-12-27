@@ -16,23 +16,24 @@ jobs:
       - name: Apply patches
         run: |
           python3 - <<'PY'
-          import pathlib, re
+          import pathlib
           def patch(path, pairs):
               p=pathlib.Path(path); s=p.read_text()
               for old,new in pairs:
-                  assert old in s, (path, old[:80])
+                  assert old in s, (path, old[:100])
                   s=s.replace(old,new,1)
               p.write_text(s)
           patch('app/muse-provider.js', [
-            ('const PAIRING_TTL_MS = 5 * 60 * 1000;', 'const PAIRING_TTL_MS = 5 * 60 * 1000;\nconst MAX_PAIRING_ATTEMPTS = 5;'),
-            ('this.pairing = { code, expiresAt: Date.now() + PAIRING_TTL_MS };', 'this.pairing = { code, expiresAt: Date.now() + PAIRING_TTL_MS, attempts: 0 };'),
-            ("""    if (body.code !== this.pairing.code) return send(res, 401, { ok: false, error: "invalid_code" });""", """    if (body.code !== this.pairing.code) {
+            ('this.pairing = { codeHash: hash(code), expiresAt: Date.now() + 5 * 60 * 1000 };', 'this.pairing = { codeHash: hash(code), expiresAt: Date.now() + 5 * 60 * 1000, attempts: 0 };'),
+            ("""      if (!safeEqual(hash(String(body.code || "")), this.pairing.codeHash)) {
+              return send(res, 401, { ok: false, error: "wrong_code" });
+            }""", """      if (!safeEqual(hash(String(body.code || "")), this.pairing.codeHash)) {
               this.pairing.attempts = (this.pairing.attempts || 0) + 1;
-              if (this.pairing.attempts >= MAX_PAIRING_ATTEMPTS) {
+              if (this.pairing.attempts >= 5) {
                 this.pairing = null;
                 return send(res, 429, { ok: false, error: "pairing_locked", message: "Too many incorrect codes. Start pairing again in MuseDesktop." });
               }
-              return send(res, 401, { ok: false, error: "invalid_code", attemptsRemaining: MAX_PAIRING_ATTEMPTS - this.pairing.attempts });
+              return send(res, 401, { ok: false, error: "wrong_code", attemptsRemaining: 5 - this.pairing.attempts });
             }"""),
             ("""    if (route === "GET /muse/queue") {
             const since = Number(url.searchParams.get("since") || 0);
@@ -66,22 +67,23 @@ jobs:
           const lastIdReady = chrome.storage.local.get(["musedesktopPopupLastId"]).then((stored) => {
             if (Number.isInteger(stored.musedesktopPopupLastId) && stored.musedesktopPopupLastId > 0) lastId = stored.musedesktopPopupLastId;
           }).catch(() => {});"""),
-            ('async function pollQueue() {', 'async function pollQueue() {\n  await lastIdReady;'),
+            ('async function refresh() {', 'async function refresh() {\n  await lastIdReady;'),
             ("const data = await api('/muse/queue?since=' + lastId);", """const data = await api('/muse/queue?since=' + lastId);
           if (Number.isInteger(data.latestId) && data.latestId < lastId) {
             lastId = 0;
             await chrome.storage.local.set({ musedesktopPopupLastId: 0 });
-            return pollQueue();
+            return refresh();
           }"""),
             ('lastId = Math.max(lastId, m.id);', 'lastId = Math.max(lastId, m.id);\n      chrome.storage.local.set({ musedesktopPopupLastId: lastId });'),
           ])
-          p=pathlib.Path('scripts/covers.js'); s=p.read_text()
-          s2=re.sub(r'font-size:\s*158px','font-size:122px',s); assert s2!=s; s=s2
-          s2=re.sub(r'height:\s*124px','height:96px',s); assert s2!=s; s=s2
-          s2=re.sub(r"Open source\.[^\"']*Codex[^\"']*",'Open source. Built for Muse.',s); assert s2!=s; s=s2
-          s=re.sub(r"Show me my next [^\"'<]+",'Show my next meeting',s)
-          assert 'Codex' not in s and 'ChatGPT' not in s, 'old name remains in covers'
-          p.write_text(s)
+          patch('scripts/covers.js', [
+            ('font-size: 158px; gap: 30px', 'font-size: 122px; gap: 24px'),
+            ('h1 svg { fill: currentColor; height: 124px;', 'h1 svg { fill: currentColor; height: 96px;'),
+            ('request: "Show me my next meeting",', 'request: "Show my next meeting",'),
+            ('more: "Open source. Use your Codex plan, your own key or local AI.",', 'more: "Open source. Built for Muse.",'),
+          ])
+          s=pathlib.Path('scripts/covers.js').read_text()
+          assert 'Codex' not in s and 'ChatGPT' not in s
           print('patched')
           PY
       - run: node --check app/muse-provider.js && node --check extension/background.js && node --check extension/popup.js && node --check scripts/covers.js
