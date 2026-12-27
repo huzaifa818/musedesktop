@@ -80,7 +80,7 @@ jobs:
       - name: Inspect portable package contents
         shell: pwsh
         env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name || 'v1.0.0' }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name || 'v1.0.1' }}
         run: |
           $ErrorActionPreference = "Stop"
           $version = $env:TAG.Substring(1)
