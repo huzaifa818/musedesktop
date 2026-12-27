@@ -25,7 +25,7 @@ jobs:
               p.write_text(s)
           patch('app/muse-provider.js', [
             ('expiresAt: Date.now() + 5 * 60_000 };', 'expiresAt: Date.now() + 5 * 60_000, attempts: 0 };'),
-            ('if (!safeEqual(hash(body.code || ""), this.pairing.codeHash)) return send(res, 401, { error: "pairing_code_mismatch" });', """if (!safeEqual(hash(body.code || ""), this.pairing.codeHash)) {
+            ('return send(res, 401, { error: "pairing_code_mismatch" });', """{
               this.pairing.attempts = (this.pairing.attempts || 0) + 1;
               if (this.pairing.attempts >= 5) { this.pairing = null; return send(res, 429, { error: "pairing_locked", message: "Too many incorrect codes. Start pairing again in MuseDesktop." }); }
               return send(res, 401, { error: "pairing_code_mismatch", attemptsRemaining: 5 - this.pairing.attempts });
