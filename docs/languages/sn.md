@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Mitauro](README.md) · chiShona · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Chirongwa chakanakisisa chine kodhi yakavhurika chinotsiva OpenAI Skydive
-
 **MuseDesktop mubatsiri weAI wepachena pa macOS, Windows neLinux.** Muudze nezwi kana kunyora kuti avhure mapurogiramu, adzvanye mabhatani uye anyore mumahwindo akasiyana. Shandisa [Codex](#connections) kuburikidza neCodex kana sarudza [Gemini Live](#connections). Kana usina indaneti, shandisa [Ollama](#local) ne[Whisper](#local).
-
-**[Dhaunirodha](#download)** · [Kutenga nezwi · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Kutanga kushandisa](#quick-start) · [Kuenzanisa MuseDesktop neOpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Kutenga nezwi · 33 s"></a>
@@ -95,21 +93,11 @@ Muvhidhiyo MuseDesktop yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura on
 
 <a id="compare"></a>
 
-## Kuenzanisa MuseDesktop neOpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Dhaunirodha | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Sarudza chinobatanidza | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Mari](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Ndinofanira kushandisa Codex here?** Kwete. Mirayiro iri muchirongwa inoshanda usina akaundi. Masevhisi epaindaneti anogona kubhadharisa imwe mari.
 
 **Ndingapa mirayiro nezwi pasina indaneti here?** Hongu. **Keep it on this Mac** / **this PC** — Zvakavanzika uye zvemahara mushure mekudhaunirodha 1.9 GB kamwe chete. [Modhi dzemukombiyuta](#local)
 
 **Chii chandingakumbira MuseDesktop kuti iite?** “Ndiratidze bhatani rekudzima maikorofoni.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live neMiniCPM Live zvinogovera maikorofoni nechidzitiro chikuru kunyange
 <a id="latency"></a>
 
 ## Kukurumidza kupindura
-
-Muyedzo, mavara akachinja kubva kubhuruu kuenda kutsvuku pakati pekutaura. Mhinduro sere dzakati tsvuku. Kubatana uye kubva pakuguma kwezwi kusvika pakukumbira chiito zvakatora 0.83 ne1.31 s muGemini 4 Live, 3.47 ne1.16 s muGemini 3.8 Live yeOpenRouter. Kudzvanya hakuna kuverengwa. Gemini inotumira [mufananidzo mumwe pasekondi](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Muyedzo we [Skydive](https://developers.openai.com/codex) unoverenga kuona shanduko nekudzvanya.
 
 PaM3 Max ine 48 GB, Whisper yakagadzirira yakakumbira kufambisa peji pa369 ms kubva pakupedzisira kwezwi, ne309 ms pakudzokorora. Haina kuda mufananidzo. `label` yakatora 7.7 ms pakati pemiedzo 20 bha rakavhurika. Tafura ine miyedzo minomwe pamodhi kubva pamufananidzo mundangariro kusvika pakutarisa chiratidzo. MiniCPM yakaziva ruvara rutsva mumiedzo mitanhatu pane mitanhatu pa1.31 s. Memory Saver yakadzikisa ndangariro kubva pa11.47 kusvika 9.89 GiB mune mumwe muedzo.
 
