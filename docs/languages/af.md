@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Tale](README.md) · Afrikaans · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Die beste oopbron-alternatief vir OpenAI Skydive
-
 **MuseDesktop is ’n gratis KI-assistent vir macOS, Windows en Linux.** Vra dit met jou stem of in teks om programme oop te maak, te klik en in verskillende vensters te tik. Kies [Codex](#connections) via Codex of [Gemini Live](#connections), of werk vanlyn met [Ollama](#local) en [Whisper](#local).
-
-**[Aflaaie](#download)** · [Koop met jou stem · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Begin met MuseDesktop](#quick-start) · [MuseDesktop en OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Koop met jou stem · 33 s"></a>
@@ -95,21 +93,11 @@ In die video kry MuseDesktop ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek m
 
 <a id="compare"></a>
 
-## MuseDesktop en OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Aflaaie | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Kies ’n verbinding | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Koste](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Het ek Codex nodig?** Nee. Ingeboude opdragte werk sonder ’n rekening. Wolkdienste kan ekstra kos.
 
 **Kan ek my stem vanlyn gebruik?** Ja. **Keep it on this Mac** / **this PC** — Privaat en gratis ná een aflaai van 1.9 GB. [Gebruik plaaslike modelle](#local)
 
 **Wat kan ek vra?** “Wys my waar die dempknoppie is.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live en MiniCPM Live deel die mikrofoon en primêre skerm selfs wanneer j
 <a id="latency"></a>
 
 ## Hoe vinnig reageer MuseDesktop?
-
-Gemini Live het in ’n gesimuleerde lessenaartoets blou na rooi tydens spraak sien verander. Al agt antwoorde was rooi. Die mediaantye vir verbinding en van die einde van spraak tot die eerste aksieversoek was onderskeidelik 0.83 en 1.31 s vir Gemini 4 Live via Google en 3.47 en 1.16 s vir Gemini 3.8 Live via OpenRouter. Die toets tel die klik self nie in nie. Gemini stuur hoogstens [een videoraam per sekonde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://developers.openai.com/codex) kyk en luister tydens handelinge. Sy maatstaf tel die tyd om veranderinge te sien en te klik. Die maatstawwe kan nie regstreeks vergelyk word nie.
 
 Op ’n M3 Max met 48 GB geheue het “Scroll down” 369 ms geneem van die laaste spraakklank tot die rolversoek, en 309 ms met die tweede poging. Die opgewarmde Whisper het die skermskoot oorgeslaan. `label` het in 20 lopies met die balk oop ’n mediaan van 7.7 ms en 95ste persentiel van 10.1 ms voor skermverversing gehad. Die tabel wys sewe pogings per beeldmodel, van die beeld in geheue tot die kontrole van die merk. MiniCPM het die nuwe kleur van ’n sirkel ses uit ses keer benoem teen ’n mediaan van 1.31 s. In ’n aparte toets het Memory Saver die gemete piek van 11.47 na 9.89 GiB verlaag.
 
