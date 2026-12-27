@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Языки](README.md) · Русский · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Лучшая альтернатива OpenAI Skydive с открытым исходным кодом
-
 **MuseDesktop — бесплатный ИИ-агент для macOS, Windows и Linux.** Скажите или напишите, какие приложения открыть, куда нажать и что ввести в разных окнах. Используйте [Codex](#connections) через Codex или выберите [Gemini Live](#connections). С [Ollama](#local) и [Whisper](#local) можно работать без интернета.
-
-**[Скачать](#download)** · [Покупки голосом · 33 с](https://huzaifa818.github.io/musedesktop/#demo) · [Быстрый старт](#quick-start) · [Сравнение MuseDesktop и OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Покупки голосом · 33 с"></a>
@@ -79,21 +77,11 @@
 
 <a id="compare"></a>
 
-## Сравнение MuseDesktop и OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Скачать | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Подключения и модели | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Стоимость](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Нужен ли Codex?** Нет. Встроенные команды работают без учётной записи. Облачные сервисы могут взимать отдельную плату.
 
 **Можно ли управлять компьютером голосом без интернета?** Да. **Keep it on this Mac** / **this PC** — Приватно и бесплатно после одной загрузки 1.9 GB. [Запуск на своём компьютере](#local)
 
 **О чём можно попросить MuseDesktop?** «Покажи кнопку отключения микрофона.»
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,10 +129,6 @@ npm run musedesktop -- whisper
 
 Я написал, как приложение выбирает момент для снимка, почему сразу несколько моделей промахнулись по одному флажку и что показали испытания потокового звука и видео. [Техническая статья](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive наблюдает за экраном и слушает во время работы. Я не нашёл публичного API OpenAI для полноценного настольного сеанса. Gemini Live может обновлять звук и изображение во время действий, но видео ограничено одним кадром в секунду. MuseDesktop сначала распознаёт встроенные команды, затем решает, потребуется ли снимок.
-
-В тесте имитация рабочего стола менялась с синей на красную на середине фразы. Все восемь попыток дали красный цвет. Медиана соединения Gemini 4 Live и Gemini 3.8 Live составила 0,83 и 3,47 с, время от конца речи до запроса первого действия 1,31 и 1,16 с. Использовались синтезированный звук и настоящий API, отсчёт останавливался до клика или ввода, в отличие от теста Skydive.
-
 На M3 Max с 48 ГБ прогретый Whisper выдал запрос прокрутки за 369 мс и за 309 мс при повторе, без снимка. В таблице медиана времени от изображения в памяти до проверки координат и число попаданий в семь элементов интерфейса. Промахи учитывались в замере.
 
 | Ollama / Studio | ms | ✓ / 7 |
@@ -156,8 +140,6 @@ Skydive наблюдает за экраном и слушает во время
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live назвал новый цвет в шести из шести прогретых попыток. Медиана ответа текстом составила 1,31 с. В отдельном тесте **Memory Saver** снизил измеренный пик памяти сервера с 11,47 до 9,89 ГиБ.
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
