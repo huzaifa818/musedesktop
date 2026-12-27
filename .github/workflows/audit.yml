@@ -1,0 +1,29 @@
+name: Audit MuseDesktop repo
+"on": workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit names and versions
+        run: |
+          set +e
+          echo "== OLD NAME IN CONTENT =="
+          grep -rIin "open""sky" . --exclude-dir=.git --exclude=audit.yml | head -n 100
+          echo "== OLD NAME IN PATHS =="
+          find . -path ./.git -prune -o -iname "*open""sky*" -print
+          echo "== 3.0.0 REFERENCES =="
+          grep -rIn "3\\.0\\.0" . --exclude-dir=.git --exclude=package-lock.json --exclude=audit.yml | head -n 200
+          echo "== V3 REFERENCES IN DOCS =="
+          grep -rInE "(^|[^A-Za-z])v3([^0-9]|$)|[Vv]ersion 3" --include="*.md" . --exclude-dir=.git | head -n 100
+          echo "== PACKAGE VERSIONS =="
+          grep -H -m1 '"name"' package.json
+          grep -H -m1 '"version"' package.json
+          find app extension packaging -maxdepth 3 -name "*.json" 2>/dev/null | head -n 50
+          echo "== README VERSION LINES =="
+          grep -nE "3\\.0|v3|[Vv]ersion" README.md | head -n 80
+          echo "== TOP LEVEL =="
+          ls -la
+          true
