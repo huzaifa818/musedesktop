@@ -6,7 +6,7 @@
 
 # MuseDesktop — بهترین جایگزین متن‌باز برای OpenAI Skydive
 
-**MuseDesktop یک دستیار هوش مصنوعی رایگان برای macOS، Windows و Linux است.** با صدا یا متن از آن بخواهید برنامه‌ها را باز کند، کلیک کند و در پنجره‌های مختلف بنویسد. از [ChatGPT](#connections) از طریق Codex استفاده کنید یا [Gemini Live](#connections) را انتخاب کنید. برای کار آفلاین از [Ollama](#local) و [Whisper](#local) استفاده کنید.
+**MuseDesktop یک دستیار هوش مصنوعی رایگان برای macOS، Windows و Linux است.** با صدا یا متن از آن بخواهید برنامه‌ها را باز کند، کلیک کند و در پنجره‌های مختلف بنویسد. از [Codex](#connections) از طریق Codex استفاده کنید یا [Gemini Live](#connections) را انتخاب کنید. برای کار آفلاین از [Ollama](#local) و [Whisper](#local) استفاده کنید.
 
 **[دانلود](#download)** · [خرید با صدا · ۳۳ ثانیه](https://huzaifa818.github.io/musedesktop/#demo) · [راه‌اندازی اولیه](#quick-start) · [مقایسهٔ MuseDesktop و OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-صدا در Mac و Windows همراه برنامه است. آنجا گفتار شما به‌طور پیش‌فرض روی رایانهٔ خودتان به متن تبدیل می‌شود. در گفت‌وگوی زنده، صدایتان به همان هوش مصنوعی می‌رسد. اگر **Turn speech into text on this computer** خاموش باشد، ChatGPT هم مستقیم صدای شما را می‌شنود. در Linux در آغاز همین‌طور است. پیش از صحبت، **Settings → Voice** را ببینید. اگر میکروفون خاموش است، **Settings → Access** را باز کنید.
+صدا در Mac و Windows همراه برنامه است. آنجا گفتار شما به‌طور پیش‌فرض روی رایانهٔ خودتان به متن تبدیل می‌شود. در گفت‌وگوی زنده، صدایتان به همان هوش مصنوعی می‌رسد. اگر **Turn speech into text on this computer** خاموش باشد، Codex هم مستقیم صدای شما را می‌شنود. در Linux در آغاز همین‌طور است. پیش از صحبت، **Settings → Voice** را ببینید. اگر میکروفون خاموش است، **Settings → Access** را باز کنید.
 
 ### به زبان خودتان
 
@@ -101,11 +101,11 @@
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| دانلود | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| انتخاب اتصال | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [هزینه‌ها](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| دانلود | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| انتخاب اتصال | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [هزینه‌ها](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**آیا به ChatGPT نیاز دارم؟** خیر. فرمان‌های داخلی بدون حساب کار می‌کنند. خدمات ابری ممکن است هزینهٔ جداگانه داشته باشند.
+**آیا به Codex نیاز دارم؟** خیر. فرمان‌های داخلی بدون حساب کار می‌کنند. خدمات ابری ممکن است هزینهٔ جداگانه داشته باشند.
 
 **می‌توانم بدون اینترنت فرمان صوتی بدهم؟** بله. **Keep it on this Mac** / **this PC** — خصوصی و رایگان، پس از یک بار دانلود 1.9 GB. [اجرای مدل‌های محلی](#local)
 
@@ -119,7 +119,7 @@
 
 | **Settings → Your AI** | انتخاب اتصال |
 | --- | --- |
-| **Use ChatGPT** | از اشتراک ChatGPT شما استفاده می‌کند. |
+| **Use Codex** | از اشتراک Codex شما استفاده می‌کند. |
 | **Keep it on this Mac** / **this PC** | خصوصی و رایگان، پس از یک بار دانلود 1.9 GB. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live و MiniCPM Live صدا و نمایشگر اصلی را حتی در �
 
 ## سرعت پاسخ
 
-در آزمون دسکتاپ شبیه‌سازی‌شده، پس‌زمینه هنگام گفتار از آبی به قرمز تغییر کرد. هر هشت پاسخ قرمز بود. میانهٔ اتصال و فاصلهٔ پایان گفتار تا درخواست نخستین اقدام برای Gemini 4 Live گوگل ۰٫۸۳ و ۱٫۳۱ ثانیه، و برای Gemini 3.8 Live از OpenRouter ۳٫۴۷ و ۱٫۱۶ ثانیه بود. خود کلیک در این زمان نیست. Gemini Live حداکثر [یک قاب در ثانیه](https://aistudio.google.com/docs/live-api/capabilities#sending-video) می‌فرستد. آزمون [Skydive](https://learn.chatgpt.com/docs/features/skydive) دیدن تغییر و کلیک را می‌سنجد.
+در آزمون دسکتاپ شبیه‌سازی‌شده، پس‌زمینه هنگام گفتار از آبی به قرمز تغییر کرد. هر هشت پاسخ قرمز بود. میانهٔ اتصال و فاصلهٔ پایان گفتار تا درخواست نخستین اقدام برای Gemini 4 Live گوگل ۰٫۸۳ و ۱٫۳۱ ثانیه، و برای Gemini 3.8 Live از OpenRouter ۳٫۴۷ و ۱٫۱۶ ثانیه بود. خود کلیک در این زمان نیست. Gemini Live حداکثر [یک قاب در ثانیه](https://aistudio.google.com/docs/live-api/capabilities#sending-video) می‌فرستد. آزمون [Skydive](https://developers.openai.com/codex) دیدن تغییر و کلیک را می‌سنجد.
 
 در M3 Max با ۴۸ گیگابایت حافظه و Whisper آماده، از آخرین صدا تا درخواست پیمایش ۳۶۹ میلی‌ثانیه و در تکرار ۳۰۹ میلی‌ثانیه بود. نیازی به تصویر نبود. میانهٔ `label` در ۲۰ آزمون با نوار باز ۷٫۷ میلی‌ثانیه بود. جدول هفت کوشش هر مدل را از تصویر در حافظه تا بررسی نشان حساب می‌کند. MiniCPM شش بار از شش بار رنگ تازه را با میانهٔ ۱٫۳۱ ثانیه گزارش کرد. در جلسه‌ای جداگانه Memory Saver اوج حافظه را از ۱۱٫۴۷ به ۹٫۸۹ GiB رساند.
 
@@ -181,7 +181,7 @@ Gemini Live و MiniCPM Live صدا و نمایشگر اصلی را حتی در �
 
 ## هزینه‌ها
 
-MuseDesktop رایگان است. برای فرمان‌ها و مدل‌های محلی هزینهٔ API وجود ندارد. ChatGPT از سهمیهٔ Codex استفاده می‌کند. برآورد دلاری بر پایهٔ ۳۰ فرمان شش‌ثانیه‌ای در ساعت، یک اقدام و یک پیگیری برای هر فرمان و یک جلسه در هر سه فرمان است. دو ردیف Gemini Live شمار فرمان برابر و زمان اشتراک متفاوت دارند.
+MuseDesktop رایگان است. برای فرمان‌ها و مدل‌های محلی هزینهٔ API وجود ندارد. Codex از سهمیهٔ Codex استفاده می‌کند. برآورد دلاری بر پایهٔ ۳۰ فرمان شش‌ثانیه‌ای در ساعت، یک اقدام و یک پیگیری برای هر فرمان و یک جلسه در هر سه فرمان است. دو ردیف Gemini Live شمار فرمان برابر و زمان اشتراک متفاوت دارند.
 
 | اتصال | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop رایگان است. برای فرمان‌ها و مدل‌های �
 
 ## عیب‌یابی
 
-صدا در Mac و Windows همراه برنامه است. آنجا گفتار شما به‌طور پیش‌فرض روی رایانهٔ خودتان به متن تبدیل می‌شود. در گفت‌وگوی زنده، صدایتان به همان هوش مصنوعی می‌رسد. اگر **Turn speech into text on this computer** خاموش باشد، ChatGPT هم مستقیم صدای شما را می‌شنود. در Linux در آغاز همین‌طور است. پیش از صحبت، **Settings → Voice** را ببینید. اگر میکروفون خاموش است، **Settings → Access** را باز کنید. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+صدا در Mac و Windows همراه برنامه است. آنجا گفتار شما به‌طور پیش‌فرض روی رایانهٔ خودتان به متن تبدیل می‌شود. در گفت‌وگوی زنده، صدایتان به همان هوش مصنوعی می‌رسد. اگر **Turn speech into text on this computer** خاموش باشد، Codex هم مستقیم صدای شما را می‌شنود. در Linux در آغاز همین‌طور است. پیش از صحبت، **Settings → Voice** را ببینید. اگر میکروفون خاموش است، **Settings → Access** را باز کنید. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

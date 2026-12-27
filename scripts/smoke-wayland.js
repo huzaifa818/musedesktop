@@ -10,7 +10,7 @@ app.setPath("userData", dir);
 app.getPreferredSystemLanguages = () => ["en-US"];
 const prefs = path.join(dir, "preferences.json");
 const saved = JSON.stringify({
-  provider: "chatgpt",
+  provider: "codex",
   onboarded: true,
   autoListen: true,
 });

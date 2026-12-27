@@ -6,7 +6,7 @@
 
 # MuseDesktop — Najlepšia open source alternatíva k OpenAI Skydive
 
-**MuseDesktop je bezplatný AI asistent pre macOS, Windows a Linux.** Povedzte mu alebo napíšte, ktoré aplikácie má otvoriť, kam má kliknúť a čo má napísať do jednotlivých okien. Vyberte si [ChatGPT](#connections) cez Codex alebo [Gemini Live](#connections). S nástrojmi [Ollama](#local) a [Whisper](#local) môžete pracovať aj bez internetu.
+**MuseDesktop je bezplatný AI asistent pre macOS, Windows a Linux.** Povedzte mu alebo napíšte, ktoré aplikácie má otvoriť, kam má kliknúť a čo má napísať do jednotlivých okien. Vyberte si [Codex](#connections) cez Codex alebo [Gemini Live](#connections). S nástrojmi [Ollama](#local) a [Whisper](#local) môžete pracovať aj bez internetu.
 
 **[Stiahnutie a inštalácia](#download)** · [Ukážka · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Prvé spustenie](#quick-start) · [Porovnanie MuseDesktop a OpenAI Skydive](#compare)
 
@@ -40,7 +40,7 @@ Súbory pre macOS a Windows sú digitálne podpísané. Apple overil aplikáciu 
 
 [![MuseDesktop nakupovanie hlasom na Linux](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
-V ukážke MuseDesktop nájde ružový fotoaparát Instax Mini 13 v obchode JB Hi-Fi, otvorí recenziu a na požiadanie vloží fotoaparát do košíka. Nahrávka vznikla v Linuxe s ChatGPT a GPT-6.3 Astra v režime Fast. Priebeh trval 73 sekúnd. V 33-sekundovom videu sú vystrihnuté pauzy a pridaný syntetický hlas aj hudba. [Pozrieť s titulkami](https://huzaifa818.github.io/musedesktop/#demo) · [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+V ukážke MuseDesktop nájde ružový fotoaparát Instax Mini 13 v obchode JB Hi-Fi, otvorí recenziu a na požiadanie vloží fotoaparát do košíka. Nahrávka vznikla v Linuxe s Codex a GPT-6.3 Astra v režime Fast. Priebeh trval 73 sekúnd. V 33-sekundovom videu sú vystrihnuté pauzy a pridaný syntetický hlas aj hudba. [Pozrieť s titulkami](https://huzaifa818.github.io/musedesktop/#demo) · [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![Druhá ukážka · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](../demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing)
 
@@ -56,7 +56,7 @@ V ukážke MuseDesktop nájde ružový fotoaparát Instax Mini 13 v obchode JB H
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Hlas je na Macu a vo Windows súčasťou aplikácie. Reč sa tam predvolene prevádza na text vo vašom počítači. Pri živom rozhovore ide váš hlas do danej AI. Aj ChatGPT vás počuje priamo, keď je **Turn speech into text on this computer** vypnuté, ako spočiatku v Linuxe. Skôr než prehovoríte, pozrite si **Settings → Voice**. Ak je mikrofón vypnutý, otvorte **Settings → Access**.
+Hlas je na Macu a vo Windows súčasťou aplikácie. Reč sa tam predvolene prevádza na text vo vašom počítači. Pri živom rozhovore ide váš hlas do danej AI. Aj Codex vás počuje priamo, keď je **Turn speech into text on this computer** vypnuté, ako spočiatku v Linuxe. Skôr než prehovoríte, pozrite si **Settings → Voice**. Ak je mikrofón vypnutý, otvorte **Settings → Access**.
 
 > [!IMPORTANT]
 > **Stop** — Ukončite reláciu z lišty alebo z ponuky v oblasti oznámení. Gemini Live a MiniCPM Live zdieľajú zvuk mikrofónu a hlavnú obrazovku aj počas ticha. MiniCPM spracúva prenos lokálne. **Start listening when MuseDesktop opens** — Po zapnutí tejto voľby sa zdieľanie spustí pri otvorení MuseDesktop. Zatvorte súkromné okná a sledujte vykonávané akcie. [Súkromnosť a toky údajov](../../SECURITY.md)
@@ -100,11 +100,11 @@ Dlhšie požiadavky závisia od modelu. Pre offline hovor použite viacjazyčný
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Stiahnutie a inštalácia | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Výber pripojenia | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Náklady](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Stiahnutie a inštalácia | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Výber pripojenia | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Náklady](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Potrebujem ChatGPT?** Nie. Vstavané príkazy fungujú bez účtu. Cloudové služby môžu byť spoplatnené osobitne.
+**Potrebujem Codex?** Nie. Vstavané príkazy fungujú bez účtu. Cloudové služby môžu byť spoplatnené osobitne.
 
 **Funguje hlasové ovládanie aj bez internetu?** Áno. **Keep it on this Mac** / **this PC** — Súkromné a zadarmo po jednom stiahnutí 1.9 GB. [Lokálne modely](#local)
 
@@ -118,7 +118,7 @@ Dlhšie požiadavky závisia od modelu. Pre offline hovor použite viacjazyčný
 
 | **Settings → Your AI** | Výber pripojenia |
 | --- | --- |
-| **Use ChatGPT** | Využíva váš plán ChatGPT. |
+| **Use Codex** | Využíva váš plán Codex. |
 | **Keep it on this Mac** / **this PC** | Súkromné a zadarmo po jednom stiahnutí 1.9 GB. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -165,7 +165,7 @@ V simulovanom prostredí sa pozadie zmenilo z modrého na červené v polovici h
 | Gemini 4 Live · Google AI Studio | 0.83 | **1.31** |
 | Gemini 3.8 Live · OpenRouter | 3.47 | **1.16** |
 
-Google obmedzuje video Gemini Live na jednu snímku za sekundu. V testoch prišla prvá požiadavka na akciu po skončení reči. Skydive meria čas od zobrazenia novej informácie po kliknutie, preto výsledky nemožno priamo porovnať. [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Video limit](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Metóda skúšky a údaje](../latency.md)
+Google obmedzuje video Gemini Live na jednu snímku za sekundu. V testoch prišla prvá požiadavka na akciu po skončení reči. Skydive meria čas od zobrazenia novej informácie po kliknutie, preto výsledky nemožno priamo porovnať. [Skydive](https://developers.openai.com/codex) · [Video limit](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Metóda skúšky a údaje](../latency.md)
 
 S načítaným Whisperom na M3 Max so 48 GB pamäte uplynulo od konca reči po požiadavku na posun 369 ms a pri opakovaní 309 ms. Snímka obrazovky nebola potrebná. Pri 20 pokusoch s `label` na Apple Silicon s otvorenou lištou bol medián 7,7 ms a 95. percentil 10,1 ms po aktualizáciu vrstvy, pred obnovením displeja.
 
@@ -185,7 +185,7 @@ V inom teste MiniCPM Live pomenoval novú farbu vo všetkých šiestich pokusoch
 
 ## Náklady
 
-MuseDesktop je bezplatný. Vstavané príkazy a lokálne modely nemajú poplatky za API. ChatGPT využíva kvótu Codexu. Odhady v amerických dolároch predpokladajú 30 šesťsekundových hlasových príkazov za hodinu, jednu akciu a následnú požiadavku na príkaz a novú reláciu každé tri príkazy.
+MuseDesktop je bezplatný. Vstavané príkazy a lokálne modely nemajú poplatky za API. Codex využíva kvótu Codexu. Odhady v amerických dolároch predpokladajú 30 šesťsekundových hlasových príkazov za hodinu, jednu akciu a následnú požiadavku na príkaz a novú reláciu každé tri príkazy.
 
 | Spolupráca | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |

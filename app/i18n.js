@@ -84,30 +84,30 @@ const korean = {
   "Download update": "업데이트 다운로드",
   "View release": "릴리스 보기",
   "View release": "릴리스 보기",
-  "ChatGPT isn’t connected yet": "ChatGPT가 아직 연결되지 않았습니다",
+  "Codex isn’t connected yet": "Codex가 아직 연결되지 않았습니다",
   "Nothing has changed. You can try again or choose another way.":
     "변경된 것은 없습니다. 다시 시도하거나 다른 방법을 선택하세요.",
   "Sign in": "로그인",
   "Choose another way": "다른 방법 선택",
-  "Add the ChatGPT connector": "ChatGPT 연결 프로그램 추가",
+  "Add the Codex connector": "Codex 연결 프로그램 추가",
   "A small helper from OpenAI": "OpenAI에서 제공하는 작은 도우미",
   "Opens in your browser": "브라우저에서 열립니다",
   "Pick the best model on your plan": "요금제에서 가장 좋은 모델 선택",
   "Needs to see the screen and answer quickly":
     "화면을 보고 빠르게 답할 수 있어야 합니다",
-  "Connecting ChatGPT": "ChatGPT 연결 중",
+  "Connecting Codex": "Codex 연결 중",
   "MuseDesktop handles each of these for you.":
     "MuseDesktop가 모두 알아서 처리합니다.",
   "{done} of {total} MB": "{done} / {total}MB",
   "{done} of {total} GB": "{done} / {total}GB",
   Added: "추가됨",
-  "ChatGPT is ready": "ChatGPT가 준비되었습니다",
+  "Codex is ready": "Codex가 준비되었습니다",
   "MuseDesktop picked {model}. You can change it in Settings.":
     "MuseDesktop가 {model}을(를) 선택했습니다. 설정에서 바꿀 수 있습니다.",
   "Enough memory": "메모리 충분",
   "Enough storage": "저장 공간 충분",
-  "Good at questions and simple steps. ChatGPT does better at longer tasks.":
-    "질문과 간단한 작업에 적합합니다. 긴 작업은 ChatGPT가 더 잘합니다.",
+  "Good at questions and simple steps. Codex does better at longer tasks.":
+    "질문과 간단한 작업에 적합합니다. 긴 작업은 Codex가 더 잘합니다.",
   Download: "다운로드",
   "Private on {computer}": "{computer}에서 비공개로",
   "Your screen and voice stay here. Works offline once downloaded.":
@@ -126,8 +126,8 @@ const korean = {
   Resume: "이어받기",
   "This needs the MuseDesktop app for macOS or Windows. Connect Ollama or another server instead.":
     "macOS 또는 Windows용 MuseDesktop 앱이 필요합니다. 대신 Ollama나 다른 서버를 연결하세요.",
-  "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
-    "이 모델에는 {computer}보다 많은 메모리가 필요합니다. ChatGPT나 API 키를 사용하면 잘 작동합니다.",
+  "This model needs more memory than {computer} has. Codex or an API key works well here.":
+    "이 모델에는 {computer}보다 많은 메모리가 필요합니다. Codex나 API 키를 사용하면 잘 작동합니다.",
   "Paste a key": "키 붙여넣기",
   "Checking…": "확인 중…",
   "Not accepted": "승인되지 않음",
@@ -248,13 +248,13 @@ const korean = {
   Recording: "녹화 중",
   Thinking: "생각 중",
   "Checking the result": "결과 확인 중",
-  "Connecting to ChatGPT": "ChatGPT에 연결 중",
-  "There isn’t enough free space for the ChatGPT connector.":
-    "ChatGPT 연결 프로그램을 설치할 공간이 부족합니다.",
-  "The ChatGPT connector didn’t arrive intact, so MuseDesktop threw it away. Try again.":
-    "ChatGPT 연결 프로그램이 온전하게 다운로드되지 않아 삭제했습니다. 다시 시도하세요.",
-  "The ChatGPT connector couldn’t be downloaded. Check your internet connection.":
-    "ChatGPT 연결 프로그램을 다운로드할 수 없습니다. 인터넷 연결을 확인하세요.",
+  "Connecting to Codex": "Codex에 연결 중",
+  "There isn’t enough free space for the Codex connector.":
+    "Codex 연결 프로그램을 설치할 공간이 부족합니다.",
+  "The Codex connector didn’t arrive intact, so MuseDesktop threw it away. Try again.":
+    "Codex 연결 프로그램이 온전하게 다운로드되지 않아 삭제했습니다. 다시 시도하세요.",
+  "The Codex connector couldn’t be downloaded. Check your internet connection.":
+    "Codex 연결 프로그램을 다운로드할 수 없습니다. 인터넷 연결을 확인하세요.",
   "Sign-in timed out. Try again.":
     "로그인 시간이 초과되었습니다. 다시 시도하세요.",
   "Sign-in was cancelled.": "로그인이 취소되었습니다.",
@@ -297,8 +297,8 @@ const korean = {
     "응답하지만 이미지를 보지 못할 수 있습니다.",
   "Sees your screen well, and answers quickly.":
     "화면을 잘 보고 빠르게 답합니다.",
-  "Sees your screen well. Billed separately from ChatGPT.":
-    "화면을 잘 봅니다. ChatGPT와 별도로 요금이 청구됩니다.",
+  "Sees your screen well. Billed separately from Codex.":
+    "화면을 잘 봅니다. Codex와 별도로 요금이 청구됩니다.",
   "Better at long tasks. Costs more.":
     "긴 작업에 더 적합합니다. 비용이 더 듭니다.",
   "Hears you directly, so your voice goes to OpenAI.":
@@ -329,14 +329,13 @@ const korean = {
   "Windows blocked this step": "Windows에서 이 단계를 차단했습니다",
   "This can happen in apps running as administrator. Check the result and finish this step before you carry on.":
     "관리자 권한으로 실행 중인 앱에서 이런 일이 생길 수 있습니다. 결과를 확인하고 이 단계를 직접 마친 뒤 계속하세요.",
-  "ChatGPT needs a newer connector":
-    "ChatGPT에 최신 연결 프로그램이 필요합니다",
+  "Codex needs a newer connector": "Codex에 최신 연결 프로그램이 필요합니다",
   "The one on {computer} is too old for this model. MuseDesktop adds its own and leaves yours as it is.":
     "{computer}에 있는 프로그램은 이 모델을 쓰기에 너무 오래되었습니다. MuseDesktop가 자체 프로그램을 추가하며 기존 프로그램은 그대로 둡니다.",
   "Add it": "추가",
-  "This model needs a newer ChatGPT connector. Press Switch, then ChatGPT, and MuseDesktop adds it.":
-    "이 모델에는 최신 ChatGPT 연결 프로그램이 필요합니다. ‘바꾸기’를 누르고 ChatGPT를 선택하면 MuseDesktop가 추가합니다.",
-  "ChatGPT needs you to sign in": "ChatGPT에 로그인해야 합니다",
+  "This model needs a newer Codex connector. Press Switch, then Codex, and MuseDesktop adds it.":
+    "이 모델에는 최신 Codex 연결 프로그램이 필요합니다. ‘바꾸기’를 누르고 Codex를 선택하면 MuseDesktop가 추가합니다.",
+  "Codex needs you to sign in": "Codex에 로그인해야 합니다",
   "Sign in to carry on. Your settings are still here.":
     "계속하려면 로그인하세요. 설정은 그대로 있습니다.",
   "You’ve reached your {service} limit": "{service} 한도에 도달했습니다",
@@ -568,9 +567,9 @@ const korean = {
     "말하는 동안 {service}에서 음성을 직접 듣습니다.",
   "Turn speech into text on {computer}": "{computer}에서 음성을 텍스트로 변환",
   "The sound is never saved or sent": "소리는 저장하거나 전송하지 않습니다",
-  "Off. ChatGPT hears you directly.": "꺼짐. ChatGPT에서 음성을 직접 듣습니다.",
-  "This ChatGPT model can’t hear you. Open Settings → Voice and turn speech into text on this computer.":
-    "이 ChatGPT 모델은 음성을 들을 수 없습니다. 설정 → 음성을 열고 이 컴퓨터에서 음성을 텍스트로 변환하도록 켜세요.",
+  "Off. Codex hears you directly.": "꺼짐. Codex에서 음성을 직접 듣습니다.",
+  "This Codex model can’t hear you. Open Settings → Voice and turn speech into text on this computer.":
+    "이 Codex 모델은 음성을 들을 수 없습니다. 설정 → 음성을 열고 이 컴퓨터에서 음성을 텍스트로 변환하도록 켜세요.",
   "Speech is turned into text on {computer}. The sound is never saved or sent.":
     "음성은 {computer}에서 텍스트로 변환됩니다. 소리는 저장하거나 전송하지 않습니다.",
   "Search {count} languages": "언어 {count}개 검색",
@@ -738,7 +737,7 @@ const korean = {
   "Choose your AI": "AI 선택",
   "It reads your screen and works out the steps. You can switch any time.":
     "AI가 화면을 읽고 필요한 단계를 정합니다. 언제든지 바꿀 수 있습니다.",
-  "Use ChatGPT": "ChatGPT 사용",
+  "Use Codex": "Codex 사용",
   "Sign in with the account you have. Requests count toward your plan.":
     "기존 계정으로 로그인하세요. 요청은 요금제 사용량에 포함됩니다.",
   "Best for most people": "대부분의 사용자에게 추천",
@@ -903,7 +902,7 @@ const korean = {
     "Whisper가 명령을 인식하지 못했습니다. 다시 말하거나 직접 입력해 주세요.",
   Done: "완료",
   "Screenshot copied": "화면 캡처를 복사했습니다",
-  "Connecting to ChatGPT…": "ChatGPT 연결 중…",
+  "Connecting to Codex…": "Codex 연결 중…",
 
   "Gemini isn’t available in your location. Choose another AI.":
     "현재 지역에서는 Gemini를 사용할 수 없습니다. 다른 AI를 선택하세요.",
@@ -1022,29 +1021,29 @@ const simplifiedChinese = {
     "在{computer}上加密保存。只会发送给 Google。使用免费版时，Google 可能会用你发送的内容改进其产品。",
   "Stop what MuseDesktop is doing, then check for updates again to restart.":
     "请先停止 MuseDesktop 的操作，然后再次检查更新以重新启动。",
-  "ChatGPT isn’t connected yet": "ChatGPT 尚未连接",
+  "Codex isn’t connected yet": "Codex 尚未连接",
   "Nothing has changed. You can try again or choose another way.":
     "没有任何更改。你可以重试或选择其他方式。",
   "Sign in": "登录",
   "Choose another way": "选择其他方式",
-  "Add the ChatGPT connector": "添加 ChatGPT 连接器",
+  "Add the Codex connector": "添加 Codex 连接器",
   "A small helper from OpenAI": "OpenAI 提供的小助手程序",
   "Opens in your browser": "在浏览器中打开",
   "Pick the best model on your plan": "选择你套餐中最合适的模型",
   "Needs to see the screen and answer quickly": "需要能看屏幕并快速回答",
-  "Connecting ChatGPT": "正在连接 ChatGPT",
+  "Connecting Codex": "正在连接 Codex",
   "MuseDesktop handles each of these for you.":
     "MuseDesktop 会替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",
   Added: "已添加",
-  "ChatGPT is ready": "ChatGPT 已就绪",
+  "Codex is ready": "Codex 已就绪",
   "MuseDesktop picked {model}. You can change it in Settings.":
     "MuseDesktop 选择了 {model}。你可以在设置中更改。",
   "Enough memory": "内存充足",
   "Enough storage": "存储空间充足",
-  "Good at questions and simple steps. ChatGPT does better at longer tasks.":
-    "擅长回答问题和简单操作。较长的任务更适合 ChatGPT。",
+  "Good at questions and simple steps. Codex does better at longer tasks.":
+    "擅长回答问题和简单操作。较长的任务更适合 Codex。",
   Download: "下载",
   "Private on {computer}": "在{computer}上保持私密",
   "Your screen and voice stay here. Works offline once downloaded.":
@@ -1063,8 +1062,8 @@ const simplifiedChinese = {
   Resume: "继续下载",
   "This needs the MuseDesktop app for macOS or Windows. Connect Ollama or another server instead.":
     "这需要 macOS 或 Windows 版 MuseDesktop 应用。你可以改为连接 Ollama 或其他服务器。",
-  "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
-    "这个模型需要的内存超过了{computer}。使用 ChatGPT 或 API 密钥效果会很好。",
+  "This model needs more memory than {computer} has. Codex or an API key works well here.":
+    "这个模型需要的内存超过了{computer}。使用 Codex 或 API 密钥效果会很好。",
   "Paste a key": "粘贴密钥",
   "Checking…": "正在检查…",
   "Not accepted": "未被接受",
@@ -1181,13 +1180,13 @@ const simplifiedChinese = {
   Recording: "正在录制",
   Thinking: "正在思考",
   "Checking the result": "正在检查结果",
-  "Connecting to ChatGPT": "正在连接到 ChatGPT",
-  "There isn’t enough free space for the ChatGPT connector.":
-    "可用空间不足，无法安装 ChatGPT 连接器。",
-  "The ChatGPT connector didn’t arrive intact, so MuseDesktop threw it away. Try again.":
-    "ChatGPT 连接器下载不完整，MuseDesktop 已将其删除。请重试。",
-  "The ChatGPT connector couldn’t be downloaded. Check your internet connection.":
-    "无法下载 ChatGPT 连接器。请检查网络连接。",
+  "Connecting to Codex": "正在连接到 Codex",
+  "There isn’t enough free space for the Codex connector.":
+    "可用空间不足，无法安装 Codex 连接器。",
+  "The Codex connector didn’t arrive intact, so MuseDesktop threw it away. Try again.":
+    "Codex 连接器下载不完整，MuseDesktop 已将其删除。请重试。",
+  "The Codex connector couldn’t be downloaded. Check your internet connection.":
+    "无法下载 Codex 连接器。请检查网络连接。",
   "Turn on Voice first.": "请先打开语音。",
   "That setting couldn’t be changed.": "无法更改此设置。",
   "MuseDesktop couldn’t see the screen.": "MuseDesktop 无法看到屏幕。",
@@ -1223,8 +1222,8 @@ const simplifiedChinese = {
   "That model name can’t be used.": "这个模型名称不能使用。",
   "It answers, but may not see pictures.": "它能回应，但可能看不了图片。",
   "Sees your screen well, and answers quickly.": "能很好地查看屏幕，回答迅速。",
-  "Sees your screen well. Billed separately from ChatGPT.":
-    "能很好地查看屏幕。与 ChatGPT 分开计费。",
+  "Sees your screen well. Billed separately from Codex.":
+    "能很好地查看屏幕。与 Codex 分开计费。",
   "Better at long tasks. Costs more.": "更擅长长任务。费用更高。",
   "Hears you directly, so your voice goes to OpenAI.":
     "直接聆听，因此你的声音会发送给 OpenAI。",
@@ -1254,13 +1253,13 @@ const simplifiedChinese = {
   "Windows blocked this step": "Windows 阻止了这一步操作",
   "This can happen in apps running as administrator. Check the result and finish this step before you carry on.":
     "以管理员身份运行的应用可能会出现这种情况。请检查结果，手动完成这一步后再继续。",
-  "ChatGPT needs a newer connector": "ChatGPT 需要更新的连接器",
+  "Codex needs a newer connector": "Codex 需要更新的连接器",
   "The one on {computer} is too old for this model. MuseDesktop adds its own and leaves yours as it is.":
     "{computer}上的连接器太旧，无法使用此模型。MuseDesktop 会添加自己的连接器，你原有的保持不变。",
   "Add it": "添加",
-  "This model needs a newer ChatGPT connector. Press Switch, then ChatGPT, and MuseDesktop adds it.":
-    "此模型需要更新的 ChatGPT 连接器。点击“切换”，再选择 ChatGPT，MuseDesktop 就会添加。",
-  "ChatGPT needs you to sign in": "ChatGPT 需要你登录",
+  "This model needs a newer Codex connector. Press Switch, then Codex, and MuseDesktop adds it.":
+    "此模型需要更新的 Codex 连接器。点击“切换”，再选择 Codex，MuseDesktop 就会添加。",
+  "Codex needs you to sign in": "Codex 需要你登录",
   "Sign in to carry on. Your settings are still here.":
     "登录后即可继续。你的设置仍在。",
   "You’ve reached your {service} limit": "你已达到 {service} 的使用上限",
@@ -1477,9 +1476,9 @@ const simplifiedChinese = {
     "说话时，{service} 会直接听到你的声音。",
   "Turn speech into text on {computer}": "在{computer}上把语音转成文字",
   "The sound is never saved or sent": "声音绝不会被保存或发送",
-  "Off. ChatGPT hears you directly.": "已关闭。ChatGPT 会直接听到你的声音。",
-  "This ChatGPT model can’t hear you. Open Settings → Voice and turn speech into text on this computer.":
-    "这个 ChatGPT 模型听不到声音。请打开“设置 → 语音”，选择在这台电脑上把语音转成文字。",
+  "Off. Codex hears you directly.": "已关闭。Codex 会直接听到你的声音。",
+  "This Codex model can’t hear you. Open Settings → Voice and turn speech into text on this computer.":
+    "这个 Codex 模型听不到声音。请打开“设置 → 语音”，选择在这台电脑上把语音转成文字。",
   "Speech is turned into text on {computer}. The sound is never saved or sent.":
     "语音在{computer}上转成文字。声音绝不会被保存或发送。",
   "Search {count} languages": "搜索 {count} 种语言",
@@ -1639,7 +1638,7 @@ const simplifiedChinese = {
   "Choose your AI": "选择你的 AI",
   "It reads your screen and works out the steps. You can switch any time.":
     "它会读取屏幕并规划步骤。你可以随时更换。",
-  "Use ChatGPT": "使用 ChatGPT",
+  "Use Codex": "使用 Codex",
   "Sign in with the account you have. Requests count toward your plan.":
     "使用你现有的账户登录。请求会计入你的套餐。",
   "Best for most people": "适合大多数人",
@@ -1795,7 +1794,7 @@ const simplifiedChinese = {
     "Whisper 未能识别指令。请再说一次或输入指令。",
   Done: "已完成",
   "Screenshot copied": "已复制截图",
-  "Connecting to ChatGPT…": "正在连接 ChatGPT…",
+  "Connecting to Codex…": "正在连接 Codex…",
 
   "Gemini isn’t available in your location. Choose another AI.":
     "你所在的地区无法使用 Gemini。请选择其他 AI。",
@@ -1977,29 +1976,29 @@ const traditionalChinese = {
     "在{computer}上加密儲存。只會傳送給 Google。使用免費版時，Google 可能會用你傳送的內容改進其產品。",
   "Stop what MuseDesktop is doing, then check for updates again to restart.":
     "請先停止 MuseDesktop 的操作，然後再次檢查更新以重新啟動。",
-  "ChatGPT isn’t connected yet": "ChatGPT 尚未連接",
+  "Codex isn’t connected yet": "Codex 尚未連接",
   "Nothing has changed. You can try again or choose another way.":
     "沒有任何變更。你可以重試或選擇其他方式。",
   "Sign in": "登入",
   "Choose another way": "選擇其他方式",
-  "Add the ChatGPT connector": "加入 ChatGPT 連接器",
+  "Add the Codex connector": "加入 Codex 連接器",
   "A small helper from OpenAI": "OpenAI 提供的小型輔助程式",
   "Opens in your browser": "在瀏覽器中開啟",
   "Pick the best model on your plan": "選擇你方案中最合適的模型",
   "Needs to see the screen and answer quickly": "需要能看螢幕並快速回答",
-  "Connecting ChatGPT": "正在連接 ChatGPT",
+  "Connecting Codex": "正在連接 Codex",
   "MuseDesktop handles each of these for you.":
     "MuseDesktop 會替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",
   Added: "已加入",
-  "ChatGPT is ready": "ChatGPT 已就緒",
+  "Codex is ready": "Codex 已就緒",
   "MuseDesktop picked {model}. You can change it in Settings.":
     "MuseDesktop 選擇了 {model}。你可以在設定中更改。",
   "Enough memory": "記憶體充足",
   "Enough storage": "儲存空間充足",
-  "Good at questions and simple steps. ChatGPT does better at longer tasks.":
-    "擅長回答問題和簡單操作。較長的任務更適合 ChatGPT。",
+  "Good at questions and simple steps. Codex does better at longer tasks.":
+    "擅長回答問題和簡單操作。較長的任務更適合 Codex。",
   Download: "下載",
   "Private on {computer}": "在{computer}上執行，保有隱私",
   "Your screen and voice stay here. Works offline once downloaded.":
@@ -2018,8 +2017,8 @@ const traditionalChinese = {
   Resume: "繼續下載",
   "This needs the MuseDesktop app for macOS or Windows. Connect Ollama or another server instead.":
     "這需要 macOS 或 Windows 版 MuseDesktop 應用程式。你可以改為連接 Ollama 或其他伺服器。",
-  "This model needs more memory than {computer} has. ChatGPT or an API key works well here.":
-    "{computer}的記憶體不足以執行這個模型。改用 ChatGPT 或 API 金鑰會更合適。",
+  "This model needs more memory than {computer} has. Codex or an API key works well here.":
+    "{computer}的記憶體不足以執行這個模型。改用 Codex 或 API 金鑰會更合適。",
   "Paste a key": "貼上金鑰",
   "Checking…": "正在檢查…",
   "Not accepted": "未獲接受",
@@ -2136,13 +2135,13 @@ const traditionalChinese = {
   Recording: "正在錄製",
   Thinking: "正在思考",
   "Checking the result": "正在檢查結果",
-  "Connecting to ChatGPT": "正在連接到 ChatGPT",
-  "There isn’t enough free space for the ChatGPT connector.":
-    "可用空間不足，無法安裝 ChatGPT 連接器。",
-  "The ChatGPT connector didn’t arrive intact, so MuseDesktop threw it away. Try again.":
-    "ChatGPT 連接器下載不完整，MuseDesktop 已將其刪除。請重試。",
-  "The ChatGPT connector couldn’t be downloaded. Check your internet connection.":
-    "無法下載 ChatGPT 連接器。請檢查網路連線。",
+  "Connecting to Codex": "正在連接到 Codex",
+  "There isn’t enough free space for the Codex connector.":
+    "可用空間不足，無法安裝 Codex 連接器。",
+  "The Codex connector didn’t arrive intact, so MuseDesktop threw it away. Try again.":
+    "Codex 連接器下載不完整，MuseDesktop 已將其刪除。請重試。",
+  "The Codex connector couldn’t be downloaded. Check your internet connection.":
+    "無法下載 Codex 連接器。請檢查網路連線。",
   "Turn on Voice first.": "請先開啟語音。",
   "That setting couldn’t be changed.": "無法更改此設定。",
   "MuseDesktop couldn’t see the screen.": "MuseDesktop 無法看到螢幕。",
@@ -2178,8 +2177,8 @@ const traditionalChinese = {
   "That model name can’t be used.": "這個模型名稱不能使用。",
   "It answers, but may not see pictures.": "它會回應，但可能看不了圖片。",
   "Sees your screen well, and answers quickly.": "能清楚地查看螢幕，回答迅速。",
-  "Sees your screen well. Billed separately from ChatGPT.":
-    "能清楚地查看螢幕，與 ChatGPT 分開計費。",
+  "Sees your screen well. Billed separately from Codex.":
+    "能清楚地查看螢幕，與 Codex 分開計費。",
   "Better at long tasks. Costs more.": "更擅長長任務，費用較高。",
   "Hears you directly, so your voice goes to OpenAI.":
     "直接聆聽，因此你的聲音會傳送給 OpenAI。",
@@ -2209,13 +2208,13 @@ const traditionalChinese = {
   "Windows blocked this step": "Windows 已阻止這一步操作",
   "This can happen in apps running as administrator. Check the result and finish this step before you carry on.":
     "以系統管理員身分執行的應用程式可能會遇到這種情況。請檢查結果，手動完成這一步後再繼續。",
-  "ChatGPT needs a newer connector": "ChatGPT 需要較新的連接器",
+  "Codex needs a newer connector": "Codex 需要較新的連接器",
   "The one on {computer} is too old for this model. MuseDesktop adds its own and leaves yours as it is.":
     "{computer}上的連接器太舊，無法使用此模型。MuseDesktop 會加入自己的連接器，你原有的保持不變。",
   "Add it": "加入",
-  "This model needs a newer ChatGPT connector. Press Switch, then ChatGPT, and MuseDesktop adds it.":
-    "此模型需要較新的 ChatGPT 連接器。按一下「切換」，再選擇 ChatGPT，MuseDesktop 就會加入。",
-  "ChatGPT needs you to sign in": "ChatGPT 需要你登入",
+  "This model needs a newer Codex connector. Press Switch, then Codex, and MuseDesktop adds it.":
+    "此模型需要較新的 Codex 連接器。按一下「切換」，再選擇 Codex，MuseDesktop 就會加入。",
+  "Codex needs you to sign in": "Codex 需要你登入",
   "Sign in to carry on. Your settings are still here.":
     "登入後即可繼續。你的設定仍在。",
   "You’ve reached your {service} limit": "你已達到 {service} 的使用上限",
@@ -2432,9 +2431,9 @@ const traditionalChinese = {
     "說話時，{service} 會直接聽到你的聲音。",
   "Turn speech into text on {computer}": "在{computer}上把語音轉成文字",
   "The sound is never saved or sent": "聲音絕不會被儲存或傳送",
-  "Off. ChatGPT hears you directly.": "已關閉。ChatGPT 會直接聽到你的聲音。",
-  "This ChatGPT model can’t hear you. Open Settings → Voice and turn speech into text on this computer.":
-    "這個 ChatGPT 模型聽不到聲音。請開啟「設定 → 語音」，選擇在這台電腦上把語音轉成文字。",
+  "Off. Codex hears you directly.": "已關閉。Codex 會直接聽到你的聲音。",
+  "This Codex model can’t hear you. Open Settings → Voice and turn speech into text on this computer.":
+    "這個 Codex 模型聽不到聲音。請開啟「設定 → 語音」，選擇在這台電腦上把語音轉成文字。",
   "Speech is turned into text on {computer}. The sound is never saved or sent.":
     "語音在{computer}上轉成文字。聲音絕不會被儲存或傳送。",
   "Search {count} languages": "搜尋 {count} 種語言",
@@ -2594,7 +2593,7 @@ const traditionalChinese = {
   "Choose your AI": "選擇你的 AI",
   "It reads your screen and works out the steps. You can switch any time.":
     "它會讀取螢幕並規劃步驟。你可以隨時更換。",
-  "Use ChatGPT": "使用 ChatGPT",
+  "Use Codex": "使用 Codex",
   "Sign in with the account you have. Requests count toward your plan.":
     "使用你現有的帳號登入。請求會計入你的方案。",
   "Best for most people": "適合大多數人",
@@ -2750,7 +2749,7 @@ const traditionalChinese = {
     "Whisper 無法辨識指令。請再說一次或輸入指令。",
   Done: "已完成",
   "Screenshot copied": "已複製螢幕截圖",
-  "Connecting to ChatGPT…": "正在連線至 ChatGPT…",
+  "Connecting to Codex…": "正在連線至 Codex…",
 
   "Gemini isn’t available in your location. Choose another AI.":
     "你所在的地區無法使用 Gemini。請選擇其他 AI。",

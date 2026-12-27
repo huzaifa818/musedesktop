@@ -75,17 +75,17 @@
 
 <img src="screens/ai.jpg" width="500" alt="Four ways" />
 
-### ChatGPT: sign in
+### Codex: sign in
 
-`chatgpt` · MuseDesktop installs the connector, then opens the browser.
+`codex` · MuseDesktop installs the connector, then opens the browser.
 
-<img src="screens/chatgpt.jpg" width="500" alt="ChatGPT: sign in" />
+<img src="screens/codex.jpg" width="500" alt="Codex: sign in" />
 
-### ChatGPT: ready
+### Codex: ready
 
-`chatgpt-done` · The model is chosen, and waits for confirmation.
+`codex-done` · The model is chosen, and waits for confirmation.
 
-<img src="screens/chatgpt-done.jpg" width="500" alt="ChatGPT: ready" />
+<img src="screens/codex-done.jpg" width="500" alt="Codex: ready" />
 
 ### On this computer
 
@@ -405,11 +405,11 @@
 
 <img src="screens/settings-voice.jpg" width="500" alt="Voice" />
 
-### Voice heard by ChatGPT
+### Voice heard by Codex
 
-`settings-voice-chatgpt` · Only with ChatGPT. On Linux it starts this way.
+`settings-voice-codex` · Only with Codex. On Linux it starts this way.
 
-<img src="screens/settings-voice-chatgpt.jpg" width="500" alt="Voice heard by ChatGPT" />
+<img src="screens/settings-voice-codex.jpg" width="500" alt="Voice heard by Codex" />
 
 ### Voice with a live conversation
 
@@ -607,11 +607,11 @@
 
 <img src="screens/off-signed-out.jpg" width="500" alt="Signed out" />
 
-### ChatGPT connector too old
+### Codex connector too old
 
 `off-old-connector` · One press gets a newer one. Their own Codex stays as it is.
 
-<img src="screens/off-old-connector.jpg" width="500" alt="ChatGPT connector too old" />
+<img src="screens/off-old-connector.jpg" width="500" alt="Codex connector too old" />
 
 ### Server not answering
 

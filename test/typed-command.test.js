@@ -114,7 +114,7 @@ function loadCommand(t, Client, driver = {}, cursor, options = {}) {
     credentials: () => ({}),
     listensOnOpen: () => false,
     takeProviderEnvironment: () => ({}),
-    availableKey: () => "chatgpt",
+    availableKey: () => "codex",
     readKey: () => "",
     modelSettings: () => ({}),
     reviewLevel: () => "all",
@@ -351,7 +351,7 @@ test("a screen that doesn’t answer isn’t blamed on the AI or the internet", 
   t.mock.timers.tick(25000);
   await request;
   const tr = (words) => words;
-  for (const connection of ["chatgpt", "google", "ollama", "custom"]) {
+  for (const connection of ["codex", "google", "ollama", "custom"]) {
     const page = trouble(errors[0], { connection, platform: "darwin", tr });
     assert.equal(page.id, "other", connection);
     assert.equal(page.text, "MuseDesktop couldn’t see the screen.");
@@ -361,7 +361,7 @@ test("a screen that doesn’t answer isn’t blamed on the AI or the internet", 
 });
 test("AIs that button names don’t help never get them, whatever was saved", async (t) => {
   for (const [provider, shared] of [
-    ["chatgpt", true],
+    ["codex", true],
     ["routerlive", true],
     ["gemini", false],
     ["minicpm", false],
@@ -673,7 +673,7 @@ test("typed learning needs an explicit review and an edit bound to that review",
   assert.equal(submit.lesson(), undefined);
   await submit({}, "learn workflow Read Page");
   assert.deepEqual(submit.lesson(), { count: 0 });
-  assert.match(submit.last().text, /ChatGPT/);
+  assert.match(submit.last().text, /Codex/);
   await submit({}, "review workflow");
   assert.deepEqual(submit.lesson(), { count: 0 });
   await submit({}, "scroll down");

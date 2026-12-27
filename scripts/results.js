@@ -85,7 +85,7 @@ const vision = [
 ];
 if (require.main === module) {
   console.table(
-    ["scroll-chatgpt", "scroll-local"].map((file) => scroll(rows(file))),
+    ["scroll-codex", "scroll-local"].map((file) => scroll(rows(file))),
   );
   const data = fs
     .readdirSync(path.join(root, "benchmarks"))

@@ -494,7 +494,7 @@ function tar(entries) {
   return gzipSync(Buffer.concat([...blocks, Buffer.alloc(1024)]));
 }
 
-test("only the expected program leaves the ChatGPT connector's package", async (t) => {
+test("only the expected program leaves the Codex connector's package", async (t) => {
   const dir = folder(t);
   const archive = path.join(dir, "connector.tgz");
   const output = path.join(dir, "codex");
@@ -755,19 +755,19 @@ test("the model server is private to MuseDesktop and never goes online", () => {
 });
 
 test("every problem names a way forward", () => {
-  const ask = (message, connection = "chatgpt") =>
+  const ask = (message, connection = "codex") =>
     trouble(message, { connection, platform: "darwin", tr });
   for (const [message, connection, id, act] of [
     ["Check your microphone", "openai", "microphone", "mic"],
     ["Allow Accessibility in Settings", "openai", "access", "setup:access"],
-    ["Sign in with ChatGPT", "chatgpt", "signedOut", "setup:chatgpt"],
+    ["Sign in with Codex", "codex", "signedOut", "setup:codex"],
     [
       "This model needs a newer Codex CLI. Update Codex and try again.",
-      "chatgpt",
+      "codex",
       "outdated",
-      "setup:chatgpt",
+      "setup:codex",
     ],
-    ["usage limit reached", "chatgpt", "limit", "setup:ai"],
+    ["usage limit reached", "codex", "limit", "setup:ai"],
     ["Check your OpenAI API key.", "openai", "key", "setup:key"],
     ["fetch failed", "openai", "offline", "retry"],
     // The service answered, or took the request and then didn't. Neither the
@@ -796,7 +796,7 @@ test("every problem names a way forward", () => {
       "failed",
       "retry",
     ],
-    ["Codex timed out during turn/start", "chatgpt", "failed", "retry"],
+    ["Codex timed out during turn/start", "codex", "failed", "retry"],
     // Here, nothing got through.
     ["Gemini Live connection timed out.", "gemini", "offline", "retry"],
     [
@@ -813,14 +813,14 @@ test("every problem names a way forward", () => {
     ["The local model is still downloading.", "here", "missing", "setup:local"],
     // What the AI did wrong is for the AI. People get normal words.
     ["Invalid region", "here", "unusable", "retry"],
-    ["Expected 1–8 actions", "chatgpt", "unusable", "retry"],
-    ["Expected 1–20 workflow steps.", "chatgpt", "other", "retry"],
+    ["Expected 1–8 actions", "codex", "unusable", "retry"],
+    ["Expected 1–20 workflow steps.", "codex", "other", "retry"],
     // This can also be what somebody asked for.
     ["Unsupported app", "custom", "impossible", "retry"],
     ["The model sent an invalid response.", "openai", "unusable", "retry"],
     ["No answer from this model.", "openrouter", "unusable", "retry"],
     ["Invalid Gemini Live tool call.", "gemini", "unusable", "retry"],
-    ["Missing screen image.", "chatgpt", "unseen", "retry"],
+    ["Missing screen image.", "codex", "unseen", "retry"],
     ["No screen image from the desktop.", "here", "unseen", "retry"],
     ["Something else", "openai", "other", "retry"],
   ]) {

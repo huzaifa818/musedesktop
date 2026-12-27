@@ -32,7 +32,7 @@ const heights = {
   mic: 0.12,
   voice: 0.12,
   ai: 0.24,
-  chatgpt: 0.24,
+  codex: 0.24,
   local: 0.24,
   key: 0.24,
   server: 0.24,
@@ -52,7 +52,7 @@ const path = () => [
 ];
 const place = {
   voice: "mic",
-  chatgpt: "ai",
+  codex: "ai",
   local: "ai",
   key: "ai",
   server: "ai",
@@ -354,11 +354,11 @@ const screens = {
         way(
           "big",
           "chat",
-          tr("Use ChatGPT"),
+          tr("Use Codex"),
           tr(
             "Sign in with the account you have. Requests count toward your plan.",
           ),
-          "chatgpt",
+          "codex",
           tr("Best for most people"),
         ),
         way(
@@ -395,25 +395,25 @@ const screens = {
       ),
     );
   },
-  async chatgpt() {
+  async codex() {
     if (trouble) {
       show(
         copy(
-          tr("ChatGPT isn’t connected yet"),
+          tr("Codex isn’t connected yet"),
           tr("Nothing has changed. You can try again or choose another way."),
           true,
         ),
         h(".card.in.d2", null, line("no", tr("Sign in"), tr(trouble))),
         foot(
           link(tr("Choose another way"), () => go("ai")),
-          primary(tr("Try again"), () => go("chatgpt")),
+          primary(tr("Try again"), () => go("codex")),
         ),
       );
       return;
     }
     const add = line(
       "go",
-      tr("Add the ChatGPT connector"),
+      tr("Add the Codex connector"),
       tr("A small helper from OpenAI"),
     );
     const sign = line("", tr("Sign in"), tr("Opens in your browser"));
@@ -424,10 +424,10 @@ const screens = {
     );
     const bar = h("i");
     const progress = h(".prog", { hidden: true }, bar);
-    const next = primary(tr("Use ChatGPT"), null, { disabled: true });
+    const next = primary(tr("Use Codex"), null, { disabled: true });
     show(
       copy(
-        tr("Connecting ChatGPT"),
+        tr("Connecting Codex"),
         tr("MuseDesktop handles each of these for you."),
         true,
       ),
@@ -462,7 +462,7 @@ const screens = {
       if (!best)
         throw Error("Your plan has no model that can see the screen yet.");
       pick.state("ok", modelName(best.id));
-      view.querySelector("h1").textContent = tr("ChatGPT is ready");
+      view.querySelector("h1").textContent = tr("Codex is ready");
       $("sub").textContent = tr(
         "MuseDesktop picked {model}. You can change it in Settings.",
         { model: modelName(best.id) },
@@ -473,25 +473,25 @@ const screens = {
         next.textContent = tr("Checking…");
         try {
           const saved = await sky.invoke("connect", {
-            connection: "chatgpt",
+            connection: "codex",
             model: best.id,
           });
           if (!current()) return;
           if (!saved) {
             next.disabled = false;
-            next.textContent = tr("Use ChatGPT");
+            next.textContent = tr("Use Codex");
             return;
           }
           prefs = saved;
           after();
         } catch (error) {
-          if (current()) go("chatgpt", reason(error));
+          if (current()) go("codex", reason(error));
         }
       };
       next.disabled = false;
       next.focus();
     } catch (error) {
-      if (current()) go("chatgpt", reason(error));
+      if (current()) go("codex", reason(error));
     }
   },
   async local() {
@@ -501,7 +501,7 @@ const screens = {
       "",
       "Qwen3-VL 2B",
       tr(
-        "Good at questions and simple steps. ChatGPT does better at longer tasks.",
+        "Good at questions and simple steps. Codex does better at longer tasks.",
       ),
       "1.9 GB",
     );
@@ -603,7 +603,7 @@ const screens = {
           next.onclick = () => go("ai");
         } else if (ram < needs.memory) {
           $("sub").textContent = tr(
-            "This model needs more memory than {computer} has. ChatGPT or an API key works well here.",
+            "This model needs more memory than {computer} has. Codex or an API key works well here.",
             { computer: here() },
           );
           next.textContent = tr("Choose another way");

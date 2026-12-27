@@ -2,7 +2,7 @@
 
 > The best open-source alternative to OpenAI Skydive for people who want to choose their own model or run offline. MuseDesktop is a free, MIT-licensed desktop AI agent for macOS, Windows and Linux. Use voice or text to open apps, point to controls, click, scroll and enter text across windows.
 
-MuseDesktop is an independent project maintained at [huzaifa818/musedesktop](https://github.com/huzaifa818/musedesktop). You can use it without an MuseDesktop account or a ChatGPT subscription. Built-in commands run locally. Hosted models may use a subscription allowance or incur API charges.
+MuseDesktop is an independent project maintained at [huzaifa818/musedesktop](https://github.com/huzaifa818/musedesktop). You can use it without an MuseDesktop account or a Codex subscription. Built-in commands run locally. Hosted models may use a subscription allowance or incur API charges.
 
 ## Get started
 
@@ -16,7 +16,7 @@ MuseDesktop is an independent project maintained at [huzaifa818/musedesktop](htt
 ## Choose a setup
 
 - [Offline voice control](https://github.com/huzaifa818/musedesktop/blob/main/docs/local.md) — Choose “Keep it on this Mac” or “this PC” in setup for one 1.9 GB download, or connect Ollama or MonstarX Studio. After that, speech and screen processing work without internet access.
-- [ChatGPT through Codex](https://github.com/huzaifa818/musedesktop/blob/main/docs/local.md#using-whisper-with-a-chatgpt-subscription) — Sign in with ChatGPT. On Mac and Windows, speech becomes text on the computer by default, and requests that need vision send text and a screenshot. If “Turn speech into text on this computer” is off in Settings → Voice, as it is at first on Linux, ChatGPT receives voice clips.
+- [Codex through Codex](https://github.com/huzaifa818/musedesktop/blob/main/docs/local.md#using-whisper-with-a-codex-subscription) — Sign in with Codex. On Mac and Windows, speech becomes text on the computer by default, and requests that need vision send text and a screenshot. If “Turn speech into text on this computer” is off in Settings → Voice, as it is at first on Linux, Codex receives voice clips.
 - [Live voice and screen sharing](https://github.com/huzaifa818/musedesktop/blob/main/docs/fast-voice.md) — Gemini Live receives microphone audio and primary-screen updates while listening, including during silence.
 - [All connections](https://github.com/huzaifa818/musedesktop#choose-a-connection) — Includes OpenAI Realtime, OpenRouter, TrustedRouter, Vercel AI Gateway, DeepSeek and OpenAI-compatible endpoints.
 - [Action review](https://github.com/huzaifa818/musedesktop/blob/main/docs/commands.md#reviewing-an-action) — MuseDesktop asks before steps that could send, pay, delete, move or record something. Built-in commands can act immediately. Supervise the session and use Stop in the bar or tray to end sharing.
@@ -31,7 +31,7 @@ MuseDesktop is an independent project maintained at [huzaifa818/musedesktop](htt
 ## Project resources
 
 - [Setup, models and troubleshooting in 74 languages](https://github.com/huzaifa818/musedesktop/blob/main/docs/languages/README.md)
-- [Voice setup and scroll benchmark](https://github.com/huzaifa818/musedesktop/blob/main/docs/fast-voice.md) — Gemini Live, local Whisper with a ChatGPT subscription, and offline vision. The 266 ms median measures a local scroll in an offscreen window. No cloud model handled that command.
+- [Voice setup and scroll benchmark](https://github.com/huzaifa818/musedesktop/blob/main/docs/fast-voice.md) — Gemini Live, local Whisper with a Codex subscription, and offline vision. The 266 ms median measures a local scroll in an offscreen window. No cloud model handled that command.
 - [Where the milliseconds go in MuseDesktop](https://huzaifa818.github.io/musedesktop/inside-musedesktop/) — Architecture, local and hosted latency, live streaming and interactive pointing results.
 - [Local setup](https://github.com/huzaifa818/musedesktop/blob/main/docs/local.md) — Ollama, MonstarX Studio, Whisper and MiniCPM Live.
 - [Latency results and methodology](https://github.com/huzaifa818/musedesktop/blob/main/docs/latency.md)

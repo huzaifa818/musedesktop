@@ -138,7 +138,7 @@ function renderSetup(prefs, invoke) {
   return context;
 }
 
-test("viewing a ready ChatGPT step leaves the current AI until Use ChatGPT", async () => {
+test("viewing a ready Codex step leaves the current AI until Use Codex", async () => {
   const calls = [];
   const prefs = { platform: "darwin", onboarded: true, provider: "here" };
   let provider = prefs.provider;
@@ -155,27 +155,27 @@ test("viewing a ready ChatGPT step leaves the current AI until Use ChatGPT", asy
     return new Promise(() => {});
   });
   Object.assign(page, require("../app/ai"));
-  page.emit("go", "chatgpt");
+  page.emit("go", "codex");
   await new Promise(setImmediate);
   assert.equal(calls.length, 0);
   assert.equal(provider, "here");
   assert.equal(page.button.disabled, false);
-  assert.equal(page.button.textContent, "Use ChatGPT");
+  assert.equal(page.button.textContent, "Use Codex");
   const confirm = page.button.onclick();
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].connection, "chatgpt");
+  assert.equal(calls[0].connection, "codex");
   assert.equal(calls[0].model, "gpt-6.1-terra");
   assert.equal(page.button.disabled, true);
   assert.equal(provider, "here");
   await page.button.onclick();
   assert.equal(calls.length, 1);
-  pending.resolve({ ...prefs, provider: "chatgpt" });
+  pending.resolve({ ...prefs, provider: "codex" });
   await confirm;
-  assert.equal(provider, "chatgpt");
-  assert.deepEqual(page.sent, [["step", "chatgpt"], ["close"]]);
+  assert.equal(provider, "codex");
+  assert.deepEqual(page.sent, [["step", "codex"], ["close"]]);
 });
 
-test("leaving ChatGPT before readiness cannot change the current AI", async () => {
+test("leaving Codex before readiness cannot change the current AI", async () => {
   const pending = Promise.withResolvers();
   const calls = [];
   const page = renderSetup(
@@ -188,19 +188,19 @@ test("leaving ChatGPT before readiness cannot change the current AI", async () =
     },
   );
   Object.assign(page, require("../app/ai"), { way() {} });
-  page.emit("go", "chatgpt");
+  page.emit("go", "codex");
   await new Promise(setImmediate);
   page.emit("go", "ai");
   pending.resolve([{ id: "gpt-6.1-terra" }]);
   await new Promise(setImmediate);
   assert.deepEqual(calls, []);
   assert.deepEqual(page.sent, [
-    ["step", "chatgpt"],
+    ["step", "codex"],
     ["step", "ai"],
   ]);
 });
 
-test("a rejected ChatGPT choice stays in setup and does not advance", async () => {
+test("a rejected Codex choice stays in setup and does not advance", async () => {
   const page = renderSetup(
     { platform: "darwin", onboarded: true, provider: "here" },
     async (name) => {
@@ -211,14 +211,14 @@ test("a rejected ChatGPT choice stays in setup and does not advance", async () =
     },
   );
   Object.assign(page, require("../app/ai"));
-  page.emit("go", "chatgpt");
+  page.emit("go", "codex");
   await new Promise(setImmediate);
   await page.button.onclick();
-  assert.equal(page.heading, "ChatGPT isn’t connected yet");
+  assert.equal(page.heading, "Codex isn’t connected yet");
   assert.equal(page.button.textContent, "Try again");
   assert.deepEqual(page.sent, [
-    ["step", "chatgpt"],
-    ["step", "chatgpt"],
+    ["step", "codex"],
+    ["step", "codex"],
   ]);
 });
 

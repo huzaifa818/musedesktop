@@ -3,10 +3,14 @@ const { localModel, studioId } = require("./local-services");
 const { normalizeBaseUrl } = require("./gateway-url");
 // “clicks” is from earlier versions. Settings no longer offers it.
 const reviewModes = ["matters", "all", "never"];
-// Earlier versions also had “clicks”, or saved no answer at all. Both ask only
-// when it matters, like a new setup.
+// Fresh setups default to Allow, so nothing asks. Earlier versions also had
+// clicks, or saved no answer for onboarded users; both ask only when it matters.
 const reviewLevel = (config) =>
-  reviewModes.includes(config.reviewMode) ? config.reviewMode : "matters";
+  reviewModes.includes(config.reviewMode)
+    ? config.reviewMode
+    : config.reviewMode === "clicks" || config.onboarded
+      ? "matters"
+      : "never";
 // 0.8.0 saved “all” for everyone, so it doesn't show what somebody wants. Move
 // it once. `asksLess` is false until the bar has said so, and true after that or
 // after any choice in Settings, which then stays.
@@ -97,7 +101,7 @@ const defaults = {
   ollama: "qwen3-vl:2b-instruct",
   studio: "",
   minicpm: "MiniCPM-o 4.5",
-  chatgpt: "",
+  codex: "",
   muse: "muse-extension",
 };
 
@@ -208,11 +212,11 @@ function saveConfig(config, prefs, storage, env = process.env) {
       : reviewLevel(config),
     shareControls: sharesNames(id) && prefs.shareControls === true,
     localVoice:
-      id === "chatgpt" && typeof prefs.localVoice === "boolean"
+      id === "codex" && typeof prefs.localVoice === "boolean"
         ? prefs.localVoice
         : !!config.localVoice,
     speed:
-      id === "chatgpt"
+      id === "codex"
         ? ["priority", "ultrafast"].includes(prefs.speed)
           ? prefs.speed
           : ""
@@ -295,7 +299,7 @@ function codexModels(data) {
   return data
     .filter(
       (m) =>
-        validModel("chatgpt", m?.model) &&
+        validModel("codex", m?.model) &&
         hasCapability(m.inputModalities, "image") &&
         !m.hidden,
     )

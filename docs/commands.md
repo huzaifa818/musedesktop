@@ -18,7 +18,7 @@ open downloads
 ## What runs locally?
 
 - **Typed commands.** MuseDesktop checks the whole phrase before asking a model. Matching commands run directly. For a strict offline test, choose **Decide later** when setup asks for an AI. With a provider connected, a phrase that doesn't match can go to the model. Use **Stop** to end any live sharing session first.
-- **Voice.** When speech becomes text on your computer, MuseDesktop checks for a built-in command before asking your AI or taking a screenshot. Try “go to the next tab” or “zoom in”. Other requests send the text and a screenshot to the AI you chose. This is how Mac and Windows start. If **Settings → Voice** says an AI hears you directly, your voice goes there first. On Linux, [start Whisper](local.md#add-voice-with-whisper), and with ChatGPT also turn on **Turn speech into text on this computer**.
+- **Voice.** When speech becomes text on your computer, MuseDesktop checks for a built-in command before asking your AI or taking a screenshot. Try “go to the next tab” or “zoom in”. Other requests send the text and a screenshot to the AI you chose. This is how Mac and Windows start. If **Settings → Voice** says an AI hears you directly, your voice goes there first. On Linux, [start Whisper](local.md#add-voice-with-whisper), and with Codex also turn on **Turn speech into text on this computer**.
 - **Live conversation.** Google or OpenAI hears you directly and can see your screen until you stop. [Privacy details](../SECURITY.md)
 
 Spoken English can include “Hey MuseDesktop”, “Can you”, “Could you” and “please”. For example, try “Hey MuseDesktop, can you open Chrome?” The greeting is optional. It won't turn the microphone on. For other languages, see the [exact local phrases](../app/phrases.json) or choose a [translated README](languages/README.md).
@@ -121,7 +121,7 @@ Check the steps below the bar. You can edit the whole command before you save it
 | `a little more` · `a bit more` | Scroll another 200 in the same direction within 15 seconds of a successful local scroll. An intervening command or **Stop** clears the direction. |
 | `再滚动一点` · `再滾動一點` · `再捲動一點` | The same follow-up works with **Language** set to Automatic or Chinese. Try `向下滚动`, then `再滚动一点`. |
 | `scroll to the top` · `scroll to the bottom` | Jump to the beginning or end in the focused app. |
-| `page up` · `page down` · `press the left arrow key` | Send a page key or any of the four arrows. ChatGPT with local Whisper can send a single arrow key without taking a screenshot. |
+| `page up` · `page down` · `press the left arrow key` | Send a page key or any of the four arrows. Codex with local Whisper can send a single arrow key without taking a screenshot. |
 | `按向左键` · `按下向右鍵` | Set **Language** to Automatic or Chinese to send one arrow key. Use 左, 右, 上 or 下 in either script. |
 | `click` · `double click` · `right click` | Click at the current pointer. Place the pointer first, then submit with Enter. |
 | `switch apps` | Send Command+Tab on Mac or Alt+Tab on Windows and Linux. |

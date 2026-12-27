@@ -72,7 +72,7 @@ Some topics have their own document, and this guide links to it instead of repea
 | Feature | Mac | Windows | Linux | Good to know |
 | --- | :-: | :-: | :-: | --- |
 | [Setup](#setup) | ✅ | 🟡 | 🟡 | The 0.9 look still needs a try on real Windows and Linux desktops |
-| [ChatGPT](#your-ai) | ✅ | 🟡 | 🟡 | MuseDesktop gets the connector for people who don’t have Codex or have an old one |
+| [Codex](#your-ai) | ✅ | 🟡 | 🟡 | MuseDesktop gets the connector for people who don’t have Codex or have an old one |
 | [Private AI on this computer](#your-ai) | ✅ | 🟡 | ➖ | On Windows it doesn’t use a graphics card yet, so it’s slow on a small PC. Linux can use [its own server](docs/local.md) |
 | [API keys and your own server](#your-ai) | ✅ | ✅ | ✅ | |
 | [Live conversation](#your-ai) | ✅ | ✅ | ✅ | Google, OpenAI and OpenRouter keys |
@@ -227,7 +227,7 @@ MuseDesktop doesn’t have an AI of its own. You choose one, and you can change 
 
 | Way in | What it means | What it costs |
 | --- | --- | --- |
-| **Use ChatGPT** | Sign in with the account you have. Best for most people | Counts toward your plan |
+| **Use Codex** | Sign in with the account you have. Best for most people | Counts toward your plan |
 | **Keep it on this Mac** or **this PC** | A model called Qwen3-VL 2B runs on your computer. Nothing you say or show leaves it. Mac and Windows | Free, after one 1.9 GB download. Needs about 8 GB of memory and 3 GB of space |
 | **Use an API key** | Paste a key. MuseDesktop recognizes whose it is | You pay that company |
 | **Connect your own server** | Ollama, MonstarX Studio, LM Studio, vLLM, Azure OpenAI or anything else that speaks the OpenAI API | Up to you |
@@ -247,7 +247,7 @@ MuseDesktop doesn’t have an AI of its own. You choose one, and you can change 
 
 **What the private AI does with a request.** It first decides from your words alone whether you want an answer or want something done. Then it either explains what it sees, or acts step by step. It’s a small model. It finds single buttons well and often loses its way in longer tasks. [The results](docs/desktop-benchmarks.md#the-private-ai-on-this-computer) show how often.
 
-**Follow-up questions.** With an API key, ChatGPT or your own server, MuseDesktop remembers the conversation while the connection is open. With a key or your own server, that’s the last four questions and answers. A request you interrupt counts too, so “No, make it green” still makes sense. If you ask in English about something it just said, it can answer from memory without another picture of your screen.
+**Follow-up questions.** With an API key, Codex or your own server, MuseDesktop remembers the conversation while the connection is open. With a key or your own server, that’s the last four questions and answers. A request you interrupt counts too, so “No, make it green” still makes sense. If you ask in English about something it just said, it can answer from memory without another picture of your screen.
 
 **From before 0.9.** If someone connected Ollama, MonstarX Studio or MiniCPM Live in 0.8, it keeps working. New connections to Ollama and Studio go through **Connect your own server**. MiniCPM Live can’t be chosen any more.
 
@@ -259,13 +259,13 @@ MuseDesktop doesn’t have an AI of its own. You choose one, and you can change 
 | **AI-2** | A key is checked before it’s saved, with one small request that carries no voice, screen or request of yours. Only the latest choice can replace the current connection, after a successful response (HTTP 2xx). A late check can’t undo a newer choice or changes you made in Settings. |
 | **AI-3** | A key is only ever sent to the company it belongs to. A server’s key belongs to one address and isn’t sent to another. |
 | **AI-4** | Keys are encrypted by your system. If it can’t do that, MuseDesktop doesn’t save the key. |
-| **AI-5** | MuseDesktop never switches to another AI by itself. Signing in and picking a ChatGPT model during setup leave the previous connection active until the person presses **Use ChatGPT**. A failed ChatGPT request never turns into API charges. |
+| **AI-5** | MuseDesktop never switches to another AI by itself. Signing in and picking a Codex model during setup leave the previous connection active until the person presses **Use Codex**. A failed Codex request never turns into API charges. |
 | **AI-6** | Switching AI turns off **Share button names**, changes **Never** ask back to **Only when it matters**, and doesn’t carry over permission to listen when the bar opens. |
-| **AI-7** | A broken entry in ChatGPT’s list doesn’t hide the other models. On your own server, neither does one that refuses your key, unless all the models MuseDesktop tests refuse it. When you change ChatGPT models in Settings, MuseDesktop checks that your account offers the new model for pictures. If the check fails, you keep the current model. For loopback, private IP and `.local` addresses, browsing the list makes no model requests. **Continue** in setup and a new selection in **More models** check just the chosen model. For other addresses, MuseDesktop checks up to four models while fetching the list. Checks use a tiny test picture, never your screen. Setup disables listed models that fail the picture test. If the server answers the test by saying that it’s busy or the account is out of credit, setup keeps the model available and tests it again before it replaces your connection. If the server doesn’t support listing models, you can enter a name. That model must return a usable answer. If it answers but vision is uncertain, MuseDesktop warns you before you choose it. A refused key or network failure still needs to be resolved first. |
+| **AI-7** | A broken entry in Codex’s list doesn’t hide the other models. On your own server, neither does one that refuses your key, unless all the models MuseDesktop tests refuse it. When you change Codex models in Settings, MuseDesktop checks that your account offers the new model for pictures. If the check fails, you keep the current model. For loopback, private IP and `.local` addresses, browsing the list makes no model requests. **Continue** in setup and a new selection in **More models** check just the chosen model. For other addresses, MuseDesktop checks up to four models while fetching the list. Checks use a tiny test picture, never your screen. Setup disables listed models that fail the picture test. If the server answers the test by saying that it’s busy or the account is out of credit, setup keeps the model available and tests it again before it replaces your connection. If the server doesn’t support listing models, you can enter a name. That model must return a usable answer. If it answers but vision is uncertain, MuseDesktop warns you before you choose it. A refused key or network failure still needs to be resolved first. |
 | **AI-8** | HTTP works only for loopback addresses, private network IP addresses and device names such as `studio.local`. MuseDesktop warns before using unencrypted HTTP on the network. Other hostnames require HTTPS even if they resolve to private addresses. |
 | **AI-9** | You can continue setup or press **Cancel** while the local model downloads or is checked. **Resume** keeps the bytes already downloaded. If the connection drops, the download carries on by itself where it was. It stops and says so when nothing more arrives after four more tries within a minute or so, or right away if nothing arrived at all. If a download exceeds the expected size, MuseDesktop discards the partial file and starts from the beginning next time. Only completed files reduce the space required. MuseDesktop checks each file against a built-in fingerprint before use and deletes a file that doesn’t match. If you press **Stop** while the model starts, MuseDesktop discards the pending request. |
-| **AI-10** | ChatGPT signs in through OpenAI’s own program, Codex. MuseDesktop starts it read-only, so it can’t change files. If you use Codex yourself, MuseDesktop shares its sign-in and nothing else that can act: your own servers, plugins, skills and hooks stay off here, so the AI only has MuseDesktop’s desktop tool. The speed is the one you choose in MuseDesktop, even if Codex is set to Fast. If Codex can’t say which servers you have, MuseDesktop doesn’t connect. On a Mac, an npm installation of Codex can use Node from Homebrew when MuseDesktop starts from Finder. If Node is missing, MuseDesktop looks for another installation or offers setup. A Codex that doesn’t start or is older than 0.177 can’t use every model that MuseDesktop suggests, so choosing ChatGPT in setup adds MuseDesktop’s own copy and leaves yours as it is. If that download fails, an old Codex that starts stays in use. A connection that works isn’t changed. If ChatGPT refuses the model or your Codex doesn’t know it, MuseDesktop says that ChatGPT needs a newer connector and offers to add it. It never picks another model by itself. Replies and desktop requests must belong to the active turn, even when they arrive together with its start confirmation. |
-| **AI-11** | Downloads and cloud connections work behind an antivirus program or a company network that checks secure connections. MuseDesktop trusts the certificates your system trusts as well as its own list. Every other certificate is refused. For an AI, its model and the ChatGPT connector, the message names the certificate instead of the internet or the server. |
+| **AI-10** | Codex signs in through OpenAI’s own program, Codex. MuseDesktop starts it read-only, so it can’t change files. If you use Codex yourself, MuseDesktop shares its sign-in and nothing else that can act: your own servers, plugins, skills and hooks stay off here, so the AI only has MuseDesktop’s desktop tool. The speed is the one you choose in MuseDesktop, even if Codex is set to Fast. If Codex can’t say which servers you have, MuseDesktop doesn’t connect. On a Mac, an npm installation of Codex can use Node from Homebrew when MuseDesktop starts from Finder. If Node is missing, MuseDesktop looks for another installation or offers setup. A Codex that doesn’t start or is older than 0.177 can’t use every model that MuseDesktop suggests, so choosing Codex in setup adds MuseDesktop’s own copy and leaves yours as it is. If that download fails, an old Codex that starts stays in use. A connection that works isn’t changed. If Codex refuses the model or your Codex doesn’t know it, MuseDesktop says that Codex needs a newer connector and offers to add it. It never picks another model by itself. Replies and desktop requests must belong to the active turn, even when they arrive together with its start confirmation. |
+| **AI-11** | Downloads and cloud connections work behind an antivirus program or a company network that checks secure connections. MuseDesktop trusts the certificates your system trusts as well as its own list. Every other certificate is refused. For an AI, its model and the Codex connector, the message names the certificate instead of the internet or the server. |
 | **AI-12** | A slow or busy internet connection can still download the private model and reach the online services. MuseDesktop gives each address of a server up to a second to answer before it tries the next one. |
 | **AI-13** | If the private AI needs more than 30 seconds for a picture of your screen, it gets smaller ones until you restart MuseDesktop. That takes less than half the time, but small print is harder for it to read. |
 | **AI-14** | Downloads and online services use the proxy that’s set on your computer, as your browser does. That includes programs such as V2Ray in “system proxy” mode. MuseDesktop notices when you turn them on or off. A server on this computer is always reached directly, and so is one on your network without a secure connection. |
@@ -275,8 +275,8 @@ MuseDesktop doesn’t have an AI of its own. You choose one, and you can change 
 <table>
 <tr>
 <td align="center" width="33%"><img src="design/screens/ai.jpg" width="280" alt="Four ways"><br>Four ways<br><code>ai</code></td>
-<td align="center" width="33%"><img src="design/screens/chatgpt.jpg" width="280" alt="ChatGPT: sign in"><br>ChatGPT: sign in<br><code>chatgpt</code></td>
-<td align="center" width="33%"><img src="design/screens/chatgpt-done.jpg" width="280" alt="ChatGPT: ready"><br>ChatGPT: ready<br><code>chatgpt-done</code></td>
+<td align="center" width="33%"><img src="design/screens/codex.jpg" width="280" alt="Codex: sign in"><br>Codex: sign in<br><code>codex</code></td>
+<td align="center" width="33%"><img src="design/screens/codex-done.jpg" width="280" alt="Codex: ready"><br>Codex: ready<br><code>codex-done</code></td>
 </tr>
 <tr>
 <td align="center" width="33%"><img src="design/screens/local.jpg" width="280" alt="On this computer"><br>On this computer<br><code>local</code></td>
@@ -304,7 +304,7 @@ MuseDesktop doesn’t have an AI of its own. You choose one, and you can change 
 </tr>
 </table>
 
-**Code and tests.** [ai.js](app/ai.js) lists the services and first models. [providers.js](app/providers.js) keeps the settings and keys, and [connections.js](app/connections.js) checks a key or server before it’s saved. [connector.js](app/connector.js) gets the ChatGPT program, and [on-device.js](app/on-device.js) runs the private model. Both use [download.js](app/download.js). [certificates.js](app/certificates.js) adds the certificates your system trusts, and [proxy.js](app/proxy.js) follows its proxy setting. [conversation.js](app/conversation.js) spots follow-up questions. Each service has [its own client](#the-files). Tests: [connections](test/connections.test.js), [certificates](test/certificates.test.js), [proxy](test/proxy.test.js), [provider environment](test/provider-environment.test.js), [custom gateway](test/custom-gateway.test.js), [subscription](test/subscription.test.js), [Gemini](test/gemini.test.js), [local vision](test/local-vision.test.js), [conversation](test/conversation.test.js).
+**Code and tests.** [ai.js](app/ai.js) lists the services and first models. [providers.js](app/providers.js) keeps the settings and keys, and [connections.js](app/connections.js) checks a key or server before it’s saved. [connector.js](app/connector.js) gets the Codex program, and [on-device.js](app/on-device.js) runs the private model. Both use [download.js](app/download.js). [certificates.js](app/certificates.js) adds the certificates your system trusts, and [proxy.js](app/proxy.js) follows its proxy setting. [conversation.js](app/conversation.js) spots follow-up questions. Each service has [its own client](#the-files). Tests: [connections](test/connections.test.js), [certificates](test/certificates.test.js), [proxy](test/proxy.test.js), [provider environment](test/provider-environment.test.js), [custom gateway](test/custom-gateway.test.js), [subscription](test/subscription.test.js), [Gemini](test/gemini.test.js), [local vision](test/local-vision.test.js), [conversation](test/conversation.test.js).
 
 More: [what each one costs](docs/costs.md) · [running it all locally](docs/local.md) · [how fast they are](docs/latency.md)
 
@@ -414,16 +414,16 @@ Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a M
 
 On a Mac and on Windows, voice works as soon as you install MuseDesktop. A speech program called Whisper is inside the app and turns what you say into text on your computer. It’s free and works offline, and your AI only gets the text.
 
-On Linux, setup checks for Whisper on this computer. It checks again when you return from [the guide](docs/local.md#add-voice-with-whisper). If Whisper is ready, **Turn on microphone** starts a local trial and chooses local transcription for ChatGPT. The check alone never starts listening. **Type for now** leaves voice off until you turn it on in Settings.
+On Linux, setup checks for Whisper on this computer. It checks again when you return from [the guide](docs/local.md#add-voice-with-whisper). If Whisper is ready, **Turn on microphone** starts a local trial and chooses local transcription for Codex. The check alone never starts listening. **Type for now** leaves voice off until you turn it on in Settings.
 
 | Who hears you | When |
 | --- | --- |
-| Only your computer | The normal way on a Mac and on Windows, with ChatGPT, any key or your own server |
-| The AI | In a live conversation. Also with ChatGPT when **Turn speech into text on this computer** is off, or with OpenRouter on Linux when the model understands speech |
+| Only your computer | The normal way on a Mac and on Windows, with Codex, any key or your own server |
+| The AI | In a live conversation. Also with Codex when **Turn speech into text on this computer** is off, or with OpenRouter on Linux when the model understands speech |
 
 **Why it feels quick.** MuseDesktop starts turning your words into text during the short pause at the end of your sentence. If you keep talking, it throws that away and waits. A built-in command such as “Scroll down” can run in [about a quarter of a second](docs/fast-voice.md).
 
-**When it thinks you’re done.** A whole local shortcut such as “Scroll down” can run after 0.26 seconds of quiet. For longer requests MuseDesktop gives you 1.2 seconds to find the next word. If the AI gets a voice clip directly, MuseDesktop waits 1.2 seconds, or 0.9 seconds with ChatGPT’s **Fast** mode.
+**When it thinks you’re done.** A whole local shortcut such as “Scroll down” can run after 0.26 seconds of quiet. For longer requests MuseDesktop gives you 1.2 seconds to find the next word. If the AI gets a voice clip directly, MuseDesktop waits 1.2 seconds, or 0.9 seconds with Codex’s **Fast** mode.
 
 **Changing your mind while it works.** Say what you want instead. When speech is turned into text on your computer, MuseDesktop stops the earlier request as soon as it recognizes a word, not at the first sound. A door, a cough or a keyboard doesn’t interrupt it. Until it knows what a sound was, it doesn’t start the next step.
 
@@ -462,7 +462,7 @@ When detecting the start of a local request, MuseDesktop limits how much a short
 <table>
 <tr>
 <td align="center" width="33%"><img src="design/screens/settings-voice.jpg" width="280" alt="Voice"><br>Voice<br><code>settings-voice</code></td>
-<td align="center" width="33%"><img src="design/screens/settings-voice-chatgpt.jpg" width="280" alt="Voice heard by ChatGPT"><br>Voice heard by ChatGPT<br><code>settings-voice-chatgpt</code></td>
+<td align="center" width="33%"><img src="design/screens/settings-voice-codex.jpg" width="280" alt="Voice heard by Codex"><br>Voice heard by Codex<br><code>settings-voice-codex</code></td>
 <td align="center" width="33%"><img src="design/screens/settings-voice-google.jpg" width="280" alt="Voice with a live conversation"><br>Voice with a live conversation<br><code>settings-voice-google</code></td>
 </tr>
 <tr>
@@ -538,7 +538,7 @@ On GNOME with Wayland, the latest picture can still show MuseDesktop’s bar jus
 
 GNOME only sends a picture when something changes, and with several monitors it can hold one back for seconds. If nothing arrives when sharing starts, or only the pointer’s place keeps coming, MuseDesktop asks GNOME to draw the screen again.
 
-On ChatGPT, OpenAI Responses, compatible gateways and local vision connections that use desktop tools, the model can request a close-up for a small target. MuseDesktop crops the original pixels before reducing the size. A close-up can reveal finer text and cost another model request. Live video keeps its usual framing.
+On Codex, OpenAI Responses, compatible gateways and local vision connections that use desktop tools, the model can request a close-up for a small target. MuseDesktop crops the original pixels before reducing the size. A close-up can reveal finer text and cost another model request. Live video keeps its usual framing.
 
 **With several screens** on a Mac, Windows or X11, MuseDesktop works where you do. Each request uses the screen with the window you’re in, or the one with your pointer if no window is open. It stays on that screen until the request ends, even if you click somewhere else meanwhile. If MuseDesktop opens an app and that appears on another screen, it takes a new picture there before the next step. The bar and questions open on the same screen. If you drag the bar, it stays where you put it. A built-in command such as “scroll down” or “click” works at your pointer, whichever screen that’s on.
 
@@ -867,7 +867,7 @@ When all the page tabs stay visible, save `["expect selected Page 1","click Next
 
 ## Screenshots and recordings
 
-`screenshot` copies the shared screen to the clipboard. With ChatGPT and local transcription, saying “Take a screenshot” keeps both the words and the image on your computer. `record 5` records the screen for 5 seconds and saves a video in Movies, or in Videos on Windows and Linux.
+`screenshot` copies the shared screen to the clipboard. With Codex and local transcription, saying “Take a screenshot” keeps both the words and the image on your computer. `record 5` records the screen for 5 seconds and saves a video in Movies, or in Videos on Windows and Linux.
 
 ### Rules
 
@@ -919,7 +919,7 @@ Settings open inside the bar, one page at a time. If you move the bar to a short
 
 | Page | What you can change | Starts as |
 | --- | --- | --- |
-| **Your AI** | The account or key, the model, the speed with ChatGPT, live conversation | What you chose in setup |
+| **Your AI** | The account or key, the model, the speed with Codex, live conversation | What you chose in setup |
 | **Voice** | On or off, the language, who hears you, listening when the bar opens | On, automatic, on your computer, listening. On Linux, the AI hears you if it can |
 | **Ask before** | [When MuseDesktop asks](#asking-first) | Only when it matters |
 | **Access** | [Each permission](#permissions), and one test for all of them | |
@@ -1017,13 +1017,13 @@ Things go wrong: the internet drops, a key expires, a plan runs out. MuseDesktop
 | What happened | What MuseDesktop offers |
 | --- | --- |
 | The microphone is off | Turn it on. Typing still works |
-| The selected ChatGPT model can’t hear speech | Open Voice settings to turn on local transcription, or type instead |
+| The selected Codex model can’t hear speech | Open Voice settings to turn on local transcription, or type instead |
 | There’s no internet | Try again. Built-in commands still work |
 | The company didn’t accept your key | Paste a new one |
 | You reached your plan’s limit | Use another AI |
-| ChatGPT signed you out | Sign in |
-| Your Codex is too old for the ChatGPT model | Let MuseDesktop add its own copy |
-| The AI’s service fails or never answers, or ChatGPT’s connector stops during a request | Try again, or use another AI. It isn’t shown as a problem with your internet, key or sign-in |
+| Codex signed you out | Sign in |
+| Your Codex is too old for the Codex model | Let MuseDesktop add its own copy |
+| The AI’s service fails or never answers, or Codex’s connector stops during a request | Try again, or use another AI. It isn’t shown as a problem with your internet, key or sign-in |
 | Your server doesn’t answer, or answers with an error of its own | Try again, or use another AI |
 | Voice stopped or couldn’t start | Try again, or type |
 | The speech server you run yourself drops the connection before it answers | Restart it, then try again |
@@ -1057,7 +1057,7 @@ Things go wrong: the internet drops, a key expires, a plan runs out. MuseDesktop
 <td align="center" width="33%"><img src="design/screens/off-signin.jpg" width="280" alt="Closed the sign-in"><br>Closed the sign-in<br><code>off-signin</code></td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="design/screens/off-old-connector.jpg" width="280" alt="ChatGPT connector too old"><br>ChatGPT connector too old<br><code>off-old-connector</code></td>
+<td align="center" width="33%"><img src="design/screens/off-old-connector.jpg" width="280" alt="Codex connector too old"><br>Codex connector too old<br><code>off-old-connector</code></td>
 <td align="center" width="33%"><img src="design/screens/off-answer.jpg" width="280" alt="The AI’s answer can’t be used"><br>The AI’s answer can’t be used<br><code>off-answer</code></td>
 </tr>
 </table>
@@ -1129,7 +1129,7 @@ There are four different things here, and it helps to keep them apart.
 | Built-in commands, numbers and workflows | Nobody | |
 | Separate browser window | The site you opened | HTTPS requests and what you enter on that site. A later screen share can show this window. |
 | The private AI on this computer | Nobody | |
-| ChatGPT | OpenAI | Your words and pictures of your screen. Your voice only if local transcription is off and the model accepts audio |
+| Codex | OpenAI | Your words and pictures of your screen. Your voice only if local transcription is off and the model accepts audio |
 | An API key | That company, and for OpenRouter, Vercel and TrustedRouter also the company behind the model | Your words, the recent conversation and pictures of your screen |
 | A live conversation | That company, and for OpenRouter also Google | Your voice and your screen, until you stop |
 | Your own server | That server | Your words, the recent conversation and pictures of your screen |
@@ -1144,7 +1144,7 @@ MuseDesktop keeps these in its own folder.
 | `preferences.json` | Your settings and instructions as plain text, and your keys, encrypted. Changes are written to a private temporary file in the same folder, and flushed to the disk, before replacing the saved copy. A failed write or a power cut leaves the previous or the new settings intact. |
 | `workflows.json` | Your workflows, as plain text |
 | `models/` | The private AI, if you downloaded it |
-| `connector/` | Codex and its desktop tool host for ChatGPT. If an older copy lacks the host, choose ChatGPT in setup to add it from the verified package. |
+| `connector/` | Codex and its desktop tool host for Codex. If an older copy lacks the host, choose Codex in setup to add it from the verified package. |
 | `gnome-session` | A token for the screen and remote control you let GNOME remember |
 
 ### Rules
@@ -1241,7 +1241,7 @@ flowchart LR
 | Mouse, keyboard and screen | [native.js](app/native.js), [pointer.js](app/pointer.js), [input-guard.js](app/input-guard.js), [paste.js](app/paste.js), [share.js](app/share.js), [linux.js](app/linux.js), [gnome.js](app/gnome.js), [wayland.js](app/wayland.js), [windows-apps.js](app/windows-apps.js) |
 | Voice | [audio.js](app/audio.js), [speech.js](app/speech.js), [whisper.js](app/whisper.js), [local-services.js](app/local-services.js) |
 | Choosing an AI | [ai.js](app/ai.js), [providers.js](app/providers.js), [connections.js](app/connections.js), [connector.js](app/connector.js), [on-device.js](app/on-device.js), [download.js](app/download.js), [certificates.js](app/certificates.js), [proxy.js](app/proxy.js), [gateway-url.js](app/gateway-url.js) |
-| ChatGPT | [codex.js](app/codex.js) |
+| Codex | [codex.js](app/codex.js) |
 | API keys and your own server | [chat-completions.js](app/chat-completions.js) and [chat-stream.js](app/chat-stream.js) are shared. Then [openai.js](app/openai.js), also for Google without live, [openrouter.js](app/openrouter.js), [vercel.js](app/vercel.js), also for your own server, [deepseek.js](app/deepseek.js), [trustedrouter.js](app/trustedrouter.js) |
 | Live conversations | [gemini.js](app/gemini.js), [gemini-wire.js](app/gemini-wire.js), [realtime.js](app/realtime.js), [minicpm.js](app/minicpm.js) |
 | Private AI, Ollama and Studio | [local-vision.js](app/local-vision.js) |
@@ -1265,7 +1265,7 @@ flowchart LR
 | [Spoken requests](scripts/spoken-window.js) | The real app with real clicks, keys and pictures of the screen, and a pretend microphone, speech server and AI. Someone speaks, clicks the bar at every moment, moves the mouse, or takes over in another window. The text must land in the right window, or nowhere. With a second display, also requests on that one | Trusted pull requests and pushes to main, on GitHub-hosted Mac, Windows and Linux, and with two pretend displays on Linux |
 | `npm run bench:desktop` and `npm run bench:desktop:window` | [Verify task outcomes](docs/desktop-benchmarks.md) in memory and in a hidden Electron window, counting wrong actions and false pauses | Each desktop CI run |
 | `npm run test:voice` | [How well it hears spoken requests](docs/fast-voice.md) in a quiet and a noisy room, and what interrupts it. Needs the built speech server and a Mac’s voices | Changes to voice |
-| `npm run test:understanding` | [How well a real AI carries out everyday tasks](docs/desktop-benchmarks.md#everyday-tasks-with-a-real-ai) in stand-in apps. Uses your ChatGPT plan | Changes to what the AI is told, run by hand |
+| `npm run test:understanding` | [How well a real AI carries out everyday tasks](docs/desktop-benchmarks.md#everyday-tasks-with-a-real-ai) in stand-in apps. Uses your Codex plan | Changes to what the AI is told, run by hand |
 | `npm run audit:deps` | Checks the packages we depend on | Changes to packages |
 | `npm run pack` | Builds the app on your computer, as **MuseDesktop Dev** | Changes to packaging |
 
@@ -1287,7 +1287,7 @@ Things we know about. [The roadmap](ROADMAP.md) says what comes next, and [the o
 | The 0.9 look needs a try on real Windows and Linux desktops | [Setup](#setup) |
 | We need a result from Windows 11 with Smart App Control on | [Windows](#windows-mac-and-linux) |
 | On Windows, the private AI runs on the processor only. With two processor cores, an answer takes about 70 seconds, or 30 with a smaller picture | [Your AI](#your-ai) |
-| On Windows and Linux, the ChatGPT connector arrives on a new computer and starts. Signing in with it needs a try there | [Your AI](#your-ai) |
+| On Windows and Linux, the Codex connector arrives on a new computer and starts. Signing in with it needs a try there | [Your AI](#your-ai) |
 | The tile you drag into System Settings stays at the bottom of the screen. It should follow the window | [Permissions](#permissions) |
 | The cursor and highlight ring from the design aren’t built. The pointer mark does both jobs | [Pointing things out](#pointing-things-out) |
 | Numbers, and finding a button by its name, don’t work on Wayland | [Numbers](#numbers) |
@@ -1318,7 +1318,7 @@ Things we know about. [The roadmap](ROADMAP.md) says what comes next, and [the o
 | Frame | One picture of the screen |
 | Live conversation | An AI that hears you directly and follows along |
 | Connection or provider | The AI you chose, and how MuseDesktop reaches it. The code says both |
-| Connector | OpenAI’s Codex program, which handles signing in with ChatGPT |
+| Connector | OpenAI’s Codex program, which handles signing in with Codex |
 | Driver | The code that sends clicks and keys on one system |
 | Takeover | You open the bar or use an input the task needs, so MuseDesktop pauses |
 

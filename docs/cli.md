@@ -15,7 +15,7 @@ printf 'scroll down\nwhat changed?\n' | node bin/musedesktop-cli.js
 
 | Option            | Meaning                                                   |
 | ----------------- | --------------------------------------------------------- |
-| `--provider <id>` | `openrouter`, `vercel`, `custom`, `ollama` or `chatgpt`.  |
+| `--provider <id>` | `openrouter`, `vercel`, `custom`, `ollama` or `codex`.  |
 | `--model <id>`    | Model ID. Defaults to the app’s default for the provider. |
 | `--json`          | Print NDJSON events on stdout instead of plain text.      |
 | `--slow`          | Move the pointer slowly.                                  |
@@ -35,9 +35,9 @@ The CLI reads keys from the environment only. It never reads the keys saved in t
 | `vercel`     | `AI_GATEWAY_API_KEY`                                                              | `openai/gpt-6.1-terra`         |
 | `custom`     | `MUSEDESKTOP_CUSTOM_BASE_URL` and, if the gateway needs one, `MUSEDESKTOP_CUSTOM_API_KEY` | none, pass `--model`           |
 | `ollama`     | none. Set `MUSEDESKTOP_OLLAMA_PORT` for a port other than 11434                       | `qwen3-vl:2b-instruct`         |
-| `chatgpt`    | none. Run `codex login` first                                                     | picked from your Codex account |
+| `codex`    | none. Run `codex login` first                                                     | picked from your Codex account |
 
-Without `--provider`, the CLI uses the first provider in the table whose variable is set. Ollama and ChatGPT run only when you choose them.
+Without `--provider`, the CLI uses the first provider in the table whose variable is set. Ollama and Codex run only when you choose them.
 
 Built-in commands such as `scroll down` or `open the downloads folder` run on this computer and need no provider. If the CLI finds no provider, or detects a custom gateway from `MUSEDESKTOP_CUSTOM_BASE_URL` without a model, only requests that need a model fail with exit code 2. If you explicitly choose `--provider custom`, supply `--model` too. A missing model in that case or an empty `--model` for a custom gateway stops the CLI before any command runs.
 
@@ -51,7 +51,7 @@ Each model turn sends a screenshot to the provider you chose, along with your re
 | `vercel`     | Vercel AI Gateway and the model provider it routes to |
 | `custom`     | The server at `MUSEDESKTOP_CUSTOM_BASE_URL`               |
 | `ollama`     | The Ollama server on this computer only               |
-| `chatgpt`    | OpenAI, through the Codex CLI                         |
+| `codex`    | OpenAI, through the Codex CLI                         |
 
 On X11, the CLI captures the whole root window. With several monitors, that is every display, not just the primary one, so anything open on any screen goes to the provider. Close or move what you don't want to share. On Hyprland, macOS and Windows, only the primary display is captured.
 

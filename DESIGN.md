@@ -198,7 +198,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 
 | Decision | Why |
 | --- | --- |
-| ChatGPT is the recommended AI | Most people already have an account, and there’s no key to find |
+| Codex is the recommended AI | Most people already have an account, and there’s no key to find |
 | Speech turns into text on the computer by default | Private, free and works with every AI. Live models can hear you directly if you choose one |
 | Google keys start with Gemini 4 Live | It follows the screen as you talk. Setup says your voice goes to Google |
 | OpenAI, OpenRouter and Vercel keys start with GPT-6.1 Terra | Sees the screen well and answers quickly |
@@ -223,7 +223,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 | Dragging MuseDesktop into System Settings | Built | Test with a signed app. **+** in the list works too |
 | Approval by voice | Yes | – |
 | Asking only when it matters | Yes | – |
-| ChatGPT connector installed for you | Yes | Test on a computer that never had it |
+| Codex connector installed for you | Yes | Test on a computer that never had it |
 | Private AI on this computer | Yes | Measure on a Windows PC without a graphics card |
 | GPT-6.1 Terra, Gemini and others with a key | Yes | – |
 | Your own server on the home network | Yes | – |

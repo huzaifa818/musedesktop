@@ -20,7 +20,7 @@ app.setPath("userData", profile);
 app.dock?.hide();
 app.commandLine.appendSwitch("force-device-scale-factor", "1");
 const [width, height] = [1440, 900];
-// The private AI on this computer instead of ChatGPT. It downloads the model
+// The private AI on this computer instead of Codex. It downloads the model
 // once, into a folder that you choose.
 const [programs, folder] = [
   process.env.MUSEDESKTOP_LLAMA,
@@ -130,7 +130,7 @@ async function attempt(win, task) {
   let turn;
   const started = performance.now();
   const client = new (device ? LocalVision : Subscription)(null, {
-    provider: device ? "here" : "chatgpt",
+    provider: device ? "here" : "codex",
     model: device ? model.id : process.env.MUSEDESKTOP_MODEL,
     server: () => device.start(),
     language: "auto",

@@ -6,7 +6,7 @@
 
 # MuseDesktop — ለOpenAI Skydive ምርጡ ክፍት ምንጭ አማራጭ
 
-**MuseDesktop በmacOS፣ Windows እና Linux ላይ የሚሠራ ነፃ የAI ረዳት ነው።** መተግበሪያዎችን እንዲከፍት፣ እንዲጫን ወይም በተለያዩ መስኮቶች እንዲጽፍ በድምፅ ወይም በጽሑፍ ይጠይቁት። [ChatGPT](#connections)ን በCodex በኩል ወይም [Gemini Live](#connections)ን ይጠቀሙ። ያለ በይነመረብ ለመሥራት [Ollama](#local) እና [Whisper](#local)ን ይምረጡ።
+**MuseDesktop በmacOS፣ Windows እና Linux ላይ የሚሠራ ነፃ የAI ረዳት ነው።** መተግበሪያዎችን እንዲከፍት፣ እንዲጫን ወይም በተለያዩ መስኮቶች እንዲጽፍ በድምፅ ወይም በጽሑፍ ይጠይቁት። [Codex](#connections)ን በCodex በኩል ወይም [Gemini Live](#connections)ን ይጠቀሙ። ያለ በይነመረብ ለመሥራት [Ollama](#local) እና [Whisper](#local)ን ይምረጡ።
 
 **[ማውረድ](#download)** · [በድምፅ መግዛት · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [የመጀመሪያ ማዋቀር](#quick-start) · [MuseDesktop እና OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-ድምፅ በMac እና Windows ላይ ተካቷል። እዚያ ንግግርዎ በነባሪ በኮምፒውተርዎ ላይ ወደ ጽሑፍ ይቀየራል። በቀጥታ ውይይት ድምፅዎ ወደዚያ AI ይሄዳል። **Turn speech into text on this computer** ከጠፋ፣ በLinux መጀመሪያ ላይ እንደሚሆነው፣ ChatGPTም በቀጥታ ይሰማዎታል። ከመናገርዎ በፊት **Settings → Voice**ን ይመልከቱ። ማይክሮፎኑ ከጠፋ **Settings → Access**ን ይክፈቱ።
+ድምፅ በMac እና Windows ላይ ተካቷል። እዚያ ንግግርዎ በነባሪ በኮምፒውተርዎ ላይ ወደ ጽሑፍ ይቀየራል። በቀጥታ ውይይት ድምፅዎ ወደዚያ AI ይሄዳል። **Turn speech into text on this computer** ከጠፋ፣ በLinux መጀመሪያ ላይ እንደሚሆነው፣ Codexም በቀጥታ ይሰማዎታል። ከመናገርዎ በፊት **Settings → Voice**ን ይመልከቱ። ማይክሮፎኑ ከጠፋ **Settings → Access**ን ይክፈቱ።
 
 ### የእርስዎን ቋንቋ ይጠቀሙ
 
@@ -101,11 +101,11 @@
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| ማውረድ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| ግንኙነት መምረጥ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [ወጪ](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| ማውረድ | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| ግንኙነት መምረጥ | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [ወጪ](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**ChatGPT ያስፈልገኛል?** አይ። አብረው የተካተቱት ትዕዛዞች ያለ መለያ ይሠራሉ። የደመና አገልግሎቶች ክፍያ ሊጠይቁ ይችላሉ።
+**Codex ያስፈልገኛል?** አይ። አብረው የተካተቱት ትዕዛዞች ያለ መለያ ይሠራሉ። የደመና አገልግሎቶች ክፍያ ሊጠይቁ ይችላሉ።
 
 **ያለ በይነመረብ በድምፅ ማዘዝ እችላለሁ?** አዎ። **Keep it on this Mac** / **this PC** — ከአንድ የ1.9 GB ማውረድ በኋላ የግል እና ነጻ ነው። [በኮምፒውተርዎ ላይ ሞዴል ማስኬድ](#local)
 
@@ -119,7 +119,7 @@
 
 | **Settings → Your AI** | ግንኙነት መምረጥ |
 | --- | --- |
-| **Use ChatGPT** | የChatGPT ዕቅድዎን ይጠቀማል። |
+| **Use Codex** | የCodex ዕቅድዎን ይጠቀማል። |
 | **Keep it on this Mac** / **this PC** | ከአንድ የ1.9 GB ማውረድ በኋላ የግል እና ነጻ ነው። |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live እና MiniCPM Live ጸጥ ሲሉም ድምፅና ዋና ማያ ያ�
 
 ## የምላሽ ፍጥነት
 
-በሙከራ ማያ ገጽ ንግግር መካከል ቀለሙ ከሰማያዊ ወደ ቀይ ተለወጠ። ስምንቱም ምላሾች ቀይ አሉ። መካከለኛው የግንኙነት እና ከድምፅ መጨረሻ እስከ እርምጃ ጥያቄ ጊዜ በGemini 4 Live 0.83 እና 1.31 s፣ በOpenRouter Gemini 3.8 Live 3.47 እና 1.16 s ነበር። ጠቅታው አልተቆጠረም። Gemini Live [በሰከንድ አንድ ምስል](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ይልካል። [Skydive](https://learn.chatgpt.com/docs/features/skydive) ሙከራ ለውጥን ከማየት እስከ ጠቅታ ይለካል።
+በሙከራ ማያ ገጽ ንግግር መካከል ቀለሙ ከሰማያዊ ወደ ቀይ ተለወጠ። ስምንቱም ምላሾች ቀይ አሉ። መካከለኛው የግንኙነት እና ከድምፅ መጨረሻ እስከ እርምጃ ጥያቄ ጊዜ በGemini 4 Live 0.83 እና 1.31 s፣ በOpenRouter Gemini 3.8 Live 3.47 እና 1.16 s ነበር። ጠቅታው አልተቆጠረም። Gemini Live [በሰከንድ አንድ ምስል](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ይልካል። [Skydive](https://developers.openai.com/codex) ሙከራ ለውጥን ከማየት እስከ ጠቅታ ይለካል።
 
 48 GB ባለው M3 Max ላይ ዝግጁ Whisper ከመጨረሻ ድምፅ እስከ ማሸብለል 369 ms፣ ሲደገም 309 ms ወሰደ። ምስል አላስፈለገም። ክፍት አሞሌ ላይ የ20 `label` ሙከራዎች መካከለኛ 7.7 ms ነበር። ሰንጠረዡ ለእያንዳንዱ ሞዴል ሰባት ሙከራዎችን ከምስል እስከ ምልክት ፍተሻ ይቆጥራል። MiniCPM አዲሱን ቀለም 6/6 ጊዜ በ1.31 s መካከለኛ ጊዜ ተናገረ። ሌላ ሙከራ Memory Saver የማስታወሻ ጫፍን ከ11.47 ወደ 9.89 GiB ቀንሷል።
 
@@ -181,7 +181,7 @@ Gemini Live እና MiniCPM Live ጸጥ ሲሉም ድምፅና ዋና ማያ ያ�
 
 ## ወጪ
 
-MuseDesktop ነፃ ነው። የአካባቢ ትዕዛዝና ሞዴል የAPI ክፍያ የላቸውም። ChatGPT የCodex ድርሻን ይጠቀማል። ግምቱ በUSD ሲሆን በሰዓት 30 ባለ6 ሰከንድ ትዕዛዝ፣ በትዕዛዝ አንድ እርምጃና ክትትል፣ በሦስት ትዕዛዝ አዲስ ክፍለ ጊዜ ይቆጥራል። የGemini Live ረድፎች መጋራት በቆየበት ጊዜ ይለያሉ።
+MuseDesktop ነፃ ነው። የአካባቢ ትዕዛዝና ሞዴል የAPI ክፍያ የላቸውም። Codex የCodex ድርሻን ይጠቀማል። ግምቱ በUSD ሲሆን በሰዓት 30 ባለ6 ሰከንድ ትዕዛዝ፣ በትዕዛዝ አንድ እርምጃና ክትትል፣ በሦስት ትዕዛዝ አዲስ ክፍለ ጊዜ ይቆጥራል። የGemini Live ረድፎች መጋራት በቆየበት ጊዜ ይለያሉ።
 
 | ግንኙነት | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop ነፃ ነው። የአካባቢ ትዕዛዝና ሞዴል የAPI �
 
 ## ችግር መፍታት
 
-ድምፅ በMac እና Windows ላይ ተካቷል። እዚያ ንግግርዎ በነባሪ በኮምፒውተርዎ ላይ ወደ ጽሑፍ ይቀየራል። በቀጥታ ውይይት ድምፅዎ ወደዚያ AI ይሄዳል። **Turn speech into text on this computer** ከጠፋ፣ በLinux መጀመሪያ ላይ እንደሚሆነው፣ ChatGPTም በቀጥታ ይሰማዎታል። ከመናገርዎ በፊት **Settings → Voice**ን ይመልከቱ። ማይክሮፎኑ ከጠፋ **Settings → Access**ን ይክፈቱ። [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+ድምፅ በMac እና Windows ላይ ተካቷል። እዚያ ንግግርዎ በነባሪ በኮምፒውተርዎ ላይ ወደ ጽሑፍ ይቀየራል። በቀጥታ ውይይት ድምፅዎ ወደዚያ AI ይሄዳል። **Turn speech into text on this computer** ከጠፋ፣ በLinux መጀመሪያ ላይ እንደሚሆነው፣ Codexም በቀጥታ ይሰማዎታል። ከመናገርዎ በፊት **Settings → Voice**ን ይመልከቱ። ማይክሮፎኑ ከጠፋ **Settings → Access**ን ይክፈቱ። [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

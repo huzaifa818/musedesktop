@@ -6,7 +6,7 @@
 
 # MuseDesktop — Ny safidy tsara indrindra misy kaody misokatra ho solon’ny OpenAI Skydive
 
-**MuseDesktop dia mpanampy AI maimaimpoana ho an’ny macOS, Windows ary Linux.** Angataho am-peo na an-tsoratra izy hanokatra rindranasa, hanindry bokotra ary hanoratra amin’ny varavarankely samihafa. Ampiasao ny [ChatGPT](#connections) amin’ny alalan’ny Codex na fidio ny [Gemini Live](#connections). Raha tsy misy internet dia ampiasao ny [Ollama](#local) sy [Whisper](#local).
+**MuseDesktop dia mpanampy AI maimaimpoana ho an’ny macOS, Windows ary Linux.** Angataho am-peo na an-tsoratra izy hanokatra rindranasa, hanindry bokotra ary hanoratra amin’ny varavarankely samihafa. Ampiasao ny [Codex](#connections) amin’ny alalan’ny Codex na fidio ny [Gemini Live](#connections). Raha tsy misy internet dia ampiasao ny [Ollama](#local) sy [Whisper](#local).
 
 **[Fampidinana](#download)** · [Miantsena amin’ny feo · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Fanombohana](#quick-start) · [Fampitahana an’i MuseDesktop sy OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Tadiavo ao amin’ny tray na **Settings → More → Updates** ny fanavaozana. M
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Tafiditra ao amin’ny Mac sy Windows ny feo. Any, ny fitenenanao dia lasa soratra ao amin’ny solosainanao raha tsy ovainao. Amin’ny resaka mivantana, mandeha any amin’io AI io ny feonao. Mandre anao mivantana koa ny ChatGPT raha maty ny **Turn speech into text on this computer**, toy ny amin’ny voalohany ao amin’ny Linux. Jereo ny **Settings → Voice** alohan’ny hitenenanao. Raha maty ny mikrô, sokafy ny **Settings → Access**.
+Tafiditra ao amin’ny Mac sy Windows ny feo. Any, ny fitenenanao dia lasa soratra ao amin’ny solosainanao raha tsy ovainao. Amin’ny resaka mivantana, mandeha any amin’io AI io ny feonao. Mandre anao mivantana koa ny Codex raha maty ny **Turn speech into text on this computer**, toy ny amin’ny voalohany ao amin’ny Linux. Jereo ny **Settings → Voice** alohan’ny hitenenanao. Raha maty ny mikrô, sokafy ny **Settings → Access**.
 
 ### Ampiasao ny fiteninao
 
@@ -101,11 +101,11 @@ Tao amin’ny lahatsary, nahita Instax Mini 13 mavokely tao amin’ny JB Hi-Fi i
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Fampidinana | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Fifidianana fifandraisana | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Sarany](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Fampidinana | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Fifidianana fifandraisana | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Sarany](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Mila ChatGPT ve aho?** Tsia. Mandeha tsy mila kaonty ireo baiko efa ao amin’ny rindranasa. Mety hisy sarany fanampiny ny tolotra an-tambajotra.
+**Mila Codex ve aho?** Tsia. Mandeha tsy mila kaonty ireo baiko efa ao amin’ny rindranasa. Mety hisy sarany fanampiny ny tolotra an-tambajotra.
 
 **Afaka manome baiko am-peo ve aho raha tsy misy internet?** Eny. **Keep it on this Mac** / **this PC** — Tsiambaratelo sy maimaim-poana aorian’ny fisintonana 1.9 GB indray mandeha. [Modely eo amin’ny solosaina](#local)
 
@@ -119,7 +119,7 @@ Tao amin’ny lahatsary, nahita Instax Mini 13 mavokely tao amin’ny JB Hi-Fi i
 
 | **Settings → Your AI** | Fifidianana fifandraisana |
 | --- | --- |
-| **Use ChatGPT** | Mampiasa ny drafitra ChatGPT anao. |
+| **Use Codex** | Mampiasa ny drafitra Codex anao. |
 | **Keep it on this Mac** / **this PC** | Tsiambaratelo sy maimaim-poana aorian’ny fisintonana 1.9 GB indray mandeha. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Mizara mikrô sy seho voalohany i Gemini Live sy MiniCPM Live na mangina aza ian
 
 ## Hafainganam-pamaliana
 
-Nandritra ny fitsapana niova avy amin’ny manga ho mena ny ambadika rehefa niteny. Valiny valo samy nilaza hoe mena. Ny fotoana fampifandraisana sy avy amin’ny faran’ny feo ka hatramin’ny fangatahana voalohany dia 0.83 sy 1.31 s ho an’ny Gemini 4 Live, 3.47 sy 1.16 s ho an’ny Gemini 3.8 Live tamin’ny OpenRouter. Tsy tafiditra ny fanindriana. Iray [isaky ny segondra](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ny sary azon’i Gemini alefa. Ny [Skydive](https://learn.chatgpt.com/docs/features/skydive) mandrefy ny fahitana fiovana sy ny fanindriana.
+Nandritra ny fitsapana niova avy amin’ny manga ho mena ny ambadika rehefa niteny. Valiny valo samy nilaza hoe mena. Ny fotoana fampifandraisana sy avy amin’ny faran’ny feo ka hatramin’ny fangatahana voalohany dia 0.83 sy 1.31 s ho an’ny Gemini 4 Live, 3.47 sy 1.16 s ho an’ny Gemini 3.8 Live tamin’ny OpenRouter. Tsy tafiditra ny fanindriana. Iray [isaky ny segondra](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ny sary azon’i Gemini alefa. Ny [Skydive](https://developers.openai.com/codex) mandrefy ny fahitana fiovana sy ny fanindriana.
 
 Tamin’ny M3 Max misy 48 GB, nangataka fampikorisana tao anatin’ny 369 ms avy amin’ny feo farany ny Whisper vonona, sy 309 ms tamin’ny famerenana. Tsy nilaina ny sary. 7.7 ms ny afovoan’ny fitsapana `label` 20. Tafiditra ao amin’ny tabilao ny andrana fito isaky ny modely, manomboka amin’ny sary ao amin’ny fitadidiana ka hatramin’ny fanamarinana ny marika. Nahita loko vaovao inenina tamin’ny enina ny MiniCPM, tamin’ny 1.31 s afovoany. Tamin’ny andrana hafa, nidina avy amin’ny 11.47 ho 9.89 GiB ny tampon’ny fitadidiana tamin’ny Memory Saver.
 
@@ -181,7 +181,7 @@ Tamin’ny M3 Max misy 48 GB, nangataka fampikorisana tao anatin’ny 369 ms avy
 
 ## Sarany
 
-Maimaim-poana ny MuseDesktop. Tsy misy sarany API ny baiko sy modely eo an-toerana. Mampiasa ny anjara Codex ny ChatGPT. Ny tombana USD dia baiko 30 maharitra enina segondra isan’ora, hetsika sy fanarahana isaky ny baiko, ary fivoriana vaovao isaky ny baiko telo. Ny faharetan’ny fizarana no maha samy hafa ireo andalana Gemini Live.
+Maimaim-poana ny MuseDesktop. Tsy misy sarany API ny baiko sy modely eo an-toerana. Mampiasa ny anjara Codex ny Codex. Ny tombana USD dia baiko 30 maharitra enina segondra isan’ora, hetsika sy fanarahana isaky ny baiko, ary fivoriana vaovao isaky ny baiko telo. Ny faharetan’ny fizarana no maha samy hafa ireo andalana Gemini Live.
 
 | Fifandraisana | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ Maimaim-poana ny MuseDesktop. Tsy misy sarany API ny baiko sy modely eo an-toera
 
 ## Famahana olana
 
-Tafiditra ao amin’ny Mac sy Windows ny feo. Any, ny fitenenanao dia lasa soratra ao amin’ny solosainanao raha tsy ovainao. Amin’ny resaka mivantana, mandeha any amin’io AI io ny feonao. Mandre anao mivantana koa ny ChatGPT raha maty ny **Turn speech into text on this computer**, toy ny amin’ny voalohany ao amin’ny Linux. Jereo ny **Settings → Voice** alohan’ny hitenenanao. Raha maty ny mikrô, sokafy ny **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Tafiditra ao amin’ny Mac sy Windows ny feo. Any, ny fitenenanao dia lasa soratra ao amin’ny solosainanao raha tsy ovainao. Amin’ny resaka mivantana, mandeha any amin’io AI io ny feonao. Mandre anao mivantana koa ny Codex raha maty ny **Turn speech into text on this computer**, toy ny amin’ny voalohany ao amin’ny Linux. Jereo ny **Settings → Voice** alohan’ny hitenenanao. Raha maty ny mikrô, sokafy ny **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

@@ -218,7 +218,7 @@ async function account(login) {
     if (await client.account()) return await list();
     if (!login) return [];
     const { authUrl, loginId } = await client.request("account/login/start", {
-      type: "chatgpt",
+      type: "codex",
     });
     const url = new URL(authUrl);
     if (url.origin !== "https://auth.openai.com")
@@ -970,7 +970,7 @@ function hearsDirectly() {
   return (
     isLive(id) ||
     (id === "openrouter" && !!config.routerAudio) ||
-    (id === "chatgpt" && !config.localVoice)
+    (id === "codex" && !config.localVoice)
   );
 }
 function refreshSettings() {
@@ -1062,7 +1062,7 @@ handle("setup", async (action, value) => {
     return show();
   }
 });
-// ChatGPT's own sign-in program. People who already have one keep it, and
+// Codex's own sign-in program. People who already have one keep it, and
 // MuseDesktop uses its own copy instead if theirs doesn't start or is too old.
 handle("connector", async () => {
   const { works, outdated } = await codex.inspect();
@@ -1079,13 +1079,13 @@ handle("connector", async () => {
     if (works) return;
     throw Error(
       {
-        space: "There isn’t enough free space for the ChatGPT connector.",
+        space: "There isn’t enough free space for the Codex connector.",
         changed:
-          "The ChatGPT connector didn’t arrive intact, so MuseDesktop threw it away. Try again.",
+          "The Codex connector didn’t arrive intact, so MuseDesktop threw it away. Try again.",
         certificate:
           "MuseDesktop couldn’t verify the server’s certificate. Check this computer’s clock, or ask whoever runs your network.",
       }[error.kind] ||
-        "The ChatGPT connector couldn’t be downloaded. Check your internet connection.",
+        "The Codex connector couldn’t be downloaded. Check your internet connection.",
     );
   });
 });
@@ -1139,9 +1139,9 @@ handle("connect", async (choice) => {
   const original = config;
   let next = prepare();
   const secret = readKey(connection, next, safeStorage, providerEnv);
-  // Setup chooses from the signed-in catalog. A ChatGPT shortcut in
+  // Setup chooses from the signed-in catalog. A Codex shortcut in
   // Settings can name a model this account doesn't offer.
-  const checkModel = same && connection === "chatgpt";
+  const checkModel = same && connection === "codex";
   // Setup tests the selection before sending the address. More models in
   // Settings reuses the saved address and has only fetched the catalogue.
   const checkLocal =
@@ -1160,8 +1160,8 @@ handle("connect", async (choice) => {
         if (!available.some((m) => m.id === model))
           throw Error(
             (await codex.inspect()).outdated
-              ? "This model needs a newer ChatGPT connector. Press Switch, then ChatGPT, and MuseDesktop adds it."
-              : "Select an available ChatGPT vision model in Settings.",
+              ? "This model needs a newer Codex connector. Press Switch, then Codex, and MuseDesktop adds it."
+              : "Select an available Codex vision model in Settings.",
           );
       } else if (checkLocal) {
         const { models } = await inspectServer(
@@ -1243,7 +1243,7 @@ handle("models", async () => {
     vercel: gatewayModels,
     deepseek: async () =>
       deepseekModels(readKey("deepseek", config, safeStorage, providerEnv)),
-    chatgpt: () => account(false),
+    codex: () => account(false),
     ollama: async () =>
       (await discover("ollama", fetch, false)).models.map((id) => ({ id })),
     custom: async () =>
@@ -2429,7 +2429,7 @@ const steps = {
   "Thinking…": "Thinking",
   "Thinking locally…": "Thinking",
   "Checking…": "Checking the result",
-  "Connecting to ChatGPT…": "Connecting to ChatGPT",
+  "Connecting to Codex…": "Connecting to Codex",
 };
 function progress(text) {
   if (text === "Listening…") return ui("listening");
@@ -3188,7 +3188,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
   }
   return result;
 }
-// The model ChatGPT picked when nobody chose one.
+// The model Codex picked when nobody chose one.
 let chosen = "";
 function configured() {
   // Muse is the default connection and needs no API key, only pairing.
@@ -3212,7 +3212,7 @@ function connect() {
   if (slots[mode] && mode !== "custom" && !key)
     throw Error("Check your " + serviceName(mode) + " API key.");
   const Client = {
-    chatgpt: Subscription,
+    codex: Subscription,
     openai: OpenAI,
     google: Google,
     api: Live,
@@ -3306,7 +3306,7 @@ function connect() {
       refreshSettings();
     },
     audioEnabled: !!config.routerAudio,
-    localVoice: mode === "chatgpt" && !!config.localVoice,
+    localVoice: mode === "codex" && !!config.localVoice,
     language: languageCode(config.language),
     preferences: [
       languageInstructions(config.language),
@@ -3656,8 +3656,7 @@ ipcMain.on("warm", () => {
   if (lesson || waylandOnly) return;
   // Stop ended the reader that tells where keys go. Starting it reads nothing.
   guard.access.warm?.();
-  if (!configured() || provider() !== "chatgpt" || live || busy || voice)
-    return;
+  if (!configured() || provider() !== "codex" || live || busy || voice) return;
   try {
     const candidate = connect();
     idleTimer = setTimeout(() => {
@@ -4323,7 +4322,7 @@ else
       trustSystem();
       followSystemProxy(session.defaultSession);
       // Somebody who comes back from their VPN program may have just turned it
-      // on or off. ChatGPT and live conversations don't ask before they connect.
+      // on or off. Codex and live conversations don't ask before they connect.
       const refresh = () => followProxy(provider());
       refresh();
       app.on("browser-window-focus", refresh);

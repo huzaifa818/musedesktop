@@ -6,7 +6,7 @@
 
 # MuseDesktop — Geriausia atvirojo kodo alternatyva „OpenAI Skydive“
 
-**„MuseDesktop“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[ChatGPT](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
+**„MuseDesktop“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[Codex](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
 
 **[Atsisiuntimas ir diegimas](#download)** · [Demonstracija · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Pirmasis paleidimas](#quick-start) · [„MuseDesktop“ ir „OpenAI Skydive“ palyginimas](#compare)
 
@@ -40,7 +40,7 @@ Naujinimų ieškokite sistemos dėkle arba **Settings → More → Updates**. Mu
 
 [!["MuseDesktop" prekyba balsais "Linux"](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
-Demonstracijoje „MuseDesktop“ randa rožinį „Instax Mini 13“ parduotuvėje „JB Hi-Fi“, atveria apžvalgą ir paprašytas įdeda fotoaparatą į krepšelį. Įrašas padarytas „Linux“ sistemoje su „ChatGPT“ ir „GPT-6.3 Astra“ režimu **Fast**. Vykdymas truko 73 sekundes. 33 sekundžių klipe iškirptos pauzės, pridėtas sintetinis balsas ir muzika. [Žiūrėti su subtitrais](https://huzaifa818.github.io/musedesktop/#demo) · [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+Demonstracijoje „MuseDesktop“ randa rožinį „Instax Mini 13“ parduotuvėje „JB Hi-Fi“, atveria apžvalgą ir paprašytas įdeda fotoaparatą į krepšelį. Įrašas padarytas „Linux“ sistemoje su „Codex“ ir „GPT-6.3 Astra“ režimu **Fast**. Vykdymas truko 73 sekundes. 33 sekundžių klipe iškirptos pauzės, pridėtas sintetinis balsas ir muzika. [Žiūrėti su subtitrais](https://huzaifa818.github.io/musedesktop/#demo) · [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![Antroji demonstracija · 3:40 · 2048 → LibreOffice → Excalidraw → darbalaukio fonas](../demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing)
 
@@ -56,7 +56,7 @@ Demonstracijoje „MuseDesktop“ randa rožinį „Instax Mini 13“ parduotuv�
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Balsas įtrauktas į Mac ir Windows versijas. Ten kalba pagal numatytuosius nustatymus paverčiama tekstu jūsų kompiuteryje. Per tiesioginį pokalbį jūsų balsas siunčiamas tam DI. ChatGPT taip pat girdi jus tiesiogiai, jei **Turn speech into text on this computer** išjungta, kaip iš pradžių būna Linux. Prieš kalbėdami pažiūrėkite **Settings → Voice**. Jei mikrofonas išjungtas, atidarykite **Settings → Access**.
+Balsas įtrauktas į Mac ir Windows versijas. Ten kalba pagal numatytuosius nustatymus paverčiama tekstu jūsų kompiuteryje. Per tiesioginį pokalbį jūsų balsas siunčiamas tam DI. Codex taip pat girdi jus tiesiogiai, jei **Turn speech into text on this computer** išjungta, kaip iš pradžių būna Linux. Prieš kalbėdami pažiūrėkite **Settings → Voice**. Jei mikrofonas išjungtas, atidarykite **Settings → Access**.
 
 > [!IMPORTANT]
 > **Stop** — Užbaikite seansą iš juostos arba sistemos dėklo meniu. „Gemini Live“ ir „MiniCPM Live“ perduoda mikrofono garsą ir pagrindinio ekrano vaizdą net tylos metu. „MiniCPM“ srautą apdoroja vietoje. **Start listening when MuseDesktop opens** — Įjungus šį nustatymą bendrinimas prasideda vos paleidus „MuseDesktop“. Užverkite langus su privačiais duomenimis ir stebėkite veiksmus. [Privatumas ir duomenų srautai](../../SECURITY.md)
@@ -100,11 +100,11 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Atsisiuntimas ir diegimas | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Ryšio pasirinkimas | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Išlaidos](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Atsisiuntimas ir diegimas | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Ryšio pasirinkimas | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Išlaidos](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Ar man reikia „ChatGPT“?** Ne. Įtaisytosios komandos veikia be paskyros. Debesijos paslaugos gali kainuoti papildomai.
+**Ar man reikia „Codex“?** Ne. Įtaisytosios komandos veikia be paskyros. Debesijos paslaugos gali kainuoti papildomai.
 
 **Ar galiu valdyti balsu be interneto?** Taip. **Keep it on this Mac** / **this PC** — Privatu ir nemokama po vieno 1.9 GB atsisiuntimo. [Vietiniai modeliai](#local)
 
@@ -118,7 +118,7 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 
 | **Settings → Your AI** | Ryšio pasirinkimas |
 | --- | --- |
-| **Use ChatGPT** | Naudoja jūsų ChatGPT planą. |
+| **Use Codex** | Naudoja jūsų Codex planą. |
 | **Keep it on this Mac** / **this PC** | Privatu ir nemokama po vieno 1.9 GB atsisiuntimo. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -165,7 +165,7 @@ Imituojamo darbalaukio fonas įpusėjus balso įrašui pasikeitė iš mėlyno į
 | Gemini 4 Live · Google AI Studio | 0.83 | **1.31** |
 | Gemini 3.8 Live · OpenRouter | 3.47 | **1.16** |
 
-„Google“ riboja „Gemini Live“ vaizdą iki vieno kadro per sekundę. Bandymuose pirmoji veiksmo užklausa atėjo po kalbos. „Skydive“ matuoja laiką nuo naujos informacijos pasirodymo iki spustelėjimo, tad rezultatų negalima tiesiogiai palyginti. [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Video riba](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Bandymų metodas ir duomenys](../latency.md)
+„Google“ riboja „Gemini Live“ vaizdą iki vieno kadro per sekundę. Bandymuose pirmoji veiksmo užklausa atėjo po kalbos. „Skydive“ matuoja laiką nuo naujos informacijos pasirodymo iki spustelėjimo, tad rezultatų negalima tiesiogiai palyginti. [Skydive](https://developers.openai.com/codex) · [Video riba](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Bandymų metodas ir duomenys](../latency.md)
 
 Naudojant jau įkeltą „Whisper“ ir M3 Max su 48 GB atminties, slinkimas nuo balso pabaigos iki veiksmo užklausos užtruko 369 ms, o kartojant 309 ms. Ekrano kopijų nereikėjo. Atvėrus juostą „Apple Silicon“ kompiuteryje, 20 `label` bandymų mediana iki žymos atnaujinimo buvo 7,7 ms, 95-asis procentilis 10,1 ms. Ekrano atnaujinimas į laiką neįtrauktas.
 
@@ -185,7 +185,7 @@ Kitame bandyme įkeltas „MiniCPM Live“ visus šešis kartus atpažino naują
 
 ## Išlaidos
 
-„MuseDesktop“ nemokamas. Integruotos komandos ir vietiniai modeliai neturi API mokesčių. „ChatGPT“ naudoja „Codex“ kvotą. Skaičiuojant JAV doleriais daroma prielaida, kad per valandą vykdoma 30 šešių sekundžių balso komandų, kiekvienai tenka vienas veiksmas ir tolesnė užklausa, o naujas seansas pradedamas kas tris komandas.
+„MuseDesktop“ nemokamas. Integruotos komandos ir vietiniai modeliai neturi API mokesčių. „Codex“ naudoja „Codex“ kvotą. Skaičiuojant JAV doleriais daroma prielaida, kad per valandą vykdoma 30 šešių sekundžių balso komandų, kiekvienai tenka vienas veiksmas ir tolesnė užklausa, o naujas seansas pradedamas kas tris komandas.
 
 | Susisiekimas | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |

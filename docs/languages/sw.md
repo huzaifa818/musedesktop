@@ -6,7 +6,7 @@
 
 # MuseDesktop — Mbadala bora wa OpenAI Skydive wenye msimbo huria
 
-**MuseDesktop ni msaidizi wa AI wa bila malipo kwa macOS, Windows na Linux.** Mwombe kwa sauti au maandishi afungue programu, abofye vitufe na aandike kwenye madirisha tofauti. Tumia [ChatGPT](#connections) kupitia Codex au chagua [Gemini Live](#connections). Tumia [Ollama](#local) na [Whisper](#local) kufanya kazi bila intaneti.
+**MuseDesktop ni msaidizi wa AI wa bila malipo kwa macOS, Windows na Linux.** Mwombe kwa sauti au maandishi afungue programu, abofye vitufe na aandike kwenye madirisha tofauti. Tumia [Codex](#connections) kupitia Codex au chagua [Gemini Live](#connections). Tumia [Ollama](#local) na [Whisper](#local) kufanya kazi bila intaneti.
 
 **[Pakua](#download)** · [Nunua kwa sauti · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Anza kutumia MuseDesktop](#quick-start) · [Ulinganisho wa MuseDesktop na OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Tafuta masasisho kwenye trei au katika **Settings → More → Updates**. MuseDe
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Sauti imejumuishwa kwenye Mac na Windows. Huko, kwa kawaida maneno yako hubadilishwa kuwa maandishi kwenye kompyuta yako. Katika mazungumzo ya moja kwa moja, sauti yako huenda kwa AI hiyo. ChatGPT pia hukusikia moja kwa moja ikiwa **Turn speech into text on this computer** imezimwa, kama ilivyo mwanzoni kwenye Linux. Angalia **Settings → Voice** kabla ya kuzungumza. Ikiwa maikrofoni imezimwa, fungua **Settings → Access**.
+Sauti imejumuishwa kwenye Mac na Windows. Huko, kwa kawaida maneno yako hubadilishwa kuwa maandishi kwenye kompyuta yako. Katika mazungumzo ya moja kwa moja, sauti yako huenda kwa AI hiyo. Codex pia hukusikia moja kwa moja ikiwa **Turn speech into text on this computer** imezimwa, kama ilivyo mwanzoni kwenye Linux. Angalia **Settings → Voice** kabla ya kuzungumza. Ikiwa maikrofoni imezimwa, fungua **Settings → Access**.
 
 ### Tumia lugha yako
 
@@ -101,11 +101,11 @@ Katika onyesho, MuseDesktop ilipata Instax Mini 13 ya waridi kwenye JB Hi-Fi, ik
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Pakua | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Chagua muunganisho | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Gharama](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Pakua | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Chagua muunganisho | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Gharama](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Je, ninahitaji ChatGPT?** Hapana. Amri zilizojumuishwa kwenye programu hufanya kazi bila akaunti. Huduma za wingu zinaweza kutoza ada za ziada.
+**Je, ninahitaji Codex?** Hapana. Amri zilizojumuishwa kwenye programu hufanya kazi bila akaunti. Huduma za wingu zinaweza kutoza ada za ziada.
 
 **Je, ninaweza kutoa amri kwa sauti bila intaneti?** Ndiyo. **Keep it on this Mac** / **this PC** — Ya faragha na bila malipo baada ya kupakua GB 1.9 mara moja. [Endesha modeli ndani ya kompyuta](#local)
 
@@ -119,7 +119,7 @@ Katika onyesho, MuseDesktop ilipata Instax Mini 13 ya waridi kwenye JB Hi-Fi, ik
 
 | **Settings → Your AI** | Chagua muunganisho |
 | --- | --- |
-| **Use ChatGPT** | Hutumia mpango wako wa ChatGPT. |
+| **Use Codex** | Hutumia mpango wako wa Codex. |
 | **Keep it on this Mac** / **this PC** | Ya faragha na bila malipo baada ya kupakua GB 1.9 mara moja. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live na MiniCPM Live zinaendelea kushiriki skrini kuu na sauti hata wakat
 
 ## MuseDesktop hujibu kwa kasi gani?
 
-Katika jaribio la eneo-kazi lililoigizwa, mandharinyuma yalibadilika kutoka bluu hadi nyekundu sauti ilipokuwa ikicheza. Majibu yote manane yalitaja nyekundu. Muda wa kati wa kuunganisha na muda kutoka mwisho wa sauti hadi ombi la kwanza la tendo ulikuwa sekunde 0.83 na 1.31 kwa Gemini 4 Live ya Google, au 3.47 na 1.16 kwa Gemini 3.8 Live ya OpenRouter. Muda wa kubofya haukujumuishwa. Gemini Live ina kikomo cha [picha moja kwa sekunde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://learn.chatgpt.com/docs/features/skydive) hutazama na kusikiliza wakati ikitenda. Kipimo cha OpenAI kinahusisha kuona badiliko na kubofya.
+Katika jaribio la eneo-kazi lililoigizwa, mandharinyuma yalibadilika kutoka bluu hadi nyekundu sauti ilipokuwa ikicheza. Majibu yote manane yalitaja nyekundu. Muda wa kati wa kuunganisha na muda kutoka mwisho wa sauti hadi ombi la kwanza la tendo ulikuwa sekunde 0.83 na 1.31 kwa Gemini 4 Live ya Google, au 3.47 na 1.16 kwa Gemini 3.8 Live ya OpenRouter. Muda wa kubofya haukujumuishwa. Gemini Live ina kikomo cha [picha moja kwa sekunde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://developers.openai.com/codex) hutazama na kusikiliza wakati ikitenda. Kipimo cha OpenAI kinahusisha kuona badiliko na kubofya.
 
 Kwenye M3 Max yenye GB 48 za kumbukumbu, Whisper iliyo tayari ilifikisha amri ya kusogeza kwenye mfumo baada ya ms 369, na ms 309 iliporudiwa, kutoka mwisho wa sauti. Hakukuwa na picha ya skrini. Amri ya `label` ilikuwa na muda wa kati wa ms 7.7 katika majaribio 20 upau ukiwa wazi. Jedwali linajumuisha majaribio saba kwa kila modeli, kuanzia na picha kwenye kumbukumbu hadi uhakiki wa alama. MiniCPM ilitaja rangi mpya mara sita kati ya sita kwa muda wa kati wa sekunde 1.31. Katika kikao tofauti, Memory Saver ilipunguza kilele cha kumbukumbu kutoka GiB 11.47 hadi 9.89.
 
@@ -181,7 +181,7 @@ Kwenye M3 Max yenye GB 48 za kumbukumbu, Whisper iliyo tayari ilifikisha amri ya
 
 ## Gharama
 
-MuseDesktop ni bure. Amri na modeli za ndani hazina ada za API. ChatGPT hutumia mgao wa Codex. Makadirio ya USD yanatumia amri 30 za sekunde sita kwa saa, tendo moja na ufuatiliaji kwa kila amri, na kikao kipya baada ya amri tatu. Safu mbili za Gemini Live zina idadi sawa ya amri, lakini muda tofauti wa kushiriki. Gharama halisi hutegemea matumizi.
+MuseDesktop ni bure. Amri na modeli za ndani hazina ada za API. Codex hutumia mgao wa Codex. Makadirio ya USD yanatumia amri 30 za sekunde sita kwa saa, tendo moja na ufuatiliaji kwa kila amri, na kikao kipya baada ya amri tatu. Safu mbili za Gemini Live zina idadi sawa ya amri, lakini muda tofauti wa kushiriki. Gharama halisi hutegemea matumizi.
 
 | Muunganisho | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop ni bure. Amri na modeli za ndani hazina ada za API. ChatGPT hutumia 
 
 ## Utatuzi wa matatizo
 
-Sauti imejumuishwa kwenye Mac na Windows. Huko, kwa kawaida maneno yako hubadilishwa kuwa maandishi kwenye kompyuta yako. Katika mazungumzo ya moja kwa moja, sauti yako huenda kwa AI hiyo. ChatGPT pia hukusikia moja kwa moja ikiwa **Turn speech into text on this computer** imezimwa, kama ilivyo mwanzoni kwenye Linux. Angalia **Settings → Voice** kabla ya kuzungumza. Ikiwa maikrofoni imezimwa, fungua **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Sauti imejumuishwa kwenye Mac na Windows. Huko, kwa kawaida maneno yako hubadilishwa kuwa maandishi kwenye kompyuta yako. Katika mazungumzo ya moja kwa moja, sauti yako huenda kwa AI hiyo. Codex pia hukusikia moja kwa moja ikiwa **Turn speech into text on this computer** imezimwa, kama ilivyo mwanzoni kwenye Linux. Angalia **Settings → Voice** kabla ya kuzungumza. Ikiwa maikrofoni imezimwa, fungua **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

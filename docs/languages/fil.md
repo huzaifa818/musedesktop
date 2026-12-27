@@ -6,7 +6,7 @@
 
 # MuseDesktop — Ang pinakamahusay na open-source na alternatibo sa OpenAI Skydive
 
-**Ang MuseDesktop ay libreng AI assistant para sa macOS, Windows at Linux.** Sabihin o i-type kung aling app ang bubuksan, saan magki-click at ano ang ita-type sa iba’t ibang window. Gamitin ang [ChatGPT](#connections) sa pamamagitan ng Codex o piliin ang [Gemini Live](#connections). Para magamit ito offline, piliin ang [Ollama](#local) at [Whisper](#local).
+**Ang MuseDesktop ay libreng AI assistant para sa macOS, Windows at Linux.** Sabihin o i-type kung aling app ang bubuksan, saan magki-click at ano ang ita-type sa iba’t ibang window. Gamitin ang [Codex](#connections) sa pamamagitan ng Codex o piliin ang [Gemini Live](#connections). Para magamit ito offline, piliin ang [Ollama](#local) at [Whisper](#local).
 
 **[I-download](#download)** · [Pamimili gamit ang boses · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Pagsisimula](#quick-start) · [Paghahambing ng MuseDesktop at OpenAI Skydive](#compare)
 
@@ -38,7 +38,7 @@ May digital signature ang mga download para sa Mac at Windows. Na-notaryo rin ng
 
 ## Pamimili gamit ang boses
 
-Hiniling ko sa MuseDesktop na hanapin ang pink na Instax Mini 13 sa JB Hi-Fi, buksan ang mga review, at ilagay ang camera sa cart bago huminto. May caption ang 33 segundong video. Tumagal ng 73 segundo ang aktuwal na gawain sa Linux gamit ang ChatGPT at GPT-6.3 Astra **Fast**. Pinaikli ko ang mga paghihintay at nilagyan ng sintetikong voiceover at musika. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+Hiniling ko sa MuseDesktop na hanapin ang pink na Instax Mini 13 sa JB Hi-Fi, buksan ang mga review, at ilagay ang camera sa cart bago huminto. May caption ang 33 segundong video. Tumagal ng 73 segundo ang aktuwal na gawain sa Linux gamit ang Codex at GPT-6.3 Astra **Fast**. Pinaikli ko ang mga paghihintay at nilagyan ng sintetikong voiceover at musika. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![Pamimili gamit ang boses](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -56,7 +56,7 @@ Hiniling ko sa MuseDesktop na hanapin ang pink na Instax Mini 13 sa JB Hi-Fi, bu
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Kasama na ang boses sa Mac at Windows. Doon, karaniwang ginagawang teksto ang sinasabi mo sa sarili mong computer. Sa live na usapan, napupunta ang boses mo sa AI na iyon. Direkta ka ring naririnig ng ChatGPT kapag naka-off ang **Turn speech into text on this computer**, gaya sa simula sa Linux. Tingnan ang **Settings → Voice** bago magsalita. Kung naka-off ang mikropono, buksan ang **Settings → Access**.
+Kasama na ang boses sa Mac at Windows. Doon, karaniwang ginagawang teksto ang sinasabi mo sa sarili mong computer. Sa live na usapan, napupunta ang boses mo sa AI na iyon. Direkta ka ring naririnig ng Codex kapag naka-off ang **Turn speech into text on this computer**, gaya sa simula sa Linux. Tingnan ang **Settings → Voice** bago magsalita. Kung naka-off ang mikropono, buksan ang **Settings → Access**.
 
 > [!IMPORTANT]
 > Piliin ang **Stop** sa bar o tray para tapusin ang session. Kung gumagana ang global shortcut, pindutin ang <kbd>Esc</kbd> para ihinto ang gawain at ulitin sa loob ng isang segundo para itago ang bar. Sa Hyprland, gamitin ang `musedesktop --stop` o italaga ito sa <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Patuloy na ibinabahagi ng Gemini Live at MiniCPM Live ang mikropono at pangunahing screen kahit tahimik.** Lokal ang proseso ng MiniCPM. Kapag naka-on ang **Start listening when MuseDesktop opens**, magsisimula agad ang pagbabahagi sa pagbukas. Isara ang mga pribadong window at bantayan ang mga aksyon. Hindi binabawi ng **Stop** ang click o input na naisagawa na.
@@ -85,11 +85,11 @@ Buksan ang **Settings → Voice → Language**. Piliin ang **Automatic** kung na
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| I-download | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Piliin ang koneksyon at modelo | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Gastos](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| I-download | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Piliin ang koneksyon at modelo | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Gastos](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Kailangan ko ba ng ChatGPT?** Hindi. Gumagana ang mga built-in na utos kahit walang account. Maaaring may dagdag na bayad ang mga serbisyo sa cloud.
+**Kailangan ko ba ng Codex?** Hindi. Gumagana ang mga built-in na utos kahit walang account. Maaaring may dagdag na bayad ang mga serbisyo sa cloud.
 
 **Puwede ba akong magbigay ng utos gamit ang boses kahit offline?** Oo. **Keep it on this Mac** / **this PC** — Pribado at libre pagkatapos ng isang 1.9 GB na download. [Patakbuhin sa sariling computer](#local)
 
@@ -103,7 +103,7 @@ Buksan ang **Settings → Voice → Language**. Piliin ang **Automatic** kung na
 
 | **Settings → Your AI** | Piliin ang koneksyon at modelo |
 | --- | --- |
-| **Use ChatGPT** | Ginagamit ang plan mo sa ChatGPT. |
+| **Use Codex** | Ginagamit ang plan mo sa Codex. |
 | **Keep it on this Mac** / **this PC** | Pribado at libre pagkatapos ng isang 1.9 GB na download. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -159,13 +159,13 @@ Sa 48 GB M3 Max, umabot ng 369 ms at 309 ms sa pag-ulit ang scroll request gamit
 
 Tama ang bagong kulay sa lahat ng anim na warm trial ng MiniCPM Live, na may 1.31 segundong median na text reply. Sa hiwalay na test, ibinaba ng **Memory Saver** ang nasukat na pinakamataas na memory mula 11.47 GiB sa 9.89 GiB.
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Gastos
 
-Libre ang MuseDesktop. Walang bayad sa API ang mga built-in na utos at lokal na modelo. Ginagamit ng ChatGPT ang limit ng Codex. Ang tantiyang USD ay para sa 30 utos na tig-6 segundo kada oras, isang aksyon at follow-up bawat utos, at bagong session kada tatlong utos. Pareho ang bilang ng utos sa dalawang tantiya ng Gemini Live at magkaiba ang tagal ng pagbabahagi.
+Libre ang MuseDesktop. Walang bayad sa API ang mga built-in na utos at lokal na modelo. Ginagamit ng Codex ang limit ng Codex. Ang tantiyang USD ay para sa 30 utos na tig-6 segundo kada oras, isang aksyon at follow-up bawat utos, at bagong session kada tatlong utos. Pareho ang bilang ng utos sa dalawang tantiya ng Gemini Live at magkaiba ang tagal ng pagbabahagi.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ Pinapalitan ng `screenshot` ng larawan ang laman ng clipboard. Nagsa-save ang `r
 
 ## Kapag may problema
 
-Kasama na ang boses sa Mac at Windows. Doon, karaniwang ginagawang teksto ang sinasabi mo sa sarili mong computer. Sa live na usapan, napupunta ang boses mo sa AI na iyon. Direkta ka ring naririnig ng ChatGPT kapag naka-off ang **Turn speech into text on this computer**, gaya sa simula sa Linux. Tingnan ang **Settings → Voice** bago magsalita. Kung naka-off ang mikropono, buksan ang **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Kasama na ang boses sa Mac at Windows. Doon, karaniwang ginagawang teksto ang sinasabi mo sa sarili mong computer. Sa live na usapan, napupunta ang boses mo sa AI na iyon. Direkta ka ring naririnig ng Codex kapag naka-off ang **Turn speech into text on this computer**, gaya sa simula sa Linux. Tingnan ang **Settings → Voice** bago magsalita. Kung naka-off ang mikropono, buksan ang **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

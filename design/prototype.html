@@ -3042,7 +3042,7 @@
         where: "both",
         set: {},
         page: "main",
-        ai: "ChatGPT",
+        ai: "Codex",
         model: "GPT-6.1 Terra",
       };
       const mac = () => S.os === "mac",
@@ -3412,14 +3412,14 @@
         },
         ai() {
           view(
-            `${copy("Choose your AI", "It reads your screen and works out the steps. You can switch any time.", "top")}<div class="ways in d2"><button class="way big" data-a="chatgpt"><span class="rec">Best for most people</span>${I.chat}<strong>Use ChatGPT</strong><p>Sign in with the account you have. Requests count toward your plan.</p></button><button class="way glass" data-a="local">${I.lock}<span><strong>Keep it on ${here()}</strong><p>Private and free. One 1.9 GB download.</p></span></button><button class="way glass" data-a="key">${I.key}<span><strong>Use an API key</strong><p>OpenAI, Google, OpenRouter, Vercel and more.</p></span></button><button class="way glass" data-a="server">${I.net}<span><strong>Connect your own server</strong><p>On your network or online, if it’s OpenAI compatible.</p></span></button></div>${foot("")}`,
+            `${copy("Choose your AI", "It reads your screen and works out the steps. You can switch any time.", "top")}<div class="ways in d2"><button class="way big" data-a="codex"><span class="rec">Best for most people</span>${I.chat}<strong>Use Codex</strong><p>Sign in with the account you have. Requests count toward your plan.</p></button><button class="way glass" data-a="local">${I.lock}<span><strong>Keep it on ${here()}</strong><p>Private and free. One 1.9 GB download.</p></span></button><button class="way glass" data-a="key">${I.key}<span><strong>Use an API key</strong><p>OpenAI, Google, OpenRouter, Vercel and more.</p></span></button><button class="way glass" data-a="server">${I.net}<span><strong>Connect your own server</strong><p>On your network or online, if it’s OpenAI compatible.</p></span></button></div>${foot("")}`,
           );
         },
-        chatgpt() {
+        codex() {
           const row = (id, n, s) =>
             `<div class="ln"><span class="st" id="${id}"></span><div>${n}<small>${s}</small></div><span class="r" id="${id}r"></span></div>`;
           view(
-            `${copy("Connecting ChatGPT", "MuseDesktop handles each of these for you.", "top")}<div class="card glass in d2">${row("a", "Add the ChatGPT connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="useChatGPT" disabled>Use ChatGPT</button>')}`,
+            `${copy("Connecting Codex", "MuseDesktop handles each of these for you.", "top")}<div class="card glass in d2">${row("a", "Add the Codex connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="useCodex" disabled>Use Codex</button>')}`,
           );
           go(async () => {
             await sleep(500);
@@ -3441,14 +3441,14 @@
           await sleep(1300);
           $("#c").className = "st ok";
           $("#cr").textContent = "GPT-6.1 Terra";
-          $("#view h1").textContent = "ChatGPT is ready";
+          $("#view h1").textContent = "Codex is ready";
           $("#view .sub").textContent =
             "MuseDesktop picked Terra. If a better fit appears on your plan, you’ll get a suggestion.";
           $("#nx").disabled = false;
         },
         local() {
           view(
-            `${copy(`Private on ${here()}`, "Your screen and voice stay here. Works offline once downloaded.", "top")}<div class="card glass in d2"><div class="ln"><span class="st ok"></span><div>Enough memory<small>Needs 8 GB</small></div><span class="r">48 GB</span></div><div class="ln"><span class="st ok"></span><div>Enough storage<small>Needs 3 GB free</small></div><span class="r">212 GB free</span></div><div class="ln"><span class="st" id="d"></span><div>Qwen3-VL 2B<small>Good at questions and simple steps. ChatGPT does better at longer tasks.</small></div><span class="r" id="dr">1.9 GB</span></div><div class="prog"><i id="p"></i></div></div>${foot('<button class="btn pri" id="nx" data-a="dl">Download</button>')}`,
+            `${copy(`Private on ${here()}`, "Your screen and voice stay here. Works offline once downloaded.", "top")}<div class="card glass in d2"><div class="ln"><span class="st ok"></span><div>Enough memory<small>Needs 8 GB</small></div><span class="r">48 GB</span></div><div class="ln"><span class="st ok"></span><div>Enough storage<small>Needs 3 GB free</small></div><span class="r">212 GB free</span></div><div class="ln"><span class="st" id="d"></span><div>Qwen3-VL 2B<small>Good at questions and simple steps. Codex does better at longer tasks.</small></div><span class="r" id="dr">1.9 GB</span></div><div class="prog"><i id="p"></i></div></div>${foot('<button class="btn pri" id="nx" data-a="dl">Download</button>')}`,
           );
         },
         downloading() {
@@ -3737,7 +3737,7 @@
         ready() {
           dock();
           view(`<img class="logo" src="${ICON}" alt="">
-  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("MuseDesktop is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using MuseDesktop</button>`)}`);
+  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "Codex"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("MuseDesktop is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using MuseDesktop</button>`)}`);
         },
         daily(m = "idle") {
           const k = { traymenu: "tray", dockmenu: "dock" }[m];
@@ -3890,7 +3890,7 @@
             limit: () =>
               dock(
                 note(
-                  "You’ve reached your ChatGPT limit",
+                  "You’ve reached your Codex limit",
                   "It comes back when your plan resets. Quick commands still work.",
                   b1("OK", 'data-m="idle"') +
                     b2("Use another AI", 'data-pg="switch"'),
@@ -3899,19 +3899,19 @@
             signedout: () =>
               dock(
                 note(
-                  "ChatGPT signed you out",
+                  "Codex signed you out",
                   "Sign in again to carry on. Your settings are still here.",
                   b1("Not now", 'data-m="idle"') +
-                    b2("Sign in", 'data-go="chatgpt"'),
+                    b2("Sign in", 'data-go="codex"'),
                 ),
               ),
             oldconnector: () =>
               dock(
                 note(
-                  "ChatGPT needs a newer connector",
+                  "Codex needs a newer connector",
                   `The one on ${here()} is too old for this model. MuseDesktop adds its own and leaves yours as it is.`,
                   b1("Not now", 'data-m="idle"') +
-                    b2("Add it", 'data-go="chatgpt"'),
+                    b2("Add it", 'data-go="codex"'),
                 ),
               ),
             noserver: () =>
@@ -4249,7 +4249,7 @@
       const PAGES = {
         main() {
           const bad = off("mic") || off("ctl") || off("scr");
-          return `<div class="glass sheet">${bar("idle", "", { close: "idle" })}<div class="set in">${link("Your AI", S.ai + ", " + plain(S.model), "", 'data-pg="ai"')}${link("Voice", !S.voice ? "Off" : S.live || (S.ai === "ChatGPT" && S.set.away) ? "Heard by " + S.ai : "Turned into text on " + here(), "", 'data-pg="voice"')}${link("Ask before", ["Moving, sending, buying, deleting", "Every click and keystroke", "Never asks"][S.set.ask || 0], "", 'data-pg="ask"')}${link("Access", bad ? '<span style="color:var(--color-warn)">Something is off</span>' : "Everything is on", "", 'data-pg="access"')}${link("Shortcut", S.set.keys || keyName(), "", 'data-pg="keys"')}${line(
+          return `<div class="glass sheet">${bar("idle", "", { close: "idle" })}<div class="set in">${link("Your AI", S.ai + ", " + plain(S.model), "", 'data-pg="ai"')}${link("Voice", !S.voice ? "Off" : S.live || (S.ai === "Codex" && S.set.away) ? "Heard by " + S.ai : "Turned into text on " + here(), "", 'data-pg="voice"')}${link("Ask before", ["Moving, sending, buying, deleting", "Every click and keystroke", "Never asks"][S.set.ask || 0], "", 'data-pg="ask"')}${link("Access", bad ? '<span style="color:var(--color-warn)">Something is off</span>' : "Everything is on", "", 'data-pg="access"')}${link("Shortcut", S.set.keys || keyName(), "", 'data-pg="keys"')}${line(
             "Show MuseDesktop in",
             "",
             `<span class="where" role="group" aria-label="Show MuseDesktop in">${[
@@ -4265,7 +4265,7 @@
           )}${line("Open at login", "", sw(S.login, "login", "Open at login"))}${link("More", "", `<span>Version 0.9</span>`, 'data-pg="more"')}</div></div>`;
         },
         ai() {
-          const gpt = S.ai === "ChatGPT",
+          const gpt = S.ai === "Codex",
             l = gpt
               ? [
                   [
@@ -4310,7 +4310,7 @@
         switch() {
           return page(
             "Switch AI",
-            `${link("ChatGPT", "Uses the plan you already have", "", 'data-go="chatgpt"')}${link("On " + here(), "Private and free. One 1.9 GB download.", "", 'data-go="local"')}${S.ai !== "OpenRouter" ? link("OpenRouter", "Key from OPENROUTER_API_KEY", "", 'data-a="useRouter"') : ""}${link("API key", "OpenAI, Google, OpenRouter, Vercel and more", "", 'data-go="key"')}${link("Your own server", "On your network or online", "", 'data-go="server"')}<p class="tip">Your current AI stays connected until the new one works.</p>`,
+            `${link("Codex", "Uses the plan you already have", "", 'data-go="codex"')}${link("On " + here(), "Private and free. One 1.9 GB download.", "", 'data-go="local"')}${S.ai !== "OpenRouter" ? link("OpenRouter", "Key from OPENROUTER_API_KEY", "", 'data-a="useRouter"') : ""}${link("API key", "OpenAI, Google, OpenRouter, Vercel and more", "", 'data-go="key"')}${link("Your own server", "On your network or online", "", 'data-go="server"')}<p class="tip">Your current AI stays connected until the new one works.</p>`,
             "ai",
           );
         },
@@ -4318,11 +4318,11 @@
           return page(
             "Voice",
             `${line("Voice", S.voice ? "Say it instead of typing" : "You can still type", sw(S.voice, "voice", "Voice"))}${link("Language", ["Automatic", "English", "日本語", "Español", "العربية"][S.set.lang || 0], "", 'data-pg="lang"')}${line("Start listening when MuseDesktop opens", "", sw(S.set.auto !== false, "auto", "Start listening when MuseDesktop opens"))}${
-              S.ai === "ChatGPT"
+              S.ai === "Codex"
                 ? line(
                     `Turn speech into text on ${here()}`,
                     S.set.away
-                      ? "Off. ChatGPT hears you directly."
+                      ? "Off. Codex hears you directly."
                       : "The sound is never saved or sent",
                     sw(
                       !S.set.away,
@@ -4469,7 +4469,7 @@
       };
       function browser() {
         $("#over").innerHTML =
-          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect MuseDesktop to ChatGPT?</h2><p>Sign-in happens on OpenAI’s own page.<br>MuseDesktop never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#56637a;margin-top:6px">Cancel</button></div></div></div>`;
+          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect MuseDesktop to Codex?</h2><p>Sign-in happens on OpenAI’s own page.<br>MuseDesktop never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#56637a;margin-top:6px">Cancel</button></div></div></div>`;
       }
       function coach(h, p, b, done) {
         const c = $("#coach");
@@ -4602,7 +4602,7 @@
           [
             [
               "GPT-6.1 Terra",
-              "Sees your screen well. Billed separately from ChatGPT.",
+              "Sees your screen well. Billed separately from Codex.",
             ],
             ["GPT-6.2 Sol", "Better at long tasks. Costs more."],
             [
@@ -4978,8 +4978,8 @@
           S.voice = false;
           move(1);
         },
-        useChatGPT: () => {
-          S.ai = "ChatGPT";
+        useCodex: () => {
+          S.ai = "Codex";
           S.model = "GPT-6.1 Terra";
           S.liveOk = S.live = false;
           move(1);
@@ -5031,9 +5031,9 @@
             $("#view .foot .link").outerHTML = next;
           });
         },
-        chatgpt() {
+        codex() {
           S.sv = 1;
-          V.chatgpt();
+          V.codex();
         },
         signed: () => go(V.signed),
         local() {
@@ -5142,7 +5142,7 @@
             '<button class="link" data-a="back" style="margin-right:10px">Choose another way</button><button class="btn pri" id="nx" data-a="resign">Try again</button>';
         },
         resign() {
-          V.chatgpt();
+          V.codex();
         },
         press: () => go(V.press),
         do: () => go(V.do),
@@ -5452,22 +5452,22 @@
               () => at("ai"),
             ],
             [
-              "chatgpt",
-              "ChatGPT: sign in",
+              "codex",
+              "Codex: sign in",
               "MuseDesktop installs the connector, then opens the browser.",
               async () => {
                 at("ai");
-                A.chatgpt();
+                A.codex();
                 await until(".browser");
               },
             ],
             [
-              "chatgpt-done",
-              "ChatGPT: ready",
+              "codex-done",
+              "Codex: ready",
               "The model is chosen, and waits for confirmation.",
               async () => {
                 at("ai");
-                A.chatgpt();
+                A.codex();
                 await until(".browser");
                 press("[data-a=signed]");
                 await until(() => !$("#nx").disabled);
@@ -5923,9 +5923,9 @@
               () => sett("voice"),
             ],
             [
-              "settings-voice-chatgpt",
-              "Voice heard by ChatGPT",
-              "Only with ChatGPT. On Linux it starts this way.",
+              "settings-voice-codex",
+              "Voice heard by Codex",
+              "Only with Codex. On Linux it starts this way.",
               () => {
                 S.set.away = 1;
                 sett("voice");
@@ -6125,7 +6125,7 @@
               "Says nothing changed, then offers the same step again.",
               async () => {
                 at("ai");
-                A.chatgpt();
+                A.codex();
                 await until(".browser");
                 press("[data-a=nosign]");
               },
@@ -6204,7 +6204,7 @@
             ],
             [
               "off-old-connector",
-              "ChatGPT connector too old",
+              "Codex connector too old",
               "One press gets a newer one. Their own Codex stays as it is.",
               () => mode("oldconnector"),
             ],
@@ -6338,7 +6338,7 @@
         Object.assign(S, {
           perm: {},
           voice: true,
-          ai: "ChatGPT",
+          ai: "Codex",
           model: "GPT-6.1 Terra",
           live: false,
           liveOk: false,
@@ -6363,7 +6363,7 @@
           document.documentElement.classList.remove("fast");
         }
         if (
-          /^(chatgpt|local|key|server|off-signin|off-mic-settings|voice-)/.test(
+          /^(codex|local|key|server|off-signin|off-mic-settings|voice-)/.test(
             id,
           )
         )

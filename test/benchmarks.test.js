@@ -11,7 +11,7 @@ const { controls, score, fixture } = require("../scripts/pointing");
 const fs = require("node:fs");
 test("published scroll timings include both directions and exclude only the warm-up", () => {
   for (const [name, ms, min, max] of [
-    ["chatgpt", 266, 265, 269],
+    ["codex", 266, 265, 269],
     ["local", 267, 262.3, 270.9],
   ]) {
     const data = rows("scroll-" + name);

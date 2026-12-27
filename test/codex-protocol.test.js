@@ -115,10 +115,10 @@ test("setup can tell a working, an old and a broken Codex apart", async (t) => {
   }
 });
 
-test("a ChatGPT connector that stops doesn’t ask anyone to sign in again", async (t) => {
+test("a Codex connector that stops doesn’t ask anyone to sign in again", async (t) => {
   const { trouble } = require("../app/trouble");
   const shown = (message) =>
-    trouble(message, { connection: "chatgpt", tr: (text) => text });
+    trouble(message, { connection: "codex", tr: (text) => text });
   const stops = {
     exit: (child) => child.emit("exit", 1),
     pipe: (child) => child.stdin.emit("error", Error("write EPIPE")),
@@ -150,7 +150,7 @@ test("a ChatGPT connector that stops doesn’t ask anyone to sign in again", asy
     stop(child);
     await assert.rejects(
       open,
-      (error) => shown(error.message).right.act === "setup:chatgpt",
+      (error) => shown(error.message).right.act === "setup:codex",
     );
   }
 });
@@ -226,7 +226,7 @@ test("Subscription guards malformed delta, completed item, and missing turn payl
       method: "turn/completed",
       params: { threadId: "t1", turnId: "turn1" },
     }),
-    /ChatGPT request interrupted/,
+    /Codex request interrupted/,
   );
   bot.close();
 });
@@ -266,7 +266,7 @@ test("Codex can start and finish a turn or call the desktop in one read", async 
   });
   for (const [i, result] of [
     {},
-    { account: { type: "chatgpt" } },
+    { account: { type: "codex" } },
     { data: [{ model: "mock", inputModalities: ["image"] }] },
     { config: {} },
     { thread: { id: "t" } },

@@ -32,7 +32,7 @@ const covers = [
     title: "MuseDesktop",
     words: "Your computer, by voice",
     request: "Show me my next meeting",
-    more: "Open source. Use your ChatGPT plan, your own key or local AI.",
+    more: "Open source. Use your Codex plan, your own key or local AI.",
   },
 ];
 async function draw({

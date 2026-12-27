@@ -158,7 +158,7 @@ test("Windows input failure hands back control without assuming the app is eleva
     geometry.sent = count;
     assert.throws(act, (error) => {
       const page = trouble(error.message, {
-        connection: "chatgpt",
+        connection: "codex",
         platform: "win32",
         tr: (text) => text,
       });

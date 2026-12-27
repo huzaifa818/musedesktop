@@ -103,7 +103,7 @@ test("a speech server that stops isn’t shown as a lost connection to the AI", 
     "en",
   ).catch((error) => error);
   assert.match(message, /Restart whisper-server/);
-  for (const connection of ["vercel", "chatgpt", "custom", "here"])
+  for (const connection of ["vercel", "codex", "custom", "here"])
     for (const locale of ["en", "ko", "zh-Hans", "zh-Hant"]) {
       const tr = (text, values) => translate(locale, text, values);
       const page = trouble(message, { connection, platform: "linux", tr });

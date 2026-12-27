@@ -17,7 +17,7 @@ app.dock?.hide();
 app.commandLine.appendSwitch("force-device-scale-factor", "1");
 const now = () => performance.now();
 const report = (row) => console.log(JSON.stringify(row));
-const chat = process.argv.includes("--chatgpt");
+const chat = process.argv.includes("--codex");
 const model = "gpt-6.1-terra";
 const rate = 16000;
 const block = 640;
@@ -70,7 +70,7 @@ async function run(web) {
     return fetch(url, options);
   };
   const callbacks = {
-    provider: chat ? "chatgpt" : "ollama",
+    provider: chat ? "codex" : "ollama",
     model: chat ? model : "unused",
     localVoice: true,
     language: "en",
@@ -117,7 +117,7 @@ async function run(web) {
   try {
     await client.voiceReady();
     report({
-      connection: chat ? "chatgpt" : "local",
+      connection: chat ? "codex" : "local",
       selectedModel: chat ? model : null,
       platform: process.platform,
       arch: process.arch,

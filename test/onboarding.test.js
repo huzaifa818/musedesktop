@@ -49,8 +49,8 @@ const sample = {
   model: "gpt-realtime",
   autoListen: true,
 };
-test("ChatGPT local voice is opt-in and survives switching providers", () => {
-  const prefs = { provider: "chatgpt", model: "mock", preferences: "" };
+test("Codex local voice is opt-in and survives switching providers", () => {
+  const prefs = { provider: "codex", model: "mock", preferences: "" };
   const initial = saveConfig({}, prefs, storage, {});
   assert.equal(initial.localVoice, false);
   const enabled = saveConfig(
@@ -87,7 +87,7 @@ test("MuseDesktop listens when it opens, unless sound would leave the computer",
   assert.equal(listensOnOpen({ voice: false }, here), false);
   assert.equal(listensOnOpen({ voice: false, autoListen: true }, here), false);
   // Saving an AI must not turn “never chosen” into a no.
-  const prefs = { provider: "chatgpt", model: "mock", preferences: "" };
+  const prefs = { provider: "codex", model: "mock", preferences: "" };
   const first = saveConfig({}, prefs, storage, {});
   assert.equal(listensOnOpen(first, here), true);
   const off = saveConfig(first, { ...prefs, autoListen: false }, storage, {});
@@ -111,7 +111,7 @@ test("provider secrets, overrides and model selections stay independent", () => 
     readKey("openrouter", b, storage, { OPENAI_API_KEY: "other" }),
     "sk-or-test",
   );
-  assert.equal(readKey("chatgpt", b, storage, {}), null);
+  assert.equal(readKey("codex", b, storage, {}), null);
   assert.equal(modelSettings(b).api, "gpt-realtime");
   assert.equal(modelSettings(b).openrouter, "google/example");
   assert(!JSON.stringify(credentials(b, {})).includes("sk-or-test"));

@@ -6,7 +6,7 @@
 
 # MuseDesktop — OpenAI Skydive 的最佳开源替代方案
 
-**MuseDesktop 是一款免费的 AI 桌面助手，支持 macOS、Windows 和 Linux。** 用语音或文字告诉它要做什么，它就能打开应用、点击按钮，在不同窗口输入文字。你可以通过 Codex 使用 [ChatGPT](#connections)，也可以选择 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 即可离线使用。
+**MuseDesktop 是一款免费的 AI 桌面助手，支持 macOS、Windows 和 Linux。** 用语音或文字告诉它要做什么，它就能打开应用、点击按钮，在不同窗口输入文字。你可以通过 Codex 使用 [Codex](#connections)，也可以选择 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 即可离线使用。
 
 **[下载](#download)** · [用语音购物 · 33 秒](https://huzaifa818.github.io/musedesktop/#demo) · [快速上手](#quick-start) · [MuseDesktop 与 OpenAI Skydive 对比](#compare)
 
@@ -42,7 +42,7 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 
 ## 用语音购物
 
-演示中，我让 MuseDesktop 在 JB Hi-Fi 查找粉色 Instax Mini 13，打开评论，再把相机加入购物车，操作在下单前停止。带字幕的演示长 33 秒。实际在 Linux 上使用 ChatGPT 的 GPT-6.3 Astra **Fast** 模式运行了 73 秒，我剪短了停顿，并加入合成旁白和音乐。[MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+演示中，我让 MuseDesktop 在 JB Hi-Fi 查找粉色 Instax Mini 13，打开评论，再把相机加入购物车，操作在下单前停止。带字幕的演示长 33 秒。实际在 Linux 上使用 Codex 的 GPT-6.3 Astra **Fast** 模式运行了 73 秒，我剪短了停顿，并加入合成旁白和音乐。[MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![用语音购物](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -60,7 +60,7 @@ Mac 和 Windows 下载文件均已签名，Apple 已对 Mac 应用和磁盘映�
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的电脑上转成文字。使用实时对话时，声音会发送给该 AI。在 **设置 → 语音**（Settings → Voice）查看谁能听到你的声音。关闭本地转写时，支持语音的 ChatGPT 模型会收到语音片段。Linux 默认关闭本地转写。如果麦克风已关闭，请打开 **设置 → 权限**（Settings → Access）。
+Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的电脑上转成文字。使用实时对话时，声音会发送给该 AI。在 **设置 → 语音**（Settings → Voice）查看谁能听到你的声音。关闭本地转写时，支持语音的 Codex 模型会收到语音片段。Linux 默认关闭本地转写。如果麦克风已关闭，请打开 **设置 → 权限**（Settings → Access）。
 
 在 Mac、Windows 或 X11 上使用多台显示器时，MuseDesktop 默认共享当前窗口所在的屏幕。实时对话中，即使你没有说话，切换窗口也可能让 MuseDesktop 改为共享另一块屏幕。若只想共享一块屏幕，请在 **设置 → 更多 → 退出前要共享的屏幕**（Settings → More → Screen to share until you quit）中选择要共享的屏幕。更改此设置会结束当前会话，退出 MuseDesktop 后选择失效。
 
@@ -93,11 +93,11 @@ Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的�
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| 下载 | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| 选择连接和模型 | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [使用费用](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| 下载 | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| 选择连接和模型 | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [使用费用](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**必须使用 ChatGPT 吗？** 不用。内置指令无需账号，云端服务可能另外收费。
+**必须使用 Codex 吗？** 不用。内置指令无需账号，云端服务可能另外收费。
 
 **离线时也能用语音控制吗？** 可以。 **Keep it on this Mac** / **this PC** — 只需下载一次 1.9 GB，之后免费使用，数据留在本机。 [在本机运行](#local)
 
@@ -111,7 +111,7 @@ Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的�
 
 | **设置 → 你的 AI**（Settings → Your AI） | 选择连接和模型 |
 | --- | --- |
-| **使用 ChatGPT**（Use ChatGPT） | 使用你的 ChatGPT 套餐。开启[本地转写](../local.md#using-whisper-with-a-chatgpt-subscription)后，声音留在电脑上。需要 ChatGPT 处理的请求会发送文字和截图。 |
+| **使用 Codex**（Use Codex） | 使用你的 Codex 套餐。开启[本地转写](../local.md#using-whisper-with-a-codex-subscription)后，声音留在电脑上。需要 Codex 处理的请求会发送文字和截图。 |
 | **Keep it on this Mac** / **this PC** | 只需下载一次 1.9 GB，之后免费使用，数据留在本机。 |
 | **使用 API 密钥**（Use an API key） | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **连接你自己的服务器**（Connect your own server） | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -153,7 +153,7 @@ npm run musedesktop -- whisper
 
 ## 响应速度
 
-**为什么用 ChatGPT 时要等好几秒？** 首页的[滚动测试](../fast-voice.md)使用搭载 M3 Max 的 Mac，由本地 Whisper 识别合成语音。从语音结束到测试窗口开始滚动，预热后 10 次测试的中位数为 **266 毫秒**。虽然连着 ChatGPT，滚动时没有截图，也没有调用 ChatGPT。
+**为什么用 Codex 时要等好几秒？** 首页的[滚动测试](../fast-voice.md)使用搭载 M3 Max 的 Mac，由本地 Whisper 识别合成语音。从语音结束到测试窗口开始滚动，预热后 10 次测试的中位数为 **266 毫秒**。虽然连着 Codex，滚动时没有截图，也没有调用 Codex。
 
 在另一次 [Linux 桌面测试](../../demo/desktop/README.md#how-long-i-waited)中，GPT-6.3 Astra Fast 处理了 6 条语音请求。从语音结束到模型发出第一个操作请求，中位数为 **3.47 秒**。打开菜单、查看结果和继续操作还需要时间。这两组数据都无法预测在 Windows 上完成整个任务要多久。
 
@@ -175,13 +175,13 @@ Skydive 可以在执行动作时继续感知声音和画面。我未找到提供
 
 MiniCPM Live 的六次预热测试均识别出新颜色，文字响应中位数为 1.31 秒。另一次独立测试中，Studio 的 **Memory Saver** 将服务器采样内存峰值从 11.47 GiB 降至 9.89 GiB。
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## 使用费用
 
-MuseDesktop 免费。内置指令和本地模型没有 API 费用，ChatGPT 使用 Codex 额度。下表按每小时 30 条语音指令、每条 6 秒、每条一次动作和一次后续回复、每三条开启新会话来估算。金额为美元。Gemini Live 两项的指令数相同，区别是每小时持续共享的分钟数。
+MuseDesktop 免费。内置指令和本地模型没有 API 费用，Codex 使用 Codex 额度。下表按每小时 30 条语音指令、每条 6 秒、每条一次动作和一次后续回复、每三条开启新会话来估算。金额为美元。Gemini Live 两项的指令数相同，区别是每小时持续共享的分钟数。
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -211,7 +211,7 @@ DeepSeek 的估算采用非高峰费率。周一至周五（中国法定节假�
 
 **Windows 上响应慢？** 打开一个能向下滚动的长网页，把鼠标指针放在正文上，在指令栏输入 `scroll down`，按 <kbd>Enter</kbd>。这一步无需语音识别或模型。如果这一步也慢，反馈时请注明。若只有使用模型时慢，请附上连接方式、模型、输入方式（文字或语音）以及等到第一个动作的大致时间。
 
-Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的电脑上转成文字。使用实时对话时，声音会发送给该 AI。在 **设置 → 语音**（Settings → Voice）查看谁能听到你的声音。关闭本地转写时，支持语音的 ChatGPT 模型会收到语音片段。Linux 默认关闭本地转写。如果麦克风已关闭，请打开 **设置 → 权限**（Settings → Access）。 [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的电脑上转成文字。使用实时对话时，声音会发送给该 AI。在 **设置 → 语音**（Settings → Voice）查看谁能听到你的声音。关闭本地转写时，支持语音的 Codex 模型会收到语音片段。Linux 默认关闭本地转写。如果麦克风已关闭，请打开 **设置 → 权限**（Settings → Access）。 [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

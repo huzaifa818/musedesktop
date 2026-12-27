@@ -6,7 +6,7 @@
 
 # MuseDesktop — OpenAI Skydive를 대체할 최고의 오픈 소스 앱
 
-**MuseDesktop는 macOS, Windows, Linux에서 사용할 수 있는 무료 데스크톱 AI 에이전트입니다.** 음성이나 텍스트로 앱을 열거나 여러 창에서 버튼을 누르고 글자를 입력해 달라고 요청하세요. Codex를 통해 [ChatGPT](#connections)를 사용하거나 [Gemini Live](#connections)를 선택할 수 있습니다. [Ollama](#local)와 [Whisper](#local)를 함께 쓰면 인터넷 연결 없이도 작동합니다.
+**MuseDesktop는 macOS, Windows, Linux에서 사용할 수 있는 무료 데스크톱 AI 에이전트입니다.** 음성이나 텍스트로 앱을 열거나 여러 창에서 버튼을 누르고 글자를 입력해 달라고 요청하세요. Codex를 통해 [Codex](#connections)를 사용하거나 [Gemini Live](#connections)를 선택할 수 있습니다. [Ollama](#local)와 [Whisper](#local)를 함께 쓰면 인터넷 연결 없이도 작동합니다.
 
 **[다운로드](#download)** · [음성으로 쇼핑하기 · 33초](https://huzaifa818.github.io/musedesktop/#demo) · [빠른 시작](#quick-start) · [MuseDesktop와 OpenAI Skydive 비교](#compare)
 
@@ -38,7 +38,7 @@ Mac과 Windows 다운로드 파일은 서명되었습니다. Apple은 Mac 앱과
 
 ## 음성으로 쇼핑하기
 
-저는 MuseDesktop에 JB Hi-Fi에서 분홍색 Instax Mini 13을 찾고 리뷰를 연 다음 카메라를 장바구니에 담아 달라고 요청했습니다. 주문은 하지 않았습니다. 자막이 있는 영상은 33초입니다. Linux에서 ChatGPT와 GPT-6.3 Astra **Fast**로 실행하는 데 73초가 걸렸습니다. 영상에서는 대기 시간을 줄이고 합성 음성과 음악을 넣었습니다. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+저는 MuseDesktop에 JB Hi-Fi에서 분홍색 Instax Mini 13을 찾고 리뷰를 연 다음 카메라를 장바구니에 담아 달라고 요청했습니다. 주문은 하지 않았습니다. 자막이 있는 영상은 33초입니다. Linux에서 Codex와 GPT-6.3 Astra **Fast**로 실행하는 데 73초가 걸렸습니다. 영상에서는 대기 시간을 줄이고 합성 음성과 음악을 넣었습니다. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![음성으로 쇼핑하기](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -56,7 +56,7 @@ Mac과 Windows 다운로드 파일은 서명되었습니다. Apple은 Mac 앱과
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mac과 Windows에는 음성 기능이 포함되어 있습니다. 여기서는 기본적으로 말한 내용이 사용자의 컴퓨터에서 텍스트로 바뀝니다. 실시간 대화에서는 목소리가 해당 AI로 전송됩니다. **Turn speech into text on this computer**이 꺼져 있으면 ChatGPT도 목소리를 직접 듣습니다. Linux에서는 처음에 꺼져 있습니다. 말하기 전에 **Settings → Voice**를 확인하세요. 마이크가 꺼져 있으면 **Settings → Access**를 여세요.
+Mac과 Windows에는 음성 기능이 포함되어 있습니다. 여기서는 기본적으로 말한 내용이 사용자의 컴퓨터에서 텍스트로 바뀝니다. 실시간 대화에서는 목소리가 해당 AI로 전송됩니다. **Turn speech into text on this computer**이 꺼져 있으면 Codex도 목소리를 직접 듣습니다. Linux에서는 처음에 꺼져 있습니다. 말하기 전에 **Settings → Voice**를 확인하세요. 마이크가 꺼져 있으면 **Settings → Access**를 여세요.
 
 > [!IMPORTANT]
 > 명령 막대나 트레이의 **Stop**으로 세션을 종료합니다. 전역 단축키가 작동하면 <kbd>Esc</kbd>를 눌러 작업을 멈추고 1초 안에 다시 눌러 막대를 숨깁니다. Hyprland에서는 <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>에 `musedesktop --stop`을 연결할 수 있습니다. **Gemini Live와 MiniCPM Live는 말하지 않아도 마이크와 주 화면을 공유합니다.** MiniCPM은 로컬에서 처리합니다. **Start listening when MuseDesktop opens**를 켜면 실행 즉시 공유가 시작됩니다. 개인 정보가 보이는 창을 닫고 작업을 지켜보세요. 이미 실행한 클릭이나 입력은 **Stop**으로 되돌릴 수 없습니다.
@@ -85,11 +85,11 @@ Mac과 Windows에는 음성 기능이 포함되어 있습니다. 여기서는 �
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| 다운로드 | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| 연결과 모델 선택 | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [비용](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| 다운로드 | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| 연결과 모델 선택 | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [비용](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**ChatGPT가 필요한가요?** 아니요. 기본 명령은 계정 없이 쓸 수 있습니다. 클라우드 서비스에는 별도 요금이 부과될 수 있습니다.
+**Codex가 필요한가요?** 아니요. 기본 명령은 계정 없이 쓸 수 있습니다. 클라우드 서비스에는 별도 요금이 부과될 수 있습니다.
 
 **오프라인에서도 음성으로 제어할 수 있나요?** 네. **Keep it on this Mac** / **this PC** — 1.9 GB를 한 번 내려받으면 무료이며 데이터가 밖으로 나가지 않습니다. [로컬에서 실행하기](#local)
 
@@ -103,7 +103,7 @@ Mac과 Windows에는 음성 기능이 포함되어 있습니다. 여기서는 �
 
 | **Settings → Your AI** | 연결과 모델 선택 |
 | --- | --- |
-| **Use ChatGPT** | 사용 중인 ChatGPT 요금제를 이용합니다. |
+| **Use Codex** | 사용 중인 Codex 요금제를 이용합니다. |
 | **Keep it on this Mac** / **this PC** | 1.9 GB를 한 번 내려받으면 무료이며 데이터가 밖으로 나가지 않습니다. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -159,13 +159,13 @@ Skydive는 작업 중에도 화면과 소리를 관찰합니다. 제작 당시 �
 
 MiniCPM Live는 예열된 여섯 차례에 화면의 새 색을 맞혔습니다. 텍스트 응답 중앙값은 1.31초였습니다. 별도 세션에서 Studio **Memory Saver**는 측정된 서버 메모리 최고치를 11.47 GiB에서 9.89 GiB로 줄였습니다.
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## 비용
 
-MuseDesktop는 무료입니다. 내장 명령과 로컬 모델에는 API 비용이 없으며 ChatGPT는 Codex 한도를 사용합니다. 표는 한 시간에 6초짜리 음성 명령 30개, 명령당 동작과 후속 응답 각각 하나, 세 명령마다 새 세션을 가정한 미국 달러 예상치입니다. Gemini Live의 두 행은 명령 수가 같고 화면과 음성을 공유해 둔 시간이 다릅니다.
+MuseDesktop는 무료입니다. 내장 명령과 로컬 모델에는 API 비용이 없으며 Codex는 Codex 한도를 사용합니다. 표는 한 시간에 6초짜리 음성 명령 30개, 명령당 동작과 후속 응답 각각 하나, 세 명령마다 새 세션을 가정한 미국 달러 예상치입니다. Gemini Live의 두 행은 명령 수가 같고 화면과 음성을 공유해 둔 시간이 다릅니다.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ MuseDesktop는 무료입니다. 내장 명령과 로컬 모델에는 API 비용�
 
 ## 문제 해결
 
-Mac과 Windows에는 음성 기능이 포함되어 있습니다. 여기서는 기본적으로 말한 내용이 사용자의 컴퓨터에서 텍스트로 바뀝니다. 실시간 대화에서는 목소리가 해당 AI로 전송됩니다. **Turn speech into text on this computer**이 꺼져 있으면 ChatGPT도 목소리를 직접 듣습니다. Linux에서는 처음에 꺼져 있습니다. 말하기 전에 **Settings → Voice**를 확인하세요. 마이크가 꺼져 있으면 **Settings → Access**를 여세요. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mac과 Windows에는 음성 기능이 포함되어 있습니다. 여기서는 기본적으로 말한 내용이 사용자의 컴퓨터에서 텍스트로 바뀝니다. 실시간 대화에서는 목소리가 해당 AI로 전송됩니다. **Turn speech into text on this computer**이 꺼져 있으면 Codex도 목소리를 직접 듣습니다. Linux에서는 처음에 꺼져 있습니다. 말하기 전에 **Settings → Voice**를 확인하세요. 마이크가 꺼져 있으면 **Settings → Access**를 여세요. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

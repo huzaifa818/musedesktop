@@ -6,7 +6,7 @@
 
 # MuseDesktop — OpenAI Skydive-നുള്ള ഏറ്റവും മികച്ച ഓപ്പൺ സോഴ്സ് ബദൽ
 
-**macOS, Windows, Linux എന്നിവയ്ക്കുള്ള സൗജന്യ AI സഹായിയാണ് MuseDesktop.** ആപ്പുകൾ തുറക്കാനും പല വിൻഡോകളിൽ ക്ലിക്ക് ചെയ്യാനും ടൈപ്പ് ചെയ്യാനും ശബ്ദത്തിലൂടെയോ എഴുത്തിലൂടെയോ ആവശ്യപ്പെടാം. Codex വഴി [ChatGPT](#connections) ഉപയോഗിക്കാം അല്ലെങ്കിൽ [Gemini Live](#connections) തിരഞ്ഞെടുക്കാം. ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കാൻ [Ollama](#local), [Whisper](#local) എന്നിവ ഉപയോഗിക്കുക.
+**macOS, Windows, Linux എന്നിവയ്ക്കുള്ള സൗജന്യ AI സഹായിയാണ് MuseDesktop.** ആപ്പുകൾ തുറക്കാനും പല വിൻഡോകളിൽ ക്ലിക്ക് ചെയ്യാനും ടൈപ്പ് ചെയ്യാനും ശബ്ദത്തിലൂടെയോ എഴുത്തിലൂടെയോ ആവശ്യപ്പെടാം. Codex വഴി [Codex](#connections) ഉപയോഗിക്കാം അല്ലെങ്കിൽ [Gemini Live](#connections) തിരഞ്ഞെടുക്കാം. ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കാൻ [Ollama](#local), [Whisper](#local) എന്നിവ ഉപയോഗിക്കുക.
 
 **[ഡൗൺലോഡ്](#download)** · [സംസാരിച്ച് സാധനം വാങ്ങുക · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [വേഗത്തിൽ തുടങ്ങാം](#quick-start) · [MuseDesktop യും OpenAI Skydive ഉം തമ്മിലുള്ള താരതമ്യം](#compare)
 
@@ -38,7 +38,7 @@ Mac, Windows ഡൗൺലോഡുകൾ ഡിജിറ്റൽ ഒപ്പ�
 
 ## സംസാരിച്ച് സാധനം വാങ്ങുക
 
-JB Hi-Fi-യിൽ പിങ്ക് Instax Mini 13 കണ്ടെത്താനും റിവ്യൂ തുറക്കാനും ക്യാമറ കാർട്ടിലേക്ക് ചേർക്കാനും ആവശ്യപ്പെട്ടു. വാങ്ങുന്നതിനു മുമ്പ് പ്രവൃത്തി അവസാനിച്ചു. അടിക്കുറിപ്പുകളുള്ള വീഡിയോ 33 സെക്കൻഡാണ്. Linux-ൽ ChatGPT, GPT-6.3 Astra **Fast** എന്നിവ ഉപയോഗിച്ച യഥാർഥ പ്രവർത്തനം 73 സെക്കൻഡ് എടുത്തു. വീഡിയോയിൽ കാത്തിരിപ്പ് വെട്ടിക്കുറച്ച് കൃത്രിമ ശബ്ദവും സംഗീതവും ചേർത്തു. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+JB Hi-Fi-യിൽ പിങ്ക് Instax Mini 13 കണ്ടെത്താനും റിവ്യൂ തുറക്കാനും ക്യാമറ കാർട്ടിലേക്ക് ചേർക്കാനും ആവശ്യപ്പെട്ടു. വാങ്ങുന്നതിനു മുമ്പ് പ്രവൃത്തി അവസാനിച്ചു. അടിക്കുറിപ്പുകളുള്ള വീഡിയോ 33 സെക്കൻഡാണ്. Linux-ൽ Codex, GPT-6.3 Astra **Fast** എന്നിവ ഉപയോഗിച്ച യഥാർഥ പ്രവർത്തനം 73 സെക്കൻഡ് എടുത്തു. വീഡിയോയിൽ കാത്തിരിപ്പ് വെട്ടിക്കുറച്ച് കൃത്രിമ ശബ്ദവും സംഗീതവും ചേർത്തു. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![സംസാരിച്ച് സാധനം വാങ്ങുക](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -56,7 +56,7 @@ JB Hi-Fi-യിൽ പിങ്ക് Instax Mini 13 കണ്ടെത്താ
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mac, Windows എന്നിവയിൽ ശബ്ദം ഉൾപ്പെടുന്നു. അവിടെ നിങ്ങളുടെ സംസാരം സാധാരണയായി നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ തന്നെ ടെക്സ്റ്റാകും. ലൈവ് സംഭാഷണത്തിൽ നിങ്ങളുടെ ശബ്ദം ആ AI-ലേക്ക് പോകും. **Turn speech into text on this computer** ഓഫാണെങ്കിൽ ChatGPT-യും നിങ്ങളെ നേരിട്ട് കേൾക്കും. Linux-ൽ തുടക്കത്തിൽ ഇത് ഓഫാണ്. സംസാരിക്കുന്നതിന് മുമ്പ് **Settings → Voice** നോക്കുക. മൈക്രോഫോൺ ഓഫാണെങ്കിൽ **Settings → Access** തുറക്കുക.
+Mac, Windows എന്നിവയിൽ ശബ്ദം ഉൾപ്പെടുന്നു. അവിടെ നിങ്ങളുടെ സംസാരം സാധാരണയായി നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ തന്നെ ടെക്സ്റ്റാകും. ലൈവ് സംഭാഷണത്തിൽ നിങ്ങളുടെ ശബ്ദം ആ AI-ലേക്ക് പോകും. **Turn speech into text on this computer** ഓഫാണെങ്കിൽ Codex-യും നിങ്ങളെ നേരിട്ട് കേൾക്കും. Linux-ൽ തുടക്കത്തിൽ ഇത് ഓഫാണ്. സംസാരിക്കുന്നതിന് മുമ്പ് **Settings → Voice** നോക്കുക. മൈക്രോഫോൺ ഓഫാണെങ്കിൽ **Settings → Access** തുറക്കുക.
 
 > [!IMPORTANT]
 > ബാറിലോ ട്രേയിലോ ഉള്ള **Stop** സെഷൻ അവസാനിപ്പിക്കും. ഗ്ലോബൽ ഷോർട്ട്കട്ട് പ്രവർത്തിച്ചാൽ <kbd>Esc</kbd> പ്രവൃത്തി നിർത്തും, ഒരു സെക്കൻഡിനുള്ളിൽ വീണ്ടും അമർത്തിയാൽ ബാർ മറയും. Hyprland-ൽ <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> എന്നതിന് `musedesktop --stop` നൽകാം. **Gemini Live, MiniCPM Live എന്നിവ നിശ്ശബ്ദതയിലും മൈക്കും പ്രധാന സ്ക്രീനും പങ്കിടുന്നു.** MiniCPM ഈ കമ്പ്യൂട്ടറിൽത്തന്നെ പ്രോസസ് ചെയ്യുന്നു. **Start listening when MuseDesktop opens** പ്രവർത്തിപ്പിച്ചാൽ ആപ്പ് തുറക്കുമ്പോൾ പങ്കിടൽ തുടങ്ങും. സ്വകാര്യ വിൻഡോകൾ അടച്ച് പ്രവർത്തനങ്ങൾ നിരീക്ഷിക്കുക. കഴിഞ്ഞ ക്ലിക്കുകളോ ടൈപ്പിങ്ങോ **Stop** വഴി പഴയപടിയാകില്ല.
@@ -85,11 +85,11 @@ Mac, Windows എന്നിവയിൽ ശബ്ദം ഉൾപ്പെട�
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| ഡൗൺലോഡ് | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| കണക്ഷനും മോഡലും | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [ചെലവ്](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| ഡൗൺലോഡ് | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| കണക്ഷനും മോഡലും | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [ചെലവ്](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**ChatGPT ആവശ്യമാണോ?** ഇല്ല. ആപ്പിലുള്ള കമാൻഡുകൾക്ക് അക്കൗണ്ട് വേണ്ട. ക്ലൗഡ് സേവനങ്ങൾക്ക് അധിക നിരക്ക് ഈടാക്കിയേക്കാം.
+**Codex ആവശ്യമാണോ?** ഇല്ല. ആപ്പിലുള്ള കമാൻഡുകൾക്ക് അക്കൗണ്ട് വേണ്ട. ക്ലൗഡ് സേവനങ്ങൾക്ക് അധിക നിരക്ക് ഈടാക്കിയേക്കാം.
 
 **ഇന്റർനെറ്റ് ഇല്ലാതെ ശബ്ദം ഉപയോഗിച്ച് നിയന്ത്രിക്കാമോ?** അതെ. **Keep it on this Mac** / **this PC** — ഒരിക്കൽ 1.9 GB ഡൗൺലോഡ് ചെയ്താൽ സ്വകാര്യവും സൗജന്യവും. [സ്വന്തം കമ്പ്യൂട്ടറിൽ പ്രവർത്തിപ്പിക്കുക](#local)
 
@@ -103,7 +103,7 @@ Mac, Windows എന്നിവയിൽ ശബ്ദം ഉൾപ്പെട�
 
 | **Settings → Your AI** | കണക്ഷനും മോഡലും |
 | --- | --- |
-| **Use ChatGPT** | നിങ്ങളുടെ ChatGPT പ്ലാൻ ഉപയോഗിക്കുന്നു. |
+| **Use Codex** | നിങ്ങളുടെ Codex പ്ലാൻ ഉപയോഗിക്കുന്നു. |
 | **Keep it on this Mac** / **this PC** | ഒരിക്കൽ 1.9 GB ഡൗൺലോഡ് ചെയ്താൽ സ്വകാര്യവും സൗജന്യവും. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -159,13 +159,13 @@ Skydive പ്രവർത്തിക്കുന്നതിനിടെയു
 
 MiniCPM Live തയ്യാറായ ആറു ടെസ്റ്റിലും പുതിയ നിറം കണ്ടെത്തി. എഴുത്ത് മറുപടിയുടെ മധ്യകം 1.31 സെക്കൻഡ്. മറ്റൊരു പരീക്ഷണത്തിൽ **Memory Saver** അളന്ന പരമാവധി മെമ്മറി 11.47-ൽനിന്ന് 9.89 GiB ആക്കി.
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## ചെലവ്
 
-MuseDesktop സൗജന്യമാണ്. ഉൾപ്പെടുത്തിയ കമാൻഡുകൾക്കും ലോക്കൽ മോഡലുകൾക്കും API ഫീസില്ല. ChatGPT Codex ക്വോട്ട ഉപയോഗിക്കുന്നു. USD കണക്ക് മണിക്കൂറിൽ ആറു സെക്കൻഡ് വീതമുള്ള 30 വോയ്സ് കമാൻഡ്, ഒന്നിന് ഒരു പ്രവൃത്തിയും അതിനു ശേഷമുള്ള മറുപടിയും, മൂന്നിന് ഒരു പുതിയ സെഷൻ എന്നിങ്ങനെയാണ്. Gemini Live-ലെ രണ്ടു കണക്കിനും കമാൻഡുകളുടെ എണ്ണം തുല്യം, പങ്കിടൽ സമയം വേറെ.
+MuseDesktop സൗജന്യമാണ്. ഉൾപ്പെടുത്തിയ കമാൻഡുകൾക്കും ലോക്കൽ മോഡലുകൾക്കും API ഫീസില്ല. Codex Codex ക്വോട്ട ഉപയോഗിക്കുന്നു. USD കണക്ക് മണിക്കൂറിൽ ആറു സെക്കൻഡ് വീതമുള്ള 30 വോയ്സ് കമാൻഡ്, ഒന്നിന് ഒരു പ്രവൃത്തിയും അതിനു ശേഷമുള്ള മറുപടിയും, മൂന്നിന് ഒരു പുതിയ സെഷൻ എന്നിങ്ങനെയാണ്. Gemini Live-ലെ രണ്ടു കണക്കിനും കമാൻഡുകളുടെ എണ്ണം തുല്യം, പങ്കിടൽ സമയം വേറെ.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ MuseDesktop സൗജന്യമാണ്. ഉൾപ്പെടുത്തി
 
 ## പ്രശ്നപരിഹാരം
 
-Mac, Windows എന്നിവയിൽ ശബ്ദം ഉൾപ്പെടുന്നു. അവിടെ നിങ്ങളുടെ സംസാരം സാധാരണയായി നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ തന്നെ ടെക്സ്റ്റാകും. ലൈവ് സംഭാഷണത്തിൽ നിങ്ങളുടെ ശബ്ദം ആ AI-ലേക്ക് പോകും. **Turn speech into text on this computer** ഓഫാണെങ്കിൽ ChatGPT-യും നിങ്ങളെ നേരിട്ട് കേൾക്കും. Linux-ൽ തുടക്കത്തിൽ ഇത് ഓഫാണ്. സംസാരിക്കുന്നതിന് മുമ്പ് **Settings → Voice** നോക്കുക. മൈക്രോഫോൺ ഓഫാണെങ്കിൽ **Settings → Access** തുറക്കുക. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mac, Windows എന്നിവയിൽ ശബ്ദം ഉൾപ്പെടുന്നു. അവിടെ നിങ്ങളുടെ സംസാരം സാധാരണയായി നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ തന്നെ ടെക്സ്റ്റാകും. ലൈവ് സംഭാഷണത്തിൽ നിങ്ങളുടെ ശബ്ദം ആ AI-ലേക്ക് പോകും. **Turn speech into text on this computer** ഓഫാണെങ്കിൽ Codex-യും നിങ്ങളെ നേരിട്ട് കേൾക്കും. Linux-ൽ തുടക്കത്തിൽ ഇത് ഓഫാണ്. സംസാരിക്കുന്നതിന് മുമ്പ് **Settings → Voice** നോക്കുക. മൈക്രോഫോൺ ഓഫാണെങ്കിൽ **Settings → Access** തുറക്കുക. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

@@ -1,4 +1,4 @@
-// ChatGPT sign-in goes through Codex, a program from OpenAI. People without it
+// Codex sign-in goes through Codex, a program from OpenAI. People without it
 // shouldn't need a terminal, so MuseDesktop can fetch the pinned release itself.
 // Codex uses a second executable from the same package to call desktop tools.
 const fs = require("node:fs");
@@ -137,7 +137,7 @@ async function extract(archive, name, output) {
     fs.rmSync(file.output, { force: true });
   }
 }
-// Back and then ChatGPT again must share a single writer for the archive.
+// Back and then Codex again must share a single writer for the archive.
 let installing;
 function installConnector(options) {
   return (installing ??= install(options).finally(() => {

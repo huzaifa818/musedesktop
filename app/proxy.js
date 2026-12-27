@@ -88,7 +88,7 @@ function followSystemProxy(session) {
 }
 // The ones that don't go through fetch. The others follow by themselves.
 const addresses = {
-  chatgpt: "https://chatgpt.com/",
+  codex: "https://developers.openai.com/",
   api: "https://api.openai.com/",
   gemini: "https://generativelanguage.googleapis.com/",
   routerlive: "https://openrouter.ai/",

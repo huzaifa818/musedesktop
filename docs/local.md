@@ -73,7 +73,7 @@ To switch, stop the server, run `npm run setup:musedesktop -- whisper --small`, 
 
 Leave the server running and return to MuseDesktop. On Linux, if setup offers **Turn on microphone**, choose it to try Whisper locally. If you chose **Type for now** or use a build that only offers typing, turn on **Settings → Voice → Voice**.
 
-**If you use ChatGPT, check Settings → Voice → Turn speech into text on this computer.** While it’s off, ChatGPT can receive your voice clips even with Whisper running. Set your language under **Settings → Voice → Language**, or use **Automatic**. If Whisper doesn’t know your language, type instead or use a live conversation.
+**If you use Codex, check Settings → Voice → Turn speech into text on this computer.** While it’s off, Codex can receive your voice clips even with Whisper running. Set your language under **Settings → Voice → Language**, or use **Automatic**. If Whisper doesn’t know your language, type instead or use a live conversation.
 
 Try “scroll down” in a test window. Requests that need to see the screen go to the AI you chose, as text with a screenshot. [Who receives what](../SECURITY.md#what-leaves-your-computer)
 
@@ -89,9 +89,9 @@ If voice can’t start, the bar says why and offers **Try again** or **Type inst
 
 On Windows, if the bar keeps focus when voice starts, MuseDesktop briefly hides it and shows it again without activating it. If MuseDesktop cannot confirm that focus returned to the intended window, it pauses before opening the microphone. Select the target window and try again. Returning to the bar during a command still pauses it.
 
-### Using Whisper with a ChatGPT subscription
+### Using Whisper with a Codex subscription
 
-Choose **Use ChatGPT** in setup and sign in. Then look at **Settings → Voice → Turn speech into text on this computer**. While it’s on, the sound stays with you. While it’s off, ChatGPT gets a voice clip of each request, if the model understands speech. Mac and Windows start with it on. If you turned it off in an earlier version, it’s still off. On Linux, choosing **Turn on microphone** during setup with Whisper running turns this option on. Otherwise, start Whisper and turn it on here. Try “scroll down”, “a little more” or “new tab”. These run on your computer without sending a screenshot. Try “what does this error mean?” and ChatGPT receives the text and a screenshot. Your usual plan limits apply.
+Choose **Use Codex** in setup and sign in. Then look at **Settings → Voice → Turn speech into text on this computer**. While it’s on, the sound stays with you. While it’s off, Codex gets a voice clip of each request, if the model understands speech. Mac and Windows start with it on. If you turned it off in an earlier version, it’s still off. On Linux, choosing **Turn on microphone** during setup with Whisper running turns this option on. Otherwise, start Whisper and turn it on here. Try “scroll down”, “a little more” or “new tab”. These run on your computer without sending a screenshot. Try “what does this error mean?” and Codex receives the text and a screenshot. Your usual plan limits apply.
 
 Whisper can start on a short command during the pause at the end. If you keep talking, MuseDesktop discards that attempt. Press Escape to stop. If Whisper goes offline, you can still type.
 

@@ -14,11 +14,11 @@ The [latest release](https://github.com/huzaifa818/musedesktop/releases/latest) 
 
 [MuseDesktop 0.9.16](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.16) shows Gemini Live a clear picture after every step, so it hits small buttons on the second and third click too. When Google loses an answer, MuseDesktop asks again instead of saying “Done”. On Macs, a space you ask for no longer turns into a full stop.
 
-[MuseDesktop 0.9.15](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.15) types every character on Linux, also those that aren’t on your keyboard, and ChatGPT works even if the Codex on your computer is too old for it. On Windows, you can now keep MuseDesktop to one window, and your AI can pick entries in Settings by name. A key you enter is used even if another one is set on the computer.
+[MuseDesktop 0.9.15](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.15) types every character on Linux, also those that aren’t on your keyboard, and Codex works even if the Codex on your computer is too old for it. On Windows, you can now keep MuseDesktop to one window, and your AI can pick entries in Settings by name. A key you enter is used even if another one is set on the computer.
 
 [MuseDesktop 0.9.14](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.14) sends Google a sharper picture while you talk to Gemini Live, so a spoken request hits a small button more often.
 
-[MuseDesktop 0.9.13](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.13) finishes more requests. ChatGPT and other AIs can plan several steps at once, correct a wrong app name, and no longer repeat the same step over and over. If you use Codex yourself, your own Codex tools and speed setting stay out of MuseDesktop. Clicks arrive on GNOME, short requests are understood in the right language, and MuseDesktop connects on networks that need a proxy. On Windows PCs with an ARM processor, speech and the private AI are two to three times faster.
+[MuseDesktop 0.9.13](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.13) finishes more requests. Codex and other AIs can plan several steps at once, correct a wrong app name, and no longer repeat the same step over and over. If you use Codex yourself, your own Codex tools and speed setting stay out of MuseDesktop. Clicks arrive on GNOME, short requests are understood in the right language, and MuseDesktop connects on networks that need a proxy. On Windows PCs with an ARM processor, speech and the private AI are two to three times faster.
 
 [MuseDesktop 0.9.12](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.12) scrolls again on Macs with Apple silicon, and asks “Did that work?” far less often after a scroll, a click or typing. On Windows, one scroll no longer goes twice as far, line breaks arrive in browsers, and apps recognize shortcuts and Return. Downloads and connections work on slow or dropping internet connections and behind antivirus programs that check secure connections.
 
@@ -40,7 +40,7 @@ This release also fixes a repeated pause when you use two screens on Windows. On
 
 [MuseDesktop 0.9.4](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.4) restores the Mac Dock icon and lets you choose a display on Mac and Windows. You can keep typing in one app while MuseDesktop checks a visible button in another. This release also fixes interruptions, setup and update checks.
 
-[MuseDesktop 0.9.3](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.3) repairs ChatGPT setup, catches refused keys, and fixes missed shortcuts and stuck update checks. It also addresses false pauses on Windows and the sharing check on GNOME.
+[MuseDesktop 0.9.3](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.3) repairs Codex setup, catches refused keys, and fixes missed shortcuts and stuck update checks. It also addresses false pauses on Windows and the sharing check on GNOME.
 
 [MuseDesktop 0.9.2](https://github.com/huzaifa818/musedesktop/releases/tag/v0.9.2) pauses by mistake far less often, mostly on Windows, and keeps typing out of the wrong window.
 

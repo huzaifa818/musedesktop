@@ -17,7 +17,7 @@ const steps = [
   "mic",
   "voice",
   "ai",
-  "chatgpt",
+  "codex",
   "local",
   "key",
   "server",

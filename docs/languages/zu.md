@@ -6,7 +6,7 @@
 
 # MuseDesktop — Uhlelo olungcono kakhulu olunekhodi evulekile olungathatha indawo ye-OpenAI Skydive
 
-**I-MuseDesktop ingumsizi we-AI wamahhala we-macOS, Windows ne-Linux.** Yicele ngezwi noma ngokubhala ukuthi ivule izinhlelo, ichofoze izinkinobho futhi ithayiphe emafasiteleni ahlukene. Sebenzisa i-[ChatGPT](#connections) nge-Codex noma ukhethe i-[Gemini Live](#connections). Uma ungenayo i-inthanethi, sebenzisa i-[Ollama](#local) ne-[Whisper](#local).
+**I-MuseDesktop ingumsizi we-AI wamahhala we-macOS, Windows ne-Linux.** Yicele ngezwi noma ngokubhala ukuthi ivule izinhlelo, ichofoze izinkinobho futhi ithayiphe emafasiteleni ahlukene. Sebenzisa i-[Codex](#connections) nge-Codex noma ukhethe i-[Gemini Live](#connections). Uma ungenayo i-inthanethi, sebenzisa i-[Ollama](#local) ne-[Whisper](#local).
 
 **[Ukulanda](#download)** · [Ukuthenga ngezwi · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Ukuqalisa](#quick-start) · [Ukuqhathanisa i-MuseDesktop ne-OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Bheka izibuyekezo ku-tray noma ku-**Settings → More → Updates**. I-MuseDeskt
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Izwi lifakiwe ku-Mac naku-Windows. Lapho, inkulumo yakho ngokuzenzakalela iguqulwa ibe umbhalo kukhompyutha yakho. Engxoxweni ebukhoma, izwi lakho liya kuleyo AI. I-ChatGPT nayo ikuzwa ngokuqondile uma i-**Turn speech into text on this computer** icishiwe, njengoba kunjalo ekuqaleni ku-Linux. Bheka i-**Settings → Voice** ngaphambi kokukhuluma. Uma imakrofoni icishiwe, vula i-**Settings → Access**.
+Izwi lifakiwe ku-Mac naku-Windows. Lapho, inkulumo yakho ngokuzenzakalela iguqulwa ibe umbhalo kukhompyutha yakho. Engxoxweni ebukhoma, izwi lakho liya kuleyo AI. I-Codex nayo ikuzwa ngokuqondile uma i-**Turn speech into text on this computer** icishiwe, njengoba kunjalo ekuqaleni ku-Linux. Bheka i-**Settings → Voice** ngaphambi kokukhuluma. Uma imakrofoni icishiwe, vula i-**Settings → Access**.
 
 ### Sebenzisa ulimi lwakho
 
@@ -101,11 +101,11 @@ Embukisweni i-MuseDesktop ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, y
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Ukulanda | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Khetha uxhumano | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Izindleko](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Ukulanda | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Khetha uxhumano | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Izindleko](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Ngiyayidinga yini i-ChatGPT?** Cha. Imiyalo eyakhelwe ngaphakathi isebenza ngaphandle kwe-akhawunti. Izinsizakalo zamafu zingase zikhokhise imali eyengeziwe.
+**Ngiyayidinga yini i-Codex?** Cha. Imiyalo eyakhelwe ngaphakathi isebenza ngaphandle kwe-akhawunti. Izinsizakalo zamafu zingase zikhokhise imali eyengeziwe.
 
 **Ngingayinika yini imiyalo ngezwi ngaphandle kwe-inthanethi?** Yebo. **Keep it on this Mac** / **this PC** — Kuyimfihlo futhi kumahhala ngemva kokulanda u-1.9 GB kanye. [Amamodeli asekhompyutheni](#local)
 
@@ -119,7 +119,7 @@ Embukisweni i-MuseDesktop ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, y
 
 | **Settings → Your AI** | Khetha uxhumano |
 | --- | --- |
-| **Use ChatGPT** | Isebenzisa uhlelo lwakho lwe-ChatGPT. |
+| **Use Codex** | Isebenzisa uhlelo lwakho lwe-Codex. |
 | **Keep it on this Mac** / **this PC** | Kuyimfihlo futhi kumahhala ngemva kokulanda u-1.9 GB kanye. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ I-Gemini Live ne-MiniCPM Live zabelana ngemakrofoni nesikrini esikhulu noma uthu
 
 ## Ijubane lokuphendula
 
-Esikrinini sokuhlola isizinda sashintsha sisuka koluhlaza okwesibhakabhaka saba bomvu phakathi nenkulumo. Izimpendulo eziyisishiyagalombili zathi kubomvu. Ukuxhuma kanye nesikhathi kusukela ekupheleni kwenkulumo kuya esicelweni kwakungu-0.83 no-1.31 s ku-Gemini 4 Live, no-3.47 no-1.16 s ku-Gemini 3.8 Live nge-OpenRouter. Ukuchofoza akubalwanga. I-Gemini ibekelwe [isithombe esisodwa ngomzuzwana](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Ukuhlolwa kwe-[Skydive](https://learn.chatgpt.com/docs/features/skydive) kubala ukubona ushintsho nokuchofoza.
+Esikrinini sokuhlola isizinda sashintsha sisuka koluhlaza okwesibhakabhaka saba bomvu phakathi nenkulumo. Izimpendulo eziyisishiyagalombili zathi kubomvu. Ukuxhuma kanye nesikhathi kusukela ekupheleni kwenkulumo kuya esicelweni kwakungu-0.83 no-1.31 s ku-Gemini 4 Live, no-3.47 no-1.16 s ku-Gemini 3.8 Live nge-OpenRouter. Ukuchofoza akubalwanga. I-Gemini ibekelwe [isithombe esisodwa ngomzuzwana](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Ukuhlolwa kwe-[Skydive](https://developers.openai.com/codex) kubala ukubona ushintsho nokuchofoza.
 
 Ku-M3 Max eno-48 GB, i-Whisper elungele ukusebenza icele ukuskrola ngemva kuka-369 ms kusukela ekugcineni kwenkulumo, no-309 ms lapho kuphindwa. Isithombe asidingekanga. U-`label` ube nesikhathi esimaphakathi esingu-7.7 ms ezivivinyweni ezingu-20 ibha ivuliwe. Ithebula linemizamo eyisikhombisa ngemodeli, kusukela esithombeni esisememorini kuya ekuqinisekiseni uphawu. I-MiniCPM ibone umbala omusha ezivivinyweni eziyisithupha ngesikhathi esimaphakathi esingu-1.31 s. I-Memory Saver yehlise inkumbulo ephakeme isuka ku-11.47 yaya ku-9.89 GiB kwesinye isivivinyo.
 
@@ -181,7 +181,7 @@ Ku-M3 Max eno-48 GB, i-Whisper elungele ukusebenza icele ukuskrola ngemva kuka-3
 
 ## Izindleko
 
-I-MuseDesktop imahhala. Imiyalo namamodeli asendaweni awakhokhisi i-API. I-ChatGPT isebenzisa isabelo se-Codex. Isilinganiso se-USD sisebenzisa imiyalo engama-30 yemizuzwana eyisithupha ngehora, isinyathelo nokulandela ngomyalelo kanye neseshini entsha ngemiyalo emithathu. Imigqa emibili ye-Gemini Live yehluka ngesikhathi sokwabelana.
+I-MuseDesktop imahhala. Imiyalo namamodeli asendaweni awakhokhisi i-API. I-Codex isebenzisa isabelo se-Codex. Isilinganiso se-USD sisebenzisa imiyalo engama-30 yemizuzwana eyisithupha ngehora, isinyathelo nokulandela ngomyalelo kanye neseshini entsha ngemiyalo emithathu. Imigqa emibili ye-Gemini Live yehluka ngesikhathi sokwabelana.
 
 | Uxhumano | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ I-MuseDesktop imahhala. Imiyalo namamodeli asendaweni awakhokhisi i-API. I-ChatG
 
 ## Ukuxazulula izinkinga
 
-Izwi lifakiwe ku-Mac naku-Windows. Lapho, inkulumo yakho ngokuzenzakalela iguqulwa ibe umbhalo kukhompyutha yakho. Engxoxweni ebukhoma, izwi lakho liya kuleyo AI. I-ChatGPT nayo ikuzwa ngokuqondile uma i-**Turn speech into text on this computer** icishiwe, njengoba kunjalo ekuqaleni ku-Linux. Bheka i-**Settings → Voice** ngaphambi kokukhuluma. Uma imakrofoni icishiwe, vula i-**Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Izwi lifakiwe ku-Mac naku-Windows. Lapho, inkulumo yakho ngokuzenzakalela iguqulwa ibe umbhalo kukhompyutha yakho. Engxoxweni ebukhoma, izwi lakho liya kuleyo AI. I-Codex nayo ikuzwa ngokuqondile uma i-**Turn speech into text on this computer** icishiwe, njengoba kunjalo ekuqaleni ku-Linux. Bheka i-**Settings → Voice** ngaphambi kokukhuluma. Uma imakrofoni icishiwe, vula i-**Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

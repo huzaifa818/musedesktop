@@ -6,7 +6,7 @@
 
 # MuseDesktop — OpenAI Skydive に代わる最高のオープンソースアプリ
 
-**MuseDesktop は macOS、Windows、Linux で使える無料のデスクトップ AI エージェントです。** 音声やテキストで頼むと、アプリを開いたり、複数のウィンドウをまたいでクリックや文字入力をしたりできます。Codex 経由で [ChatGPT](#connections) を使うことも、[Gemini Live](#connections) を選ぶこともできます。[Ollama](#local) と [Whisper](#local) を組み合わせればオフラインでも動作します。
+**MuseDesktop は macOS、Windows、Linux で使える無料のデスクトップ AI エージェントです。** 音声やテキストで頼むと、アプリを開いたり、複数のウィンドウをまたいでクリックや文字入力をしたりできます。Codex 経由で [Codex](#connections) を使うことも、[Gemini Live](#connections) を選ぶこともできます。[Ollama](#local) と [Whisper](#local) を組み合わせればオフラインでも動作します。
 
 **[ダウンロード](#download)** · [音声で買い物 · 33 秒](https://huzaifa818.github.io/musedesktop/#demo) · [クイックスタート](#quick-start) · [MuseDesktop と OpenAI Skydive の違い](#compare)
 
@@ -38,7 +38,7 @@ Mac と Windows の配布物は署名済みです。Mac のアプリとディス
 
 ## 音声で買い物
 
-JB Hi-Fi でピンクの Instax Mini 13 を探し、レビューを開いて、指定したカメラをカートに入れるよう頼みました。操作は購入前に止めています。字幕付きのデモは 33 秒です。Linux で ChatGPT と GPT-6.3 Astra の **Fast** を使った実際の実行は 73 秒で、動画では待ち時間を短縮し、合成音声と音楽を追加しました。[MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+JB Hi-Fi でピンクの Instax Mini 13 を探し、レビューを開いて、指定したカメラをカートに入れるよう頼みました。操作は購入前に止めています。字幕付きのデモは 33 秒です。Linux で Codex と GPT-6.3 Astra の **Fast** を使った実際の実行は 73 秒で、動画では待ち時間を短縮し、合成音声と音楽を追加しました。[MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![音声で買い物](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -56,7 +56,7 @@ JB Hi-Fi でピンクの Instax Mini 13 を探し、レビューを開いて、�
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mac と Windows では音声機能が含まれています。標準では、話した内容はお使いのパソコンで文字になります。ライブ会話では、声がその AI に送られます。**Turn speech into text on this computer** がオフのときは ChatGPT も声を直接聞きます。Linux では最初オフです。話す前に **Settings → Voice** を確認してください。マイクがオフの場合は **Settings → Access** を開きます。
+Mac と Windows では音声機能が含まれています。標準では、話した内容はお使いのパソコンで文字になります。ライブ会話では、声がその AI に送られます。**Turn speech into text on this computer** がオフのときは Codex も声を直接聞きます。Linux では最初オフです。話す前に **Settings → Voice** を確認してください。マイクがオフの場合は **Settings → Access** を開きます。
 
 > [!IMPORTANT]
 > バーやトレイの **Stop** でセッションを終了できます。グローバルショートカットが有効なら <kbd>Esc</kbd> で作業を中断し、1 秒以内にもう一度押すとバーを隠せます。Hyprland では `musedesktop --stop` または <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> を設定します。**Gemini Live と MiniCPM Live は無音の間もマイクとメイン画面を共有します。** MiniCPM は端末内で処理します。**Start listening when MuseDesktop opens** を有効にすると起動時から共有されます。機密情報のあるウィンドウは閉じ、操作を見守ってください。停止前に実行された操作は元に戻りません。
@@ -85,11 +85,11 @@ Mac と Windows では音声機能が含まれています。標準では、話�
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| ダウンロード | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| 接続先とモデル | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [料金](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| ダウンロード | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| 接続先とモデル | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [料金](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**ChatGPT は必要ですか？** いいえ。内蔵コマンドはアカウントなしで使えます。クラウドサービスには別途料金がかかる場合があります。
+**Codex は必要ですか？** いいえ。内蔵コマンドはアカウントなしで使えます。クラウドサービスには別途料金がかかる場合があります。
 
 **オフラインでも音声で操作できますか？** はい。 **Keep it on this Mac** / **this PC** — 1.9 GB を一度ダウンロードすれば、無料で、データは外に出ません。 [ローカルで動かす](#local)
 
@@ -103,7 +103,7 @@ Mac と Windows では音声機能が含まれています。標準では、話�
 
 | **Settings → Your AI** | 接続先とモデル |
 | --- | --- |
-| **Use ChatGPT** | お使いの ChatGPT プランを利用します。 |
+| **Use Codex** | お使いの Codex プランを利用します。 |
 | **Keep it on this Mac** / **this PC** | 1.9 GB を一度ダウンロードすれば、無料で、データは外に出ません。 |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -159,13 +159,13 @@ M3 Max、48 GB では起動済みの Whisper で「scroll down」が 369 ms、�
 
 MiniCPM Live は変化後の色を 6 回すべてで正答し、起動済みの状態で文字の応答は中央値 1.31 秒でした。別の計測で Studio の **Memory Saver** はサーバーの最大メモリーを 11.47 GiB から 9.89 GiB に抑えました。
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## 料金
 
-MuseDesktop は無料で、組み込み指示とローカルモデルに API 料金はありません。ChatGPT は Codex の利用枠を使います。下表は発話 6 秒の指示を毎時 30 回、それぞれ操作 1 回と追加応答 1 回、3 指示ごとに新しいセッションとして試算した米ドル額です。Gemini Live は同じ 30 指示でも共有を続ける時間で変わります。
+MuseDesktop は無料で、組み込み指示とローカルモデルに API 料金はありません。Codex は Codex の利用枠を使います。下表は発話 6 秒の指示を毎時 30 回、それぞれ操作 1 回と追加応答 1 回、3 指示ごとに新しいセッションとして試算した米ドル額です。Gemini Live は同じ 30 指示でも共有を続ける時間で変わります。
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ MuseDesktop は無料で、組み込み指示とローカルモデルに API 料
 
 ## うまく動かないとき
 
-Mac と Windows では音声機能が含まれています。標準では、話した内容はお使いのパソコンで文字になります。ライブ会話では、声がその AI に送られます。**Turn speech into text on this computer** がオフのときは ChatGPT も声を直接聞きます。Linux では最初オフです。話す前に **Settings → Voice** を確認してください。マイクがオフの場合は **Settings → Access** を開きます。 [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mac と Windows では音声機能が含まれています。標準では、話した内容はお使いのパソコンで文字になります。ライブ会話では、声がその AI に送られます。**Turn speech into text on this computer** がオフのときは Codex も声を直接聞きます。Linux では最初オフです。話す前に **Settings → Voice** を確認してください。マイクがオフの場合は **Settings → Access** を開きます。 [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

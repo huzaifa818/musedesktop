@@ -121,7 +121,7 @@ test("a download that was checked survives a power cut, however it got there", a
   }
 });
 
-test("an unpacked ChatGPT connector survives a power cut", async (t) => {
+test("an unpacked Codex connector survives a power cut", async (t) => {
   const dir = folder(t);
   const content = Buffer.from("a synthetic program");
   const header = Buffer.alloc(512);

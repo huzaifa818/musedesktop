@@ -6,7 +6,7 @@
 
 # MuseDesktop — Beddelka ugu fiican ee OpenAI Skydive ee koodhkiisu furan yahay
 
-**MuseDesktop waa kaaliye AI oo bilaash ah oo ku shaqeeya macOS, Windows iyo Linux.** Cod ama qoraal ku weydii inuu furo barnaamijyo, gujiyo badhamo ama wax ku qoro daaqado kala duwan. Adeegso [ChatGPT](#connections) adigoo maraya Codex ama dooro [Gemini Live](#connections). Si aad u shaqayso internet la’aan, adeegso [Ollama](#local) iyo [Whisper](#local).
+**MuseDesktop waa kaaliye AI oo bilaash ah oo ku shaqeeya macOS, Windows iyo Linux.** Cod ama qoraal ku weydii inuu furo barnaamijyo, gujiyo badhamo ama wax ku qoro daaqado kala duwan. Adeegso [Codex](#connections) adigoo maraya Codex ama dooro [Gemini Live](#connections). Si aad u shaqayso internet la’aan, adeegso [Ollama](#local) iyo [Whisper](#local).
 
 **[Soo dejiso](#download)** · [Cod ku dukaamayso · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Bilowga](#quick-start) · [Isbarbardhigga MuseDesktop iyo OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Ka raadi cusboonaysiinta tray-ga ama **Settings → More → Updates**. MuseDesk
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Codku wuu ku jiraa Mac iyo Windows. Halkaas, hadalkaaga caadi ahaan waxaa loo beddelaa qoraal kombiyuutarkaaga gudihiisa. Wada hadalka tooska ah, codkaagu wuxuu tagaa AI-gaas. ChatGPT sidoo kale si toos ah ayuu kuu maqlaa haddii **Turn speech into text on this computer** damsan yahay, sida uu bilowga ku yahay Linux. Eeg **Settings → Voice** ka hor intaadan hadlin. Haddii makarafoonku damsan yahay, fur **Settings → Access**.
+Codku wuu ku jiraa Mac iyo Windows. Halkaas, hadalkaaga caadi ahaan waxaa loo beddelaa qoraal kombiyuutarkaaga gudihiisa. Wada hadalka tooska ah, codkaagu wuxuu tagaa AI-gaas. Codex sidoo kale si toos ah ayuu kuu maqlaa haddii **Turn speech into text on this computer** damsan yahay, sida uu bilowga ku yahay Linux. Eeg **Settings → Voice** ka hor intaadan hadlin. Haddii makarafoonku damsan yahay, fur **Settings → Access**.
 
 ### Afkaaga isticmaal
 
@@ -101,11 +101,11 @@ Bandhiggu wuxuu tusayaa MuseDesktop oo JB Hi-Fi ka helaya Instax Mini 13 casaan 
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Soo dejiso | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Dooro isku xidhka | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Kharashyada](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Soo dejiso | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Dooro isku xidhka | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Kharashyada](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Ma u baahanahay ChatGPT?** Maya. Amarada ku dhex jira barnaamijka waxay shaqeeyaan xisaab la’aan. Adeegyada daruurta waxaa laga yaabaa inay lacag dheeraad ah kaa qaadaan.
+**Ma u baahanahay Codex?** Maya. Amarada ku dhex jira barnaamijka waxay shaqeeyaan xisaab la’aan. Adeegyada daruurta waxaa laga yaabaa inay lacag dheeraad ah kaa qaadaan.
 
 **Cod ma ku amri karaa anigoon internet haysan?** Haa. **Keep it on this Mac** / **this PC** — Gaar iyo bilaash kadib hal soo dejin oo 1.9 GB ah. [Moodeellada gudaha](#local)
 
@@ -119,7 +119,7 @@ Bandhiggu wuxuu tusayaa MuseDesktop oo JB Hi-Fi ka helaya Instax Mini 13 casaan 
 
 | **Settings → Your AI** | Dooro isku xidhka |
 | --- | --- |
-| **Use ChatGPT** | Waxay isticmaashaa qorshahaaga ChatGPT. |
+| **Use Codex** | Waxay isticmaashaa qorshahaaga Codex. |
 | **Keep it on this Mac** / **this PC** | Gaar iyo bilaash kadib hal soo dejin oo 1.9 GB ah. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live iyo MiniCPM Live waxay wadaagaan makarafoonka iyo shaashadda weyn xi
 
 ## Xawaaraha jawaabta
 
-Tijaabo shaashad la matalay, midabka buluugga ah waxaa hadalka dhexdiisa loo rogay casaan. Siddeedda jawaaboodba casaan ayay sheegeen. Waqtiyada dhexe ee isku xidhka iyo hadalka dhammaadkiisa ilaa amarka koowaad waxay ahaayeen 0.83 iyo 1.31 s Gemini 4 Live, 3.47 iyo 1.16 s Gemini 3.8 Live ee OpenRouter. Gujinta lama tirin. Gemini Live wuxuu diraa ugu badnaan [hal sawir ilbiriqsigiiba](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Tijaabada [Skydive](https://learn.chatgpt.com/docs/features/skydive) waxay cabbirtaa aragtida isbeddelka ilaa gujinta.
+Tijaabo shaashad la matalay, midabka buluugga ah waxaa hadalka dhexdiisa loo rogay casaan. Siddeedda jawaaboodba casaan ayay sheegeen. Waqtiyada dhexe ee isku xidhka iyo hadalka dhammaadkiisa ilaa amarka koowaad waxay ahaayeen 0.83 iyo 1.31 s Gemini 4 Live, 3.47 iyo 1.16 s Gemini 3.8 Live ee OpenRouter. Gujinta lama tirin. Gemini Live wuxuu diraa ugu badnaan [hal sawir ilbiriqsigiiba](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Tijaabada [Skydive](https://developers.openai.com/codex) waxay cabbirtaa aragtida isbeddelka ilaa gujinta.
 
 M3 Max oo 48 GB RAM leh, Whisper oo diyaar ah wuxuu amarka rogista ku jawaabay 369 ms laga bilaabo codka ugu dambeeya. Ku celintu 309 ms ayay ahayd. Sawir looma baahnayn. `label` wuxuu 20 tijaabo ku qaatay waqti dhexe oo 7.7 ms iyadoo baarku furan yahay. Jadwalku wuxuu tirinayaa toddoba isku day moodeelkiiba laga bilaabo sawirka ku jira xusuusta ilaa hubinta calaamadda. MiniCPM wuxuu midabka cusub gartay lix jeer, jawaabtuna waxay qaadatay 1.31 s. Tijaabo kale Memory Saver wuxuu xusuusta ugu badan ka dhimay 11.47 ilaa 9.89 GiB.
 
@@ -181,7 +181,7 @@ M3 Max oo 48 GB RAM leh, Whisper oo diyaar ah wuxuu amarka rogista ku jawaabay 3
 
 ## Kharashyada
 
-MuseDesktop waa bilaash. Amarrada iyo moodeellada gudaha ma laha kharash API. ChatGPT wuxuu isticmaalaa qoondada Codex. Qiyaasta USD waa 30 amar oo midkiiba lix ilbiriqsi yahay saacaddii, hal fal iyo daba-gal amar kasta, iyo kalfadhi cusub saddexdii amarba. Labada saf ee Gemini Live waxay ku kala duwan yihiin muddada wadaagista iyadoo tirada amaradu isku mid tahay.
+MuseDesktop waa bilaash. Amarrada iyo moodeellada gudaha ma laha kharash API. Codex wuxuu isticmaalaa qoondada Codex. Qiyaasta USD waa 30 amar oo midkiiba lix ilbiriqsi yahay saacaddii, hal fal iyo daba-gal amar kasta, iyo kalfadhi cusub saddexdii amarba. Labada saf ee Gemini Live waxay ku kala duwan yihiin muddada wadaagista iyadoo tirada amaradu isku mid tahay.
 
 | Isku xidhka | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop waa bilaash. Amarrada iyo moodeellada gudaha ma laha kharash API. Ch
 
 ## Xallinta ciladaha
 
-Codku wuu ku jiraa Mac iyo Windows. Halkaas, hadalkaaga caadi ahaan waxaa loo beddelaa qoraal kombiyuutarkaaga gudihiisa. Wada hadalka tooska ah, codkaagu wuxuu tagaa AI-gaas. ChatGPT sidoo kale si toos ah ayuu kuu maqlaa haddii **Turn speech into text on this computer** damsan yahay, sida uu bilowga ku yahay Linux. Eeg **Settings → Voice** ka hor intaadan hadlin. Haddii makarafoonku damsan yahay, fur **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Codku wuu ku jiraa Mac iyo Windows. Halkaas, hadalkaaga caadi ahaan waxaa loo beddelaa qoraal kombiyuutarkaaga gudihiisa. Wada hadalka tooska ah, codkaagu wuxuu tagaa AI-gaas. Codex sidoo kale si toos ah ayuu kuu maqlaa haddii **Turn speech into text on this computer** damsan yahay, sida uu bilowga ku yahay Linux. Eeg **Settings → Voice** ka hor intaadan hadlin. Haddii makarafoonku damsan yahay, fur **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

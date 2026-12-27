@@ -63,8 +63,8 @@ fs.writeFileSync(
   path.join(dir, "preferences.json"),
   JSON.stringify({
     onboarded: true,
-    provider: "chatgpt",
-    models: { chatgpt: "gpt-6.1-terra" },
+    provider: "codex",
+    models: { codex: "gpt-6.1-terra" },
     model: "gpt-6.1-terra",
     reviewMode: "matters",
     localVoice: true,

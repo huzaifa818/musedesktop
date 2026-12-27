@@ -12,7 +12,7 @@ const services = [
         connection: "openai",
         id: "gpt-6.1-terra",
         name: "GPT-6.1 Terra",
-        detail: "Sees your screen well. Billed separately from ChatGPT.",
+        detail: "Sees your screen well. Billed separately from Codex.",
       },
       {
         connection: "openai",
@@ -172,7 +172,7 @@ const serviceFor = (connection) =>
   services.find((s) => s.models.some((m) => m.connection === connection));
 const own = {
   muse: "Muse",
-  chatgpt: "ChatGPT",
+  codex: "Codex",
   custom: "Your server",
   ollama: "Ollama",
   studio: "MonstarX Studio",
@@ -180,7 +180,7 @@ const own = {
   here: "On-device AI",
 };
 const serviceName = (connection) =>
-  own[connection] || serviceFor(connection)?.name || "ChatGPT";
+  own[connection] || serviceFor(connection)?.name || "Codex";
 const known = [
   ...services.flatMap((s) => s.models),
   ...chatModels,

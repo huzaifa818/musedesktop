@@ -6,7 +6,7 @@
 
 # MuseDesktop — OpenAI Skydive کا بہترین اوپن سورس متبادل
 
-**MuseDesktop، macOS، Windows اور Linux کے لیے ایک مفت AI ڈیسک ٹاپ اسسٹنٹ ہے۔** اسے بول کر یا لکھ کر ایپس کھولنے، مختلف ونڈوز میں کلک کرنے اور ٹائپ کرنے کو کہیں۔ Codex کے ذریعے [ChatGPT](#connections) استعمال کریں یا [Gemini Live](#connections) منتخب کریں۔ انٹرنیٹ کے بغیر کام کرنے کے لیے [Ollama](#local) اور [Whisper](#local) استعمال کریں۔
+**MuseDesktop، macOS، Windows اور Linux کے لیے ایک مفت AI ڈیسک ٹاپ اسسٹنٹ ہے۔** اسے بول کر یا لکھ کر ایپس کھولنے، مختلف ونڈوز میں کلک کرنے اور ٹائپ کرنے کو کہیں۔ Codex کے ذریعے [Codex](#connections) استعمال کریں یا [Gemini Live](#connections) منتخب کریں۔ انٹرنیٹ کے بغیر کام کرنے کے لیے [Ollama](#local) اور [Whisper](#local) استعمال کریں۔
 
 **[ڈاؤن لوڈ](#download)** · [آواز سے خریداری · ۳۳ سیکنڈ](https://huzaifa818.github.io/musedesktop/#demo) · [پہلی بار چلائیں](#quick-start) · [MuseDesktop اور OpenAI Skydive کا موازنہ](#compare)
 
@@ -46,7 +46,7 @@ Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ا�
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mac اور Windows میں آواز شامل ہے۔ وہاں آپ کی بات عام طور پر آپ کے کمپیوٹر پر ہی متن بنتی ہے۔ لائیو گفتگو میں آپ کی آواز اسی AI تک جاتی ہے۔ **Turn speech into text on this computer** بند ہو تو ChatGPT بھی آپ کو براہِ راست سنتا ہے۔ Linux پر شروع میں یہ بند ہوتا ہے۔ بولنے سے پہلے **Settings → Voice** دیکھیں۔ مائیکروفون بند ہو تو **Settings → Access** کھولیں۔
+Mac اور Windows میں آواز شامل ہے۔ وہاں آپ کی بات عام طور پر آپ کے کمپیوٹر پر ہی متن بنتی ہے۔ لائیو گفتگو میں آپ کی آواز اسی AI تک جاتی ہے۔ **Turn speech into text on this computer** بند ہو تو Codex بھی آپ کو براہِ راست سنتا ہے۔ Linux پر شروع میں یہ بند ہوتا ہے۔ بولنے سے پہلے **Settings → Voice** دیکھیں۔ مائیکروفون بند ہو تو **Settings → Access** کھولیں۔
 
 ### اپنی زبان استعمال کریں
 
@@ -101,11 +101,11 @@ Mac اور Windows میں آواز شامل ہے۔ وہاں آپ کی بات ع�
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| ڈاؤن لوڈ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| کنکشن کا انتخاب | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [لاگت](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| ڈاؤن لوڈ | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| کنکشن کا انتخاب | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [لاگت](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**کیا ChatGPT ضروری ہے؟** نہیں۔ ایپ میں موجود کمانڈز بغیر اکاؤنٹ کے چلتی ہیں۔ کلاؤڈ سروسز کے لیے الگ فیس لگ سکتی ہے۔
+**کیا Codex ضروری ہے؟** نہیں۔ ایپ میں موجود کمانڈز بغیر اکاؤنٹ کے چلتی ہیں۔ کلاؤڈ سروسز کے لیے الگ فیس لگ سکتی ہے۔
 
 **کیا میں انٹرنیٹ کے بغیر آواز سے ہدایات دے سکتا ہوں؟** جی ہاں۔ **Keep it on this Mac** / **this PC** — ایک بار 1.9 GB ڈاؤن لوڈ کے بعد نجی اور مفت۔ [مقامی ماڈل چلائیں](#local)
 
@@ -119,7 +119,7 @@ Mac اور Windows میں آواز شامل ہے۔ وہاں آپ کی بات ع�
 
 | **Settings → Your AI** | کنکشن کا انتخاب |
 | --- | --- |
-| **Use ChatGPT** | آپ کا ChatGPT پلان استعمال کرتا ہے۔ |
+| **Use Codex** | آپ کا Codex پلان استعمال کرتا ہے۔ |
 | **Keep it on this Mac** / **this PC** | ایک بار 1.9 GB ڈاؤن لوڈ کے بعد نجی اور مفت۔ |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live اور MiniCPM Live خاموشی میں بھی مائیک اور ب�
 
 ## جواب کی رفتار
 
-فرضی ڈیسک ٹاپ میں بولتے وقت پس منظر نیلے سے سرخ ہوا۔ آٹھوں جوابات سرخ تھے۔ کنکشن اور آواز کے اختتام سے پہلی کارروائی کی درخواست تک درمیانی وقت Google Gemini 4 Live میں 0.83 اور 1.31 سیکنڈ، اور OpenRouter Gemini 3.8 Live میں 3.47 اور 1.16 تھا۔ کلک خود شامل نہیں۔ Gemini Live کی حد [ایک فریم فی سیکنڈ](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ہے۔ [Skydive](https://learn.chatgpt.com/docs/features/skydive) کی پیمائش تبدیلی دیکھنے اور کلک کرنے کا وقت لیتی ہے۔
+فرضی ڈیسک ٹاپ میں بولتے وقت پس منظر نیلے سے سرخ ہوا۔ آٹھوں جوابات سرخ تھے۔ کنکشن اور آواز کے اختتام سے پہلی کارروائی کی درخواست تک درمیانی وقت Google Gemini 4 Live میں 0.83 اور 1.31 سیکنڈ، اور OpenRouter Gemini 3.8 Live میں 3.47 اور 1.16 تھا۔ کلک خود شامل نہیں۔ Gemini Live کی حد [ایک فریم فی سیکنڈ](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ہے۔ [Skydive](https://developers.openai.com/codex) کی پیمائش تبدیلی دیکھنے اور کلک کرنے کا وقت لیتی ہے۔
 
 48 GB یادداشت والے M3 Max پر تیار Whisper سے آخری صوت کے بعد اسکرول کی درخواست میں 369 ملی سیکنڈ، دوبارہ 309 ملی سیکنڈ لگے۔ تصویر درکار نہ تھی۔ کھلی بار پر 20 مرتبہ `label` چلانے کا درمیانی وقت 7.7 ملی سیکنڈ تھا۔ جدول ہر ماڈل کی سات کوششیں، یادداشت میں تصویر سے نشان کی جانچ تک، دکھاتا ہے۔ MiniCPM نے چھ میں سے چھ بار نیا رنگ بتایا، درمیانی وقت 1.31 سیکنڈ۔ الگ آزمائش میں Memory Saver نے زیادہ سے زیادہ یادداشت 11.47 سے 9.89 GiB کر دی۔
 
@@ -181,7 +181,7 @@ Gemini Live اور MiniCPM Live خاموشی میں بھی مائیک اور ب�
 
 ## لاگت
 
-MuseDesktop مفت ہے۔ مقامی احکامات اور ماڈلوں کے API اخراجات نہیں۔ ChatGPT سے Codex کی حد استعمال ہوتی ہے۔ USD تخمینے میں فی گھنٹہ چھ سیکنڈ کے 30 احکام، فی حکم ایک عمل اور اگلا جواب، اور ہر تین احکام کے بعد نیا سیشن ہے۔ Gemini Live کی دو سطروں میں احکام برابر ہیں، شیئر کرنے کا وقت مختلف ہے۔
+MuseDesktop مفت ہے۔ مقامی احکامات اور ماڈلوں کے API اخراجات نہیں۔ Codex سے Codex کی حد استعمال ہوتی ہے۔ USD تخمینے میں فی گھنٹہ چھ سیکنڈ کے 30 احکام، فی حکم ایک عمل اور اگلا جواب، اور ہر تین احکام کے بعد نیا سیشن ہے۔ Gemini Live کی دو سطروں میں احکام برابر ہیں، شیئر کرنے کا وقت مختلف ہے۔
 
 | کنکشن | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop مفت ہے۔ مقامی احکامات اور ماڈلوں کے API
 
 ## مسائل کا حل
 
-Mac اور Windows میں آواز شامل ہے۔ وہاں آپ کی بات عام طور پر آپ کے کمپیوٹر پر ہی متن بنتی ہے۔ لائیو گفتگو میں آپ کی آواز اسی AI تک جاتی ہے۔ **Turn speech into text on this computer** بند ہو تو ChatGPT بھی آپ کو براہِ راست سنتا ہے۔ Linux پر شروع میں یہ بند ہوتا ہے۔ بولنے سے پہلے **Settings → Voice** دیکھیں۔ مائیکروفون بند ہو تو **Settings → Access** کھولیں۔ [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mac اور Windows میں آواز شامل ہے۔ وہاں آپ کی بات عام طور پر آپ کے کمپیوٹر پر ہی متن بنتی ہے۔ لائیو گفتگو میں آپ کی آواز اسی AI تک جاتی ہے۔ **Turn speech into text on this computer** بند ہو تو Codex بھی آپ کو براہِ راست سنتا ہے۔ Linux پر شروع میں یہ بند ہوتا ہے۔ بولنے سے پہلے **Settings → Voice** دیکھیں۔ مائیکروفون بند ہو تو **Settings → Access** کھولیں۔ [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

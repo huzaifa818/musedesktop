@@ -6,7 +6,7 @@
 
 # MuseDesktop — Mafi kyawun madadin OpenAI Skydive mai buɗaɗɗen lambar tushe
 
-**MuseDesktop mataimaki ne na AI kyauta don macOS, Windows da Linux.** Ka faɗa ko ka rubuta masa ya buɗe manhajoji, ya danna maɓallai ko ya rubuta a tagogi daban-daban. Yi amfani da [ChatGPT](#connections) ta hanyar Codex ko ka zaɓi [Gemini Live](#connections). Idan babu intanet, yi amfani da [Ollama](#local) da [Whisper](#local).
+**MuseDesktop mataimaki ne na AI kyauta don macOS, Windows da Linux.** Ka faɗa ko ka rubuta masa ya buɗe manhajoji, ya danna maɓallai ko ya rubuta a tagogi daban-daban. Yi amfani da [Codex](#connections) ta hanyar Codex ko ka zaɓi [Gemini Live](#connections). Idan babu intanet, yi amfani da [Ollama](#local) da [Whisper](#local).
 
 **[Sauke manhajar](#download)** · [Sayayya da murya · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Fara amfani](#quick-start) · [Kwatanta MuseDesktop da OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Nemi sabuntawa a tray ko a **Settings → More → Updates**. MuseDesktop na ɗa
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Murya tana ciki a Mac da Windows. A can, yawanci ana mayar da maganarka rubutu a kwamfutarka. A hirar kai tsaye, muryarka tana zuwa wurin wannan AI. ChatGPT ma yana jin ka kai tsaye idan **Turn speech into text on this computer** a kashe yake, kamar yadda yake da farko a Linux. Duba **Settings → Voice** kafin ka yi magana. Idan makirufo a kashe yake, buɗe **Settings → Access**.
+Murya tana ciki a Mac da Windows. A can, yawanci ana mayar da maganarka rubutu a kwamfutarka. A hirar kai tsaye, muryarka tana zuwa wurin wannan AI. Codex ma yana jin ka kai tsaye idan **Turn speech into text on this computer** a kashe yake, kamar yadda yake da farko a Linux. Duba **Settings → Voice** kafin ka yi magana. Idan makirufo a kashe yake, buɗe **Settings → Access**.
 
 ### Yi amfani da harshenka
 
@@ -101,11 +101,11 @@ A bidiyon MuseDesktop ya samo kyamarar Instax Mini 13 mai ruwan hoda a JB Hi-Fi,
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Sauke manhajar | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Zaɓi haɗi | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Kuɗi](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Sauke manhajar | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Zaɓi haɗi | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Kuɗi](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Sai ina da ChatGPT ne?** A’a. Umarni da aka tanada a manhajar suna aiki ba tare da asusu ba. Wasu ayyukan gajimare na iya buƙatar kuɗi.
+**Sai ina da Codex ne?** A’a. Umarni da aka tanada a manhajar suna aiki ba tare da asusu ba. Wasu ayyukan gajimare na iya buƙatar kuɗi.
 
 **Zan iya ba da umarni da murya ba tare da intanet ba?** I. **Keep it on this Mac** / **this PC** — Na sirri kuma kyauta bayan saukewa ɗaya ta 1.9 GB. [Samfuran cikin kwamfuta](#local)
 
@@ -119,7 +119,7 @@ A bidiyon MuseDesktop ya samo kyamarar Instax Mini 13 mai ruwan hoda a JB Hi-Fi,
 
 | **Settings → Your AI** | Zaɓi haɗi |
 | --- | --- |
-| **Use ChatGPT** | Yana amfani da tsarin ChatGPT ɗinka. |
+| **Use Codex** | Yana amfani da tsarin Codex ɗinka. |
 | **Keep it on this Mac** / **this PC** | Na sirri kuma kyauta bayan saukewa ɗaya ta 1.9 GB. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live da MiniCPM Live suna raba makirufo da babban allo ko da ka yi shiru.
 
 ## Saurin amsawa
 
-A gwajin tebur na kwaikwayo an canza bango daga shuɗi zuwa ja a tsakiyar magana. Amsoshi takwas sun ce ja. Matsakaicin haɗi da lokaci daga ƙarshen magana zuwa neman aikin farko su ne 0.83 da 1.31 s na Gemini 4 Live, 3.47 da 1.16 s na Gemini 3.8 Live a OpenRouter. Ba a auna dannawa ba. Gemini Live yana da iyakar [hoto ɗaya a daƙiƙa](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Gwajin [Skydive](https://learn.chatgpt.com/docs/features/skydive) ya auna ganin canji da dannawa.
+A gwajin tebur na kwaikwayo an canza bango daga shuɗi zuwa ja a tsakiyar magana. Amsoshi takwas sun ce ja. Matsakaicin haɗi da lokaci daga ƙarshen magana zuwa neman aikin farko su ne 0.83 da 1.31 s na Gemini 4 Live, 3.47 da 1.16 s na Gemini 3.8 Live a OpenRouter. Ba a auna dannawa ba. Gemini Live yana da iyakar [hoto ɗaya a daƙiƙa](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Gwajin [Skydive](https://developers.openai.com/codex) ya auna ganin canji da dannawa.
 
 A M3 Max mai 48 GB, Whisper da ya riga ya shirya ya aika umarnin gungurawa 369 ms bayan ƙarshen murya, ko 309 ms a maimaitawa. Ba a ɗauki hoto ba. Tsakiyar gwaje-gwajen `label` 20 da sanda a buɗe ita ce 7.7 ms. Teburin ya ƙunshi yunƙuri bakwai ga kowane samfurin, daga hoto a ƙwaƙwalwa zuwa duba alama. MiniCPM ya gano sabon launi sau shida cikin shida a 1.31 s. A wani gwaji Memory Saver ya rage ƙwaƙwalwar da aka fi amfani da ita daga 11.47 zuwa 9.89 GiB.
 
@@ -181,7 +181,7 @@ A M3 Max mai 48 GB, Whisper da ya riga ya shirya ya aika umarnin gungurawa 369 m
 
 ## Kuɗi
 
-MuseDesktop kyauta ne. Umarnin cikin kwamfuta da samfuran gida ba su da kuɗin API. ChatGPT yana cin kaso na Codex. Ƙiyasin USD ya ɗauki umarni 30 na daƙiƙa shida a awa, aiki ɗaya da bibiya a kowane umarni da sabon zama bayan umarni uku. Lokacin raba allo ya bambanta a layukan Gemini Live biyu.
+MuseDesktop kyauta ne. Umarnin cikin kwamfuta da samfuran gida ba su da kuɗin API. Codex yana cin kaso na Codex. Ƙiyasin USD ya ɗauki umarni 30 na daƙiƙa shida a awa, aiki ɗaya da bibiya a kowane umarni da sabon zama bayan umarni uku. Lokacin raba allo ya bambanta a layukan Gemini Live biyu.
 
 | Haɗi | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop kyauta ne. Umarnin cikin kwamfuta da samfuran gida ba su da kuɗin A
 
 ## Magance matsala
 
-Murya tana ciki a Mac da Windows. A can, yawanci ana mayar da maganarka rubutu a kwamfutarka. A hirar kai tsaye, muryarka tana zuwa wurin wannan AI. ChatGPT ma yana jin ka kai tsaye idan **Turn speech into text on this computer** a kashe yake, kamar yadda yake da farko a Linux. Duba **Settings → Voice** kafin ka yi magana. Idan makirufo a kashe yake, buɗe **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Murya tana ciki a Mac da Windows. A can, yawanci ana mayar da maganarka rubutu a kwamfutarka. A hirar kai tsaye, muryarka tana zuwa wurin wannan AI. Codex ma yana jin ka kai tsaye idan **Turn speech into text on this computer** a kashe yake, kamar yadda yake da farko a Linux. Duba **Settings → Voice** kafin ka yi magana. Idan makirufo a kashe yake, buɗe **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

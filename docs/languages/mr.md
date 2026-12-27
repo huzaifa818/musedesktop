@@ -6,7 +6,7 @@
 
 # MuseDesktop — OpenAI Skydive साठी सर्वोत्तम मुक्तस्रोत पर्याय
 
-**MuseDesktop हा macOS, Windows आणि Linux साठी मोफत AI डेस्कटॉप एजंट आहे.** बोलून किंवा लिहून त्याला ॲप उघडायला, वेगवेगळ्या विंडोमध्ये क्लिक करायला आणि टाइप करायला सांगा. Codex द्वारे [ChatGPT](#connections) वापरा किंवा [Gemini Live](#connections) निवडा. इंटरनेटशिवाय काम करण्यासाठी [Ollama](#local) आणि [Whisper](#local) वापरा.
+**MuseDesktop हा macOS, Windows आणि Linux साठी मोफत AI डेस्कटॉप एजंट आहे.** बोलून किंवा लिहून त्याला ॲप उघडायला, वेगवेगळ्या विंडोमध्ये क्लिक करायला आणि टाइप करायला सांगा. Codex द्वारे [Codex](#connections) वापरा किंवा [Gemini Live](#connections) निवडा. इंटरनेटशिवाय काम करण्यासाठी [Ollama](#local) आणि [Whisper](#local) वापरा.
 
 **[डाउनलोड](#download)** · [बोलून खरेदी · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [झटपट सुरुवात](#quick-start) · [MuseDesktop आणि OpenAI Skydive यांची तुलना](#compare)
 
@@ -38,7 +38,7 @@ Mac आणि Windows डाउनलोडवर डिजिटल स्व�
 
 ## बोलून खरेदी
 
-मी MuseDesktop ला JB Hi-Fi वर गुलाबी Instax Mini 13 शोधायला, परीक्षणे उघडायला आणि कॅमेरा कार्टमध्ये ठेवायला सांगितले. खरेदी करण्यापूर्वी काम थांबले. उपशीर्षकांसह व्हिडिओ 33 सेकंदांचा आहे. Linux वर ChatGPT आणि GPT-6.3 Astra **Fast** वापरून प्रत्यक्ष कामाला 73 सेकंद लागले. व्हिडिओत मी प्रतीक्षा कमी केली आणि कृत्रिम आवाज व संगीत जोडले. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+मी MuseDesktop ला JB Hi-Fi वर गुलाबी Instax Mini 13 शोधायला, परीक्षणे उघडायला आणि कॅमेरा कार्टमध्ये ठेवायला सांगितले. खरेदी करण्यापूर्वी काम थांबले. उपशीर्षकांसह व्हिडिओ 33 सेकंदांचा आहे. Linux वर Codex आणि GPT-6.3 Astra **Fast** वापरून प्रत्यक्ष कामाला 73 सेकंद लागले. व्हिडिओत मी प्रतीक्षा कमी केली आणि कृत्रिम आवाज व संगीत जोडले. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![बोलून खरेदी](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -56,7 +56,7 @@ Mac आणि Windows डाउनलोडवर डिजिटल स्व�
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mac आणि Windows वर आवाज समाविष्ट आहे. तिथे तुमचे बोलणे मुळात तुमच्या संगणकावरच मजकुरात बदलते. थेट संभाषणात तुमचा आवाज त्या AI कडे जातो. **Turn speech into text on this computer** बंद असल्यास ChatGPT देखील तुम्हाला थेट ऐकते. Linux वर सुरुवातीला ते बंद असते. बोलण्याआधी **Settings → Voice** पाहा. मायक्रोफोन बंद असल्यास **Settings → Access** उघडा.
+Mac आणि Windows वर आवाज समाविष्ट आहे. तिथे तुमचे बोलणे मुळात तुमच्या संगणकावरच मजकुरात बदलते. थेट संभाषणात तुमचा आवाज त्या AI कडे जातो. **Turn speech into text on this computer** बंद असल्यास Codex देखील तुम्हाला थेट ऐकते. Linux वर सुरुवातीला ते बंद असते. बोलण्याआधी **Settings → Voice** पाहा. मायक्रोफोन बंद असल्यास **Settings → Access** उघडा.
 
 > [!IMPORTANT]
 > बार किंवा ट्रेमधील **Stop** सत्र थांबवते. ग्लोबल शॉर्टकट चालत असल्यास <kbd>Esc</kbd> काम थांबवते, एका सेकंदात पुन्हा दाबल्यास बार लपतो. Hyprland मध्ये `musedesktop --stop` साठी <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> जोडता येतो. **Gemini Live आणि MiniCPM Live शांततेतही माइक आणि मुख्य स्क्रीन शेअर करतात.** MiniCPM याच संगणकावर प्रक्रिया करते. **Start listening when MuseDesktop opens** चालू असल्यास उघडताच शेअरिंग सुरू होते. खासगी विंडो बंद करा व कृती पाहत राहा. झालेली कृती **Stop** ने मागे जात नाही.
@@ -85,11 +85,11 @@ Mac आणि Windows वर आवाज समाविष्ट आहे. �
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| डाउनलोड | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| कनेक्शन आणि मॉडेल | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [खर्च](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| डाउनलोड | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| कनेक्शन आणि मॉडेल | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [खर्च](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**ChatGPT आवश्यक आहे का?** नाही. अंगभूत कमांडसाठी खाते लागत नाही. क्लाउड सेवांसाठी वेगळे शुल्क लागू शकते.
+**Codex आवश्यक आहे का?** नाही. अंगभूत कमांडसाठी खाते लागत नाही. क्लाउड सेवांसाठी वेगळे शुल्क लागू शकते.
 
 **इंटरनेटशिवाय आवाजाने नियंत्रण करता येते का?** होय. **Keep it on this Mac** / **this PC** — एकदा 1.9 GB डाउनलोड केल्यावर खाजगी आणि मोफत. [आपल्या संगणकावर चालवा](#local)
 
@@ -103,7 +103,7 @@ Mac आणि Windows वर आवाज समाविष्ट आहे. �
 
 | **Settings → Your AI** | कनेक्शन आणि मॉडेल |
 | --- | --- |
-| **Use ChatGPT** | तुमचा ChatGPT प्लॅन वापरते. |
+| **Use Codex** | तुमचा Codex प्लॅन वापरते. |
 | **Keep it on this Mac** / **this PC** | एकदा 1.9 GB डाउनलोड केल्यावर खाजगी आणि मोफत. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -159,13 +159,13 @@ Skydive कृती चालू असतानाही पाहते आ�
 
 MiniCPM Live ने तयार मॉडेलच्या सहाही चाचण्यांत नवा रंग ओळखला. मजकूर उत्तराचा मध्यक 1.31 सेकंद होता. वेगळ्या चाचणीत **Memory Saver** मुळे मोजलेली कमाल मेमरी 11.47 वरून 9.89 GiB झाली.
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## खर्च
 
-MuseDesktop मोफत आहे. अंगभूत आज्ञा आणि स्थानिक मॉडेलना API शुल्क नाही. ChatGPT मध्ये Codex कोटा वापरला जातो. USD अंदाज ताशी 6 सेकंदांच्या 30 आज्ञा, प्रत्येकाला एक कृती व पुढचे उत्तर आणि तीन आज्ञांमागे नवे सत्र यावर आहेत. Gemini Live मध्ये आज्ञा तेवढ्याच, शेअरिंगचा वेळ वेगळा आहे.
+MuseDesktop मोफत आहे. अंगभूत आज्ञा आणि स्थानिक मॉडेलना API शुल्क नाही. Codex मध्ये Codex कोटा वापरला जातो. USD अंदाज ताशी 6 सेकंदांच्या 30 आज्ञा, प्रत्येकाला एक कृती व पुढचे उत्तर आणि तीन आज्ञांमागे नवे सत्र यावर आहेत. Gemini Live मध्ये आज्ञा तेवढ्याच, शेअरिंगचा वेळ वेगळा आहे.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ MuseDesktop मोफत आहे. अंगभूत आज्ञा आणि
 
 ## अडचणी सोडवा
 
-Mac आणि Windows वर आवाज समाविष्ट आहे. तिथे तुमचे बोलणे मुळात तुमच्या संगणकावरच मजकुरात बदलते. थेट संभाषणात तुमचा आवाज त्या AI कडे जातो. **Turn speech into text on this computer** बंद असल्यास ChatGPT देखील तुम्हाला थेट ऐकते. Linux वर सुरुवातीला ते बंद असते. बोलण्याआधी **Settings → Voice** पाहा. मायक्रोफोन बंद असल्यास **Settings → Access** उघडा. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mac आणि Windows वर आवाज समाविष्ट आहे. तिथे तुमचे बोलणे मुळात तुमच्या संगणकावरच मजकुरात बदलते. थेट संभाषणात तुमचा आवाज त्या AI कडे जातो. **Turn speech into text on this computer** बंद असल्यास Codex देखील तुम्हाला थेट ऐकते. Linux वर सुरुवातीला ते बंद असते. बोलण्याआधी **Settings → Voice** पाहा. मायक्रोफोन बंद असल्यास **Settings → Access** उघडा. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

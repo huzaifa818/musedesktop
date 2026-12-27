@@ -52,13 +52,13 @@ Four ways in. All of them end with a model already chosen. People can press back
 | --- | --- | --- |
 | Arrives | One large choice and three smaller ones | `ai`, `win-ai` |
 
-**ChatGPT**
+**Codex**
 
 | Person | MuseDesktop | Screen |
 | --- | --- | --- |
-| Chooses it | Installs OpenAI’s connector, then opens the browser | `chatgpt` |
-| Approves in the browser | Comes back to the front, picks the best model on their plan and waits | `chatgpt-done` |
-| Presses **Use ChatGPT** | Connects the chosen model and continues setup or returns to Settings | `chatgpt-done` |
+| Chooses it | Installs OpenAI’s connector, then opens the browser | `codex` |
+| Approves in the browser | Comes back to the front, picks the best model on their plan and waits | `codex-done` |
+| Presses **Use Codex** | Connects the chosen model and continues setup or returns to Settings | `codex-done` |
 | Closes the browser tab or presses Cancel | Says nothing changed. **Try again** or **Choose another way** | `off-signin` |
 
 **On this computer**
@@ -243,9 +243,9 @@ Settings opens inside the bar, one page at a time. The × on every page closes i
 | Page | Contains | Screen |
 | --- | --- | --- |
 | Settings | Eight rows, each with its current value | `settings`, `win-settings` |
-| Your AI | The account, the model, speed on ChatGPT plans, live conversation where it exists. On a local server, **More models** lists and searches without loading any model. Switching checks only the new choice and keeps the previous model on failure | `settings-ai`, `settings-ai-google` |
+| Your AI | The account, the model, speed on Codex plans, live conversation where it exists. On a local server, **More models** lists and searches without loading any model. Switching checks only the new choice and keeps the previous model on failure | `settings-ai`, `settings-ai-google` |
 | Switch AI | Offers the four setup options. If an OpenRouter environment key is available, choosing its row checks the key before switching. The old AI stays connected until the new one works | `settings-switch` |
-| Voice | On or off, language, listen when opened. With ChatGPT, whether speech becomes text on this computer. With any other AI, one line says who hears you | `settings-voice`, `settings-voice-chatgpt`, `settings-voice-google` |
+| Voice | On or off, language, listen when opened. With Codex, whether speech becomes text on this computer. With any other AI, one line says who hears you | `settings-voice`, `settings-voice-codex`, `settings-voice-google` |
 | Language | Automatic, recent ones, search | `settings-language` |
 | Ask before | Only when it matters, every click and keystroke, never | `settings-ask`, `settings-ask-never` |
 | Access | Check my computer runs local checks without sending input. Back returns to permissions. Closing before the test starts skips it. A failed check has help and Check again | `settings-access`, `settings-checks`, `settings-checks-off` |
@@ -266,8 +266,8 @@ Each of these says what happened, what still works and the next step. None of th
 | No internet | Quick commands work. **Try again** | `off-offline` |
 | The service refused the key | **Paste a new key** | `off-key` |
 | The plan’s limit was reached | **Use another AI** | `off-limit` |
-| ChatGPT signed them out | **Sign in** | `off-signed-out` |
-| Their own Codex is too old for ChatGPT’s models | **Add it** gets MuseDesktop’s own copy and keeps theirs | `off-old-connector` |
+| Codex signed them out | **Sign in** | `off-signed-out` |
+| Their own Codex is too old for Codex’s models | **Add it** gets MuseDesktop’s own copy and keeps theirs | `off-old-connector` |
 | Their server stopped answering | **Try again** or **Use another AI** | `off-server` |
 | The AI sent something MuseDesktop can’t use | **Try again** or **Use another AI** | `off-answer` |
 | MuseDesktop couldn’t confirm an action | Gives help for the last step. **Look again** checks a model result without sending input. Local commands only offer dismissal | `off-unsure` |

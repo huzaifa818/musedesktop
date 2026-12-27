@@ -6,7 +6,7 @@
 
 # MuseDesktop — Labākā atvērtā pirmkoda alternatīva OpenAI Skydive
 
-**MuseDesktop ir bezmaksas mākslīgā intelekta palīgs macOS, Windows un Linux datoriem.** Ar balsi vai tekstu lūdziet atvērt lietotnes, noklikšķināt uz pogām vai ievadīt tekstu dažādos logos. Izmantojiet [ChatGPT](#models) ar Codex starpniecību vai izvēlieties [Gemini Live](#models). Bezsaistē izmantojiet [Ollama](#local) un [Whisper](#local).
+**MuseDesktop ir bezmaksas mākslīgā intelekta palīgs macOS, Windows un Linux datoriem.** Ar balsi vai tekstu lūdziet atvērt lietotnes, noklikšķināt uz pogām vai ievadīt tekstu dažādos logos. Izmantojiet [Codex](#models) ar Codex starpniecību vai izvēlieties [Gemini Live](#models). Bezsaistē izmantojiet [Ollama](#local) un [Whisper](#local).
 
 **[Lejupielāde](#install)** · [Iepirkšanās ar balss komandām · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Pirmie soļi](#start) · [MuseDesktop un OpenAI Skydive salīdzinājums](#compare)
 
@@ -38,7 +38,7 @@ Atjauninājumus meklējiet ikonu joslā vai sadaļā **Settings → More → Upd
 
 ## Iepirkšanās ar balss komandām
 
-Demonstrācijā MuseDesktop atrod rozā Instax Mini 13 veikalā JB Hi-Fi, atver atsauksmi un pēc lūguma ieliek kameru grozā. Ieraksts veikts Linux vidē, izmantojot ChatGPT un GPT-6.3 Astra režīmā Fast. Darbības aizņēma 73 sekundes. 33 sekunžu klipā izgrieztas pauzes un pievienots sintezēts balss komentārs un mūzika.
+Demonstrācijā MuseDesktop atrod rozā Instax Mini 13 veikalā JB Hi-Fi, atver atsauksmi un pēc lūguma ieliek kameru grozā. Ieraksts veikts Linux vidē, izmantojot Codex un GPT-6.3 Astra režīmā Fast. Darbības aizņēma 73 sekundes. 33 sekunžu klipā izgrieztas pauzes un pievienots sintezēts balss komentārs un mūzika.
 
 [![Skatīties ar subtitriem](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -58,7 +58,7 @@ Demonstrācijā MuseDesktop atrod rozā Instax Mini 13 veikalā JB Hi-Fi, atver 
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Balss ir iekļauta Mac un Windows versijās. Tur runa pēc noklusējuma tiek pārvērsta tekstā jūsu datorā. Tiešajā sarunā jūsu balss nonāk pie attiecīgā MI. Arī ChatGPT dzird jūs tieši, ja **Turn speech into text on this computer** ir izslēgts, kā tas sākumā ir Linux. Pirms runājat, apskatiet **Settings → Voice**. Ja mikrofons ir izslēgts, atveriet **Settings → Access**.
+Balss ir iekļauta Mac un Windows versijās. Tur runa pēc noklusējuma tiek pārvērsta tekstā jūsu datorā. Tiešajā sarunā jūsu balss nonāk pie attiecīgā MI. Arī Codex dzird jūs tieši, ja **Turn speech into text on this computer** ir izslēgts, kā tas sākumā ir Linux. Pirms runājat, apskatiet **Settings → Voice**. Ja mikrofons ir izslēgts, atveriet **Settings → Access**.
 
 > [!IMPORTANT]
 > Poga **Stop** beidz sesiju. Ja darbojas globālie īsinājumtaustiņi, divreiz nospiežot <kbd>Esc</kbd> vienas sekundes laikā, paslēpsiet arī joslu.
@@ -103,11 +103,11 @@ Izmēģiniet arī šīs komandas angļu valodā. [`open downloads` · `next tab`
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Lejupielāde | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Savienojumi un modeļi | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Izmaksas](#cost) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Lejupielāde | [macOS · Windows · Linux](#install) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Savienojumi un modeļi | [Codex · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Izmaksas](#cost) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Vai vajadzīgs ChatGPT?** Nē. Iebūvētās komandas darbojas bez konta. Par mākoņpakalpojumiem var būt jāmaksā atsevišķi.
+**Vai vajadzīgs Codex?** Nē. Iebūvētās komandas darbojas bez konta. Par mākoņpakalpojumiem var būt jāmaksā atsevišķi.
 
 **Vai balss vadība darbojas bez interneta?** Jā. **Keep it on this Mac** / **this PC** — Privāti un bez maksas pēc vienas 1.9 GB lejupielādes. [Darbs bezsaistē](#local)
 
@@ -121,7 +121,7 @@ Izmēģiniet arī šīs komandas angļu valodā. [`open downloads` · `next tab`
 
 | **Settings → Your AI** | Savienojumi un modeļi |
 | --- | --- |
-| **Use ChatGPT** | Izmanto jūsu ChatGPT plānu. |
+| **Use Codex** | Izmanto jūsu Codex plānu. |
 | **Keep it on this Mac** / **this PC** | Privāti un bez maksas pēc vienas 1.9 GB lejupielādes. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -166,7 +166,7 @@ Sintētiskas balss komandas laikā nomainīju zilo fonu pret sarkanu. Visos asto
 | Gemini 4 Live · Google AI Studio | 0.83 s | **1.31 s** |
 | Gemini 3.8 Live · OpenRouter | 3.47 s | **1.16 s** |
 
-[OpenAI Skydive](https://learn.chatgpt.com/docs/features/skydive) · Neatradu publisku OpenAI API visai šai sesijai. Gemini Live darbību laikā saņem skaņu un ne vairāk par vienu kadru sekundē. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
+[OpenAI Skydive](https://developers.openai.com/codex) · Neatradu publisku OpenAI API visai šai sesijai. Gemini Live darbību laikā saņem skaņu un ne vairāk par vienu kadru sekundē. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
 
 M3 Max datorā ar 48 GB atmiņas un ielādētu Whisper no komandas “Scroll down” beigām līdz ritināšanas pieprasījumam pagāja 369 ms, otrajā reizē 309 ms. Ekrānuzņēmums nebija vajadzīgs. Septiņu vadīklu testā mērīju laiku no attēla atmiņā līdz atzīmes pārbaudei, ieskaitot kļūdas.
 

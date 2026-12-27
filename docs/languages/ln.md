@@ -6,7 +6,7 @@
 
 # MuseDesktop — Programɛ ya malamu koleka oyo ekoki kozwa esika ya OpenAI Skydive mpe oyo code na yango ezali polele
 
-**MuseDesktop ezali mosungi ya AI ya ofele mpo na macOS, Windows mpe Linux.** Na mongongo to na makomi, sɛngá yango efungola baprogramɛ, efinya babutɔ to ekoma na maninisa ndenge na ndenge. Salelá [ChatGPT](#connections) na nzela ya Codex to poná [Gemini Live](#connections). Soki ozali na internet te, salelá [Ollama](#local) mpe [Whisper](#local).
+**MuseDesktop ezali mosungi ya AI ya ofele mpo na macOS, Windows mpe Linux.** Na mongongo to na makomi, sɛngá yango efungola baprogramɛ, efinya babutɔ to ekoma na maninisa ndenge na ndenge. Salelá [Codex](#connections) na nzela ya Codex to poná [Gemini Live](#connections). Soki ozali na internet te, salelá [Ollama](#local) mpe [Whisper](#local).
 
 **[Kozwa MuseDesktop](#download)** · [Kosomba na mongongo · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Kobanda kosalela](#quick-start) · [Bokeseni kati na MuseDesktop mpe OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Luka mbongwana na tray to na **Settings → More → Updates**. MuseDesktop ezwa
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mongongo ezali na kati na Mac mpe Windows. Kuna, maloba na yo ekomaka makomi na ordinatere na yo moko soki obongoli eloko te. Na lisolo ya mbala moko, mongongo na yo ekendaka epai ya AI wana. ChatGPT mpe eyokaka yo mbala moko soki **Turn speech into text on this computer** ekangami, ndenge ezalaka na ebandeli na Linux. Tala **Settings → Voice** liboso ya koloba. Soki mikro ekangami, fungola **Settings → Access**.
+Mongongo ezali na kati na Mac mpe Windows. Kuna, maloba na yo ekomaka makomi na ordinatere na yo moko soki obongoli eloko te. Na lisolo ya mbala moko, mongongo na yo ekendaka epai ya AI wana. Codex mpe eyokaka yo mbala moko soki **Turn speech into text on this computer** ekangami, ndenge ezalaka na ebandeli na Linux. Tala **Settings → Voice** liboso ya koloba. Soki mikro ekangami, fungola **Settings → Access**.
 
 ### Salelá monɔkɔ na yo
 
@@ -101,11 +101,11 @@ Na video MuseDesktop ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungol
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Kozwa MuseDesktop | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Poná boyokani | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Ntalo](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Kozwa MuseDesktop | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Poná boyokani | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Ntalo](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Nasengeli kozala na ChatGPT?** Te. Mitindo oyo ezali na kati ya programɛ esalaka ata soki ozali na konti te. Bakoki kosɛnga mbongo mpo na misala ya cloud.
+**Nasengeli kozala na Codex?** Te. Mitindo oyo ezali na kati ya programɛ esalaka ata soki ozali na konti te. Bakoki kosɛnga mbongo mpo na misala ya cloud.
 
 **Nakoki kopesa mitindo na mongongo soki internet ezali te?** Ɛɛ. **Keep it on this Mac** / **this PC** — Ya sekele mpe ofele nsima ya kozwa 1.9 GB mbala moko. [Bamodelɛ ya ordinatɛrɛ](#local)
 
@@ -119,7 +119,7 @@ Na video MuseDesktop ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungol
 
 | **Settings → Your AI** | Poná boyokani |
 | --- | --- |
-| **Use ChatGPT** | Esalelaka plan na yo ya ChatGPT. |
+| **Use Codex** | Esalelaka plan na yo ya Codex. |
 | **Keep it on this Mac** / **this PC** | Ya sekele mpe ofele nsima ya kozwa 1.9 GB mbala moko. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live mpe MiniCPM Live ekabolaka mikrofɔne mpe ekran ya liboso ata ozali 
 
 ## Noki ya eyano
 
-Na komeka, langi ya nsima ebongwanaki uta na bule kino motane na katikati ya maloba. Biyano mwambe nyonso elobaki motane. Ntango ya kokangisa mpe uta nsuka ya maloba kino lisɛngi ya liboso ezalaki 0.83 mpe 1.31 s na Gemini 4 Live, 3.47 mpe 1.16 s na Gemini 3.8 Live ya OpenRouter. Kofina etángami te. Gemini ekoki kotinda [elilingi moko na segɔnde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Komeka ya [Skydive](https://learn.chatgpt.com/docs/features/skydive) emekaka komona mbongwana mpe kofina.
+Na komeka, langi ya nsima ebongwanaki uta na bule kino motane na katikati ya maloba. Biyano mwambe nyonso elobaki motane. Ntango ya kokangisa mpe uta nsuka ya maloba kino lisɛngi ya liboso ezalaki 0.83 mpe 1.31 s na Gemini 4 Live, 3.47 mpe 1.16 s na Gemini 3.8 Live ya OpenRouter. Kofina etángami te. Gemini ekoki kotinda [elilingi moko na segɔnde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Komeka ya [Skydive](https://developers.openai.com/codex) emekaka komona mbongwana mpe kofina.
 
 Na M3 Max ya 48 GB, Whisper oyo ebongaki esɛngaki kotambwisa lokasa nsima ya 369 ms uta na mongongo ya nsuka mpe 309 ms na mbala mosusu. Elilingi esengamaki te. `label` ezwaki 7.7 ms na katikati ya bomeki 20. Tableau etángi bomeki nsambo na modelɛ, uta na elilingi na mémoire kino na botali elembo. MiniCPM eyebaki langi ya sika mbala motoba na motoba na 1.31 s. Na komeka mosusu Memory Saver ekitisaki mémoire ya likoló uta 11.47 kino 9.89 GiB.
 
@@ -181,7 +181,7 @@ Na M3 Max ya 48 GB, Whisper oyo ebongaki esɛngaki kotambwisa lokasa nsima ya 36
 
 ## Ntalo
 
-MuseDesktop ezali ofele. Mitindo mpe bamodelɛ na ordinatɛrɛ efutaka API te. ChatGPT esalelaka ndelo ya Codex. Motángo ya USD ekanisi mitindo 30 ya segɔnde motoba na ngonga, mosala moko mpe bolandi na etinda moko, mpe eteni ya sika na mitindo misato. Milɔngɔ ya Gemini Live ekeseni na ntango ya kokabola.
+MuseDesktop ezali ofele. Mitindo mpe bamodelɛ na ordinatɛrɛ efutaka API te. Codex esalelaka ndelo ya Codex. Motángo ya USD ekanisi mitindo 30 ya segɔnde motoba na ngonga, mosala moko mpe bolandi na etinda moko, mpe eteni ya sika na mitindo misato. Milɔngɔ ya Gemini Live ekeseni na ntango ya kokabola.
 
 | Boyokani | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop ezali ofele. Mitindo mpe bamodelɛ na ordinatɛrɛ efutaka API te. C
 
 ## Kosilisa mikakatano
 
-Mongongo ezali na kati na Mac mpe Windows. Kuna, maloba na yo ekomaka makomi na ordinatere na yo moko soki obongoli eloko te. Na lisolo ya mbala moko, mongongo na yo ekendaka epai ya AI wana. ChatGPT mpe eyokaka yo mbala moko soki **Turn speech into text on this computer** ekangami, ndenge ezalaka na ebandeli na Linux. Tala **Settings → Voice** liboso ya koloba. Soki mikro ekangami, fungola **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mongongo ezali na kati na Mac mpe Windows. Kuna, maloba na yo ekomaka makomi na ordinatere na yo moko soki obongoli eloko te. Na lisolo ya mbala moko, mongongo na yo ekendaka epai ya AI wana. Codex mpe eyokaka yo mbala moko soki **Turn speech into text on this computer** ekangami, ndenge ezalaka na ebandeli na Linux. Tala **Settings → Voice** liboso ya koloba. Soki mikro ekangami, fungola **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

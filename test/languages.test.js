@@ -36,7 +36,7 @@ test("only supported language IDs reach prompts and saved preferences", () => {
     assert.equal(languageInstructions(id), languageInstructions());
   }
   const form = {
-    provider: "chatgpt",
+    provider: "codex",
     model: "test",
     language: "zh-Hant",
     preferences: "Keep it short.",

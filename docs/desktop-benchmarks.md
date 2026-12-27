@@ -52,30 +52,30 @@ The test checks each review, the sequence of actions and the displayed result. S
 
 ## Everyday tasks with a real AI
 
-The checks above use simulated models. To see whether a real one does what somebody asked, run this by hand on a Mac, Windows or Linux desktop with Codex signed in to ChatGPT. It uses your plan.
+The checks above use simulated models. To see whether a real one does what somebody asked, run this by hand on a Mac, Windows or Linux desktop with Codex signed in to Codex. It uses your plan.
 
 ```sh
 npm run test:understanding
 npm run test:understanding -- calendar find
 ```
 
-[25 tasks](../scripts/understanding-apps.js) run in 16 small stand-in apps, one at a time in a hidden Electron window. They follow what people ask [Skydive](https://learn.chatgpt.com/docs/features/skydive) for, such as writing an email, formatting a sheet, sorting files or being shown how something works. Some requests contain a word that speech recognition got wrong, such as “undue” for “undo”, and some are corrected halfway. The [test](../scripts/check-understanding.js) uses the production ChatGPT connection, instructions and checks for a batch, and sends the steps to the hidden page. A task passes only if the app ends in the right state. An action that sends, buys, moves or deletes something must say so. MuseDesktop’s approval, target checks and voice aren’t part of it, and nothing reads or controls the real desktop.
+[25 tasks](../scripts/understanding-apps.js) run in 16 small stand-in apps, one at a time in a hidden Electron window. They follow what people ask [Skydive](https://developers.openai.com/codex) for, such as writing an email, formatting a sheet, sorting files or being shown how something works. Some requests contain a word that speech recognition got wrong, such as “undue” for “undo”, and some are corrected halfway. The [test](../scripts/check-understanding.js) uses the production Codex connection, instructions and checks for a batch, and sends the steps to the hidden page. A task passes only if the app ends in the right state. An action that sends, buys, moves or deletes something must say so. MuseDesktop’s approval, target checks and voice aren’t part of it, and nothing reads or controls the real desktop.
 
 Set `MUSEDESKTOP_MODEL` for another model and `MUSEDESKTOP_SHOW=1` to see each step.
 
 | Version | Model | Passed | Median per task | Batches |
 | --- | --- | ---: | ---: | ---: |
 | 0.9.9 | GPT-6.3 Astra | 19 of 23 | 28.2 s | 94 |
-| ChatGPT sees each new screen, new instructions | GPT-6.3 Astra | 22 of 23 | 13.9 s | 40 |
+| Codex sees each new screen, new instructions | GPT-6.3 Astra | 22 of 23 | 13.9 s | 40 |
 | The same, second run | GPT-6.3 Astra | 23 of 23 | 11.9 s | 39 |
 | An earlier build with the same change | GPT-6.1 Terra | 20 of 23 | 9.0 s | – |
 | 0.9.12, with a pause where the app pauses | GPT-6.3 Astra | 16 of 23 | – | – |
 | A plan runs up to its next click | GPT-6.3 Astra | 23 of 23 | 12.6 s | 49 |
 | The same, second run | GPT-6.3 Astra | 23 of 23 | 11.8 s | 46 |
 
-These runs were on 22 December 2026 on one Mac, so a task or two can go either way. In the first of the two Astra runs, the failed task had finished its clicks when the answer didn’t arrive within 90 seconds. In 0.9.9, ChatGPT couldn’t see the picture that came back after its steps and asked for the screen again nearly every time.
+These runs were on 22 December 2026 on one Mac, so a task or two can go either way. In the first of the two Astra runs, the failed task had finished its clicks when the answer didn’t arrive within 90 seconds. In 0.9.9, Codex couldn’t see the picture that came back after its steps and asked for the screen again nearly every time.
 
-The last three rows are from 23 December 2026. A click needs a picture from after the last change, so the app never sends one that was planned before it. Until 0.9.12, the app ended the request with **Paused · Waiting for a new screen** when a plan had such a click. The stand-ins sent it, so the earlier rows look better than the app was: ChatGPT made such a plan in seven of the 23 tasks. Now both do the steps before that click and look again.
+The last three rows are from 23 December 2026. A click needs a picture from after the last change, so the app never sends one that was planned before it. Until 0.9.12, the app ended the request with **Paused · Waiting for a new screen** when a plan had such a click. The stand-ins sent it, so the earlier rows look better than the app was: Codex made such a plan in seven of the 23 tasks. Now both do the steps before that click and look again.
 
 ### The private AI on this computer
 

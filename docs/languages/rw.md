@@ -6,7 +6,7 @@
 
 # MuseDesktop — Porogaramu ifite kode ifunguye irusha izindi gusimbura OpenAI Skydive
 
-**MuseDesktop ni umufasha wa AI w’ubuntu kuri macOS, Windows na Linux.** Ukoresheje ijwi cyangwa inyandiko, musabe gufungura porogaramu, gukanda kuri buto no kwandika mu madirishya atandukanye. Koresha [ChatGPT](#connections) unyuze kuri Codex cyangwa uhitemo [Gemini Live](#connections). Ukoresheje [Ollama](#local) na [Whisper](#local) ushobora gukora udafite interineti.
+**MuseDesktop ni umufasha wa AI w’ubuntu kuri macOS, Windows na Linux.** Ukoresheje ijwi cyangwa inyandiko, musabe gufungura porogaramu, gukanda kuri buto no kwandika mu madirishya atandukanye. Koresha [Codex](#connections) unyuze kuri Codex cyangwa uhitemo [Gemini Live](#connections). Ukoresheje [Ollama](#local) na [Whisper](#local) ushobora gukora udafite interineti.
 
 **[Kumanura](#download)** · [Kugura ukoresheje ijwi · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Gutangiza](#quick-start) · [Itandukaniro rya MuseDesktop na OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Shakira amavugurura muri tray cyangwa muri **Settings → More → Updates**. Mu
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Ijwi ririmo kuri Mac na Windows. Aho, ibyo uvuga bisanzwe bihinduka inyandiko kuri mudasobwa yawe. Mu kiganiro cy’ako kanya, ijwi ryawe rijya kuri iyo AI. ChatGPT na yo irakumva mu buryo butaziguye iyo **Turn speech into text on this computer** izimije, nk’uko biba bimeze mu ntangiriro kuri Linux. Reba **Settings → Voice** mbere yo kuvuga. Niba mikoro izimije, fungura **Settings → Access**.
+Ijwi ririmo kuri Mac na Windows. Aho, ibyo uvuga bisanzwe bihinduka inyandiko kuri mudasobwa yawe. Mu kiganiro cy’ako kanya, ijwi ryawe rijya kuri iyo AI. Codex na yo irakumva mu buryo butaziguye iyo **Turn speech into text on this computer** izimije, nk’uko biba bimeze mu ntangiriro kuri Linux. Reba **Settings → Voice** mbere yo kuvuga. Niba mikoro izimije, fungura **Settings → Access**.
 
 ### Koresha ururimi rwawe
 
@@ -101,11 +101,11 @@ Muri videwo MuseDesktop yabonye Instax Mini 13 y’iroza kuri JB Hi-Fi, ifungura
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Kumanura | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Guhitamo ihuriro | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Ibiciro](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Kumanura | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Guhitamo ihuriro | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Ibiciro](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Nkeneye ChatGPT?** Oya. Amabwiriza asanzwe muri porogaramu akora nta konti. Serivisi zo kuri interineti zishobora kwishyuza amafaranga y’inyongera.
+**Nkeneye Codex?** Oya. Amabwiriza asanzwe muri porogaramu akora nta konti. Serivisi zo kuri interineti zishobora kwishyuza amafaranga y’inyongera.
 
 **Nshobora gukoresha ijwi nta interineti?** Yego. **Keep it on this Mac** / **this PC** — Ni ibanga kandi ni ubuntu nyuma yo gukurura 1.9 GB inshuro imwe. [Moderi zikora kuri mudasobwa](#local)
 
@@ -119,7 +119,7 @@ Muri videwo MuseDesktop yabonye Instax Mini 13 y’iroza kuri JB Hi-Fi, ifungura
 
 | **Settings → Your AI** | Guhitamo ihuriro |
 | --- | --- |
-| **Use ChatGPT** | Ikoresha ifatabuguzi ryawe rya ChatGPT. |
+| **Use Codex** | Ikoresha ifatabuguzi ryawe rya Codex. |
 | **Keep it on this Mac** / **this PC** | Ni ibanga kandi ni ubuntu nyuma yo gukurura 1.9 GB inshuro imwe. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live na MiniCPM Live bisangira mikoro na ekara nkuru n’iyo ucecetse. Mi
 
 ## Umuvuduko w’igisubizo
 
-Mu igerageza, inyuma yahindutse iva ku bururu iba umutuku mu gihe cy’ijwi. Ibisubizo umunani byose byavuze umutuku. Igihe cyo guhuza n’icyo kuva ijwi rirangiye kugeza ku cyifuzo cya mbere byari 0.83 na 1.31 s kuri Gemini 4 Live, 3.47 na 1.16 s kuri Gemini 3.8 Live ya OpenRouter. Gukanda ntibyabazwe. Gemini yohereza [ifoto imwe mu isegonda](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Igerageza rya [Skydive](https://learn.chatgpt.com/docs/features/skydive) ribara kubona impinduka no gukanda.
+Mu igerageza, inyuma yahindutse iva ku bururu iba umutuku mu gihe cy’ijwi. Ibisubizo umunani byose byavuze umutuku. Igihe cyo guhuza n’icyo kuva ijwi rirangiye kugeza ku cyifuzo cya mbere byari 0.83 na 1.31 s kuri Gemini 4 Live, 3.47 na 1.16 s kuri Gemini 3.8 Live ya OpenRouter. Gukanda ntibyabazwe. Gemini yohereza [ifoto imwe mu isegonda](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Igerageza rya [Skydive](https://developers.openai.com/codex) ribara kubona impinduka no gukanda.
 
 Kuri M3 Max ya 48 GB, Whisper yiteguye yasabye kumanura ekara nyuma ya 369 ms uhereye ku jwi rya nyuma, na 309 ms isubiwemo. Ifoto ntiyakenewe. `label` yagize hagati ya 7.7 ms mu magerageza 20 umurongo ufunguye. Imbonerahamwe irimo igerageza ririndwi kuri moderi, kuva ku ifoto mu bubiko bw’igihe gito kugeza kugenzura ikimenyetso. MiniCPM yatahuye ibara rishya inshuro esheshatu kuri esheshatu muri 1.31 s. Mu kindi igerageza Memory Saver yagabanyije ububiko bwakoreshejwe cyane kuva kuri 11.47 kugera kuri 9.89 GiB.
 
@@ -181,7 +181,7 @@ Kuri M3 Max ya 48 GB, Whisper yiteguye yasabye kumanura ekara nyuma ya 369 ms uh
 
 ## Ibiciro
 
-MuseDesktop ni ubuntu. Amabwiriza na moderi bya mudasobwa nta kiguzi cya API. ChatGPT ikoresha umugabane wa Codex. Ikigereranyo cya USD gikoresha amabwiriza 30 y’amasegonda atandatu mu isaha, igikorwa no gukurikirana kuri buri bwiriza, n’isomo rishya nyuma y’amabwiriza atatu. Imirongo ya Gemini Live itandukaniye ku gihe cyo gusangira.
+MuseDesktop ni ubuntu. Amabwiriza na moderi bya mudasobwa nta kiguzi cya API. Codex ikoresha umugabane wa Codex. Ikigereranyo cya USD gikoresha amabwiriza 30 y’amasegonda atandatu mu isaha, igikorwa no gukurikirana kuri buri bwiriza, n’isomo rishya nyuma y’amabwiriza atatu. Imirongo ya Gemini Live itandukaniye ku gihe cyo gusangira.
 
 | Ihuriro | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop ni ubuntu. Amabwiriza na moderi bya mudasobwa nta kiguzi cya API. Ch
 
 ## Gukemura ibibazo
 
-Ijwi ririmo kuri Mac na Windows. Aho, ibyo uvuga bisanzwe bihinduka inyandiko kuri mudasobwa yawe. Mu kiganiro cy’ako kanya, ijwi ryawe rijya kuri iyo AI. ChatGPT na yo irakumva mu buryo butaziguye iyo **Turn speech into text on this computer** izimije, nk’uko biba bimeze mu ntangiriro kuri Linux. Reba **Settings → Voice** mbere yo kuvuga. Niba mikoro izimije, fungura **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Ijwi ririmo kuri Mac na Windows. Aho, ibyo uvuga bisanzwe bihinduka inyandiko kuri mudasobwa yawe. Mu kiganiro cy’ako kanya, ijwi ryawe rijya kuri iyo AI. Codex na yo irakumva mu buryo butaziguye iyo **Turn speech into text on this computer** izimije, nk’uko biba bimeze mu ntangiriro kuri Linux. Reba **Settings → Voice** mbere yo kuvuga. Niba mikoro izimije, fungura **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

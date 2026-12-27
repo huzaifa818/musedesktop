@@ -6,7 +6,7 @@
 
 # MuseDesktop — Dwumadi a ne koodu da hɔ ma obiara a eye paa a wubetumi de asi OpenAI Skydive ananmu
 
-**MuseDesktop yɛ AI boafo a wubetumi de adi dwuma kwa wɔ macOS, Windows ne Linux so.** Fa wo nne anaa nkyerɛwee ka kyerɛ no sɛ ɛmmue dwumadi bi, ɛnklik anaa ɛnkyerɛw wɔ mfɛnsere ahorow mu. Fa [ChatGPT](#connections) di dwuma fa Codex so, paw [Gemini Live](#connections) anaa fa [Ollama](#local) ne [Whisper](#local) di dwuma a intanɛt nni hɔ.
+**MuseDesktop yɛ AI boafo a wubetumi de adi dwuma kwa wɔ macOS, Windows ne Linux so.** Fa wo nne anaa nkyerɛwee ka kyerɛ no sɛ ɛmmue dwumadi bi, ɛnklik anaa ɛnkyerɛw wɔ mfɛnsere ahorow mu. Fa [Codex](#connections) di dwuma fa Codex so, paw [Gemini Live](#connections) anaa fa [Ollama](#local) ne [Whisper](#local) di dwuma a intanɛt nni hɔ.
 
 **[Twe MuseDesktop](#download)** · [Fa nne tɔ ade · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Hyɛ ase](#quick-start) · [MuseDesktop ne OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Hwehwɛ nkɔso foforo wɔ tray no mu anaa **Settings → More → Updates**. Mus
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Nne ka ho wɔ Mac ne Windows so. Ɛhɔ no, wo kasa dan nkyerɛwee wɔ wo kɔmputa so gye sɛ wosesa no. Wɔ nkɔmmɔbɔ a ɛrekɔ so mu no, wo nne kɔ AI no nkyɛn. ChatGPT nso te wo nne tẽẽ sɛ **Turn speech into text on this computer** adum a, sɛnea ɛte wɔ Linux so mfitiase no. Hwɛ **Settings → Voice** ansa na woakasa. Sɛ microphone no adum a, bue **Settings → Access**.
+Nne ka ho wɔ Mac ne Windows so. Ɛhɔ no, wo kasa dan nkyerɛwee wɔ wo kɔmputa so gye sɛ wosesa no. Wɔ nkɔmmɔbɔ a ɛrekɔ so mu no, wo nne kɔ AI no nkyɛn. Codex nso te wo nne tẽẽ sɛ **Turn speech into text on this computer** adum a, sɛnea ɛte wɔ Linux so mfitiase no. Hwɛ **Settings → Voice** ansa na woakasa. Sɛ microphone no adum a, bue **Settings → Access**.
 
 ### Fa wo kasa di dwuma
 
@@ -101,11 +101,11 @@ Wɔ video no mu no, MuseDesktop huu Instax Mini 13 a ne kɔla yɛ pink wɔ JB Hi
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Twe MuseDesktop | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Paw nkitahodi | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Ɛka](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Twe MuseDesktop | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Paw nkitahodi | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Ɛka](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Mehia ChatGPT anaa?** Dabi. Wubetumi de ahyɛde a ɛka dwumadi no ho no adi dwuma a wunni akontaabu. Ebia intanɛt so nnwuma bi begye sika.
+**Mehia Codex anaa?** Dabi. Wubetumi de ahyɛde a ɛka dwumadi no ho no adi dwuma a wunni akontaabu. Ebia intanɛt so nnwuma bi begye sika.
 
 **Metumi de me nne adi dwuma a minnya intanɛt anaa?** Yiw. **Keep it on this Mac** / **this PC** — Ɛyɛ kokoam na wontua hwee, bere a woatwe 1.9 GB pɛnkoro no. [AI a ɛyɛ adwuma wɔ wo kɔmputa no so](#local)
 
@@ -119,7 +119,7 @@ Wɔ video no mu no, MuseDesktop huu Instax Mini 13 a ne kɔla yɛ pink wɔ JB Hi
 
 | **Settings → Your AI** | Paw nkitahodi |
 | --- | --- |
-| **Use ChatGPT** | Ɛde wo ChatGPT nhyehyɛe di dwuma. |
+| **Use Codex** | Ɛde wo Codex nhyehyɛe di dwuma. |
 | **Keep it on this Mac** / **this PC** | Ɛyɛ kokoam na wontua hwee, bere a woatwe 1.9 GB pɛnkoro no. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live ne MiniCPM Live kyɛ maekrofon ne skrin titiriw no sɛ woyɛ dinn mp
 
 ## Mmuae no ahoɔhare
 
-Wɔ sɔhwɛ mu no, akyi kɔla sesaa fii bruu kɔɔ kɔkɔɔ wɔ kasa no mfinimfini. Mmuae awotwe nyinaa kae sɛ kɔkɔɔ. Bere a ɛde hyehyɛ nkitahodi ne bere a efi kasa awiei kɔ abisade a edi kan no yɛ 0.83 ne 1.31 s ma Gemini 4 Live, ne 3.47 ne 1.16 s ma Gemini 3.8 Live wɔ OpenRouter. Wɔankan bɔtn a ɛmia no. Gemini tumi mena [mfonini baako simasin biara](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://learn.chatgpt.com/docs/features/skydive) sɔhwɛ no susuw bere a ɛde hu nsakrae na ɛmia bɔtn.
+Wɔ sɔhwɛ mu no, akyi kɔla sesaa fii bruu kɔɔ kɔkɔɔ wɔ kasa no mfinimfini. Mmuae awotwe nyinaa kae sɛ kɔkɔɔ. Bere a ɛde hyehyɛ nkitahodi ne bere a efi kasa awiei kɔ abisade a edi kan no yɛ 0.83 ne 1.31 s ma Gemini 4 Live, ne 3.47 ne 1.16 s ma Gemini 3.8 Live wɔ OpenRouter. Wɔankan bɔtn a ɛmia no. Gemini tumi mena [mfonini baako simasin biara](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://developers.openai.com/codex) sɔhwɛ no susuw bere a ɛde hu nsakrae na ɛmia bɔtn.
 
 Wɔ M3 Max a ɛwɔ 48 GB so, Whisper a ayɛ krado no de ahyɛde a ɛpia krataafa no mena 369 ms wɔ nne a etwa to no akyi, na ɛyɛɛ 309 ms bere a wɔsan yɛe. Anhia mfonini. `label` sɔhwɛ 20 a adwumahyɛbea no abue no mfinimfini yɛ 7.7 ms. Tebea no kyerɛ sɔhwɛ ason wɔ AI biara ho, fi mfonini a ɛwɔ memory mu kosi sɛ wɔhwɛ agyiraehyɛde no. MiniCPM huu kɔla foforo no mprɛnsa abien nyinaa, 1.31 s wɔ mfinimfini. Wɔ sɔhwɛ foforo mu, Memory Saver tew memory a ɛdɔɔso sen biara fi 11.47 kɔ 9.89 GiB.
 
@@ -181,7 +181,7 @@ Wɔ M3 Max a ɛwɔ 48 GB so, Whisper a ayɛ krado no de ahyɛde a ɛpia krataafa
 
 ## Ɛka
 
-MuseDesktop yɛ kwa. Ahyɛde ne AI a ɛwɔ kɔmputa so no nni API ka. ChatGPT de Codex kyɛfa di dwuma. USD akontaa no gyina ahyɛde 30 a emu biara yɛ simasin asia wɔ dɔnhwerew mu, adwuma ne akyi asɛm baako wɔ ahyɛde biara ho, ne nhyiam foforo wɔ ahyɛde abiɛsa akyi. Bere a wɔkyɛ skrin no na ɛsono wɔ Gemini Live nkyerɛwde abien no mu.
+MuseDesktop yɛ kwa. Ahyɛde ne AI a ɛwɔ kɔmputa so no nni API ka. Codex de Codex kyɛfa di dwuma. USD akontaa no gyina ahyɛde 30 a emu biara yɛ simasin asia wɔ dɔnhwerew mu, adwuma ne akyi asɛm baako wɔ ahyɛde biara ho, ne nhyiam foforo wɔ ahyɛde abiɛsa akyi. Bere a wɔkyɛ skrin no na ɛsono wɔ Gemini Live nkyerɛwde abien no mu.
 
 | Nkitahodi | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop yɛ kwa. Ahyɛde ne AI a ɛwɔ kɔmputa so no nni API ka. ChatGPT de
 
 ## Siesie ɔhaw
 
-Nne ka ho wɔ Mac ne Windows so. Ɛhɔ no, wo kasa dan nkyerɛwee wɔ wo kɔmputa so gye sɛ wosesa no. Wɔ nkɔmmɔbɔ a ɛrekɔ so mu no, wo nne kɔ AI no nkyɛn. ChatGPT nso te wo nne tẽẽ sɛ **Turn speech into text on this computer** adum a, sɛnea ɛte wɔ Linux so mfitiase no. Hwɛ **Settings → Voice** ansa na woakasa. Sɛ microphone no adum a, bue **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Nne ka ho wɔ Mac ne Windows so. Ɛhɔ no, wo kasa dan nkyerɛwee wɔ wo kɔmputa so gye sɛ wosesa no. Wɔ nkɔmmɔbɔ a ɛrekɔ so mu no, wo nne kɔ AI no nkyɛn. Codex nso te wo nne tẽẽ sɛ **Turn speech into text on this computer** adum a, sɛnea ɛte wɔ Linux so mfitiase no. Hwɛ **Settings → Voice** ansa na woakasa. Sɛ microphone no adum a, bue **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

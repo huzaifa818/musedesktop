@@ -148,7 +148,7 @@ test("static localization updates text and ARIA, but not option values or script
 });
 
 // Words that stay the same in every language.
-const names = /^(?:MuseDesktop|Dock|ChatGPT|[^\p{L}]*)$/u;
+const names = /^(?:MuseDesktop|Dock|Codex|[^\p{L}]*)$/u;
 test("everything the app says is translated, and nothing else is kept", () => {
   const { translated, written } = require("./fixtures/ui-strings");
   const { tables } = require("../app/i18n");
@@ -196,7 +196,7 @@ test("data that is shown later is translated too", () => {
     "microphone",
     "Allow Accessibility in Settings to control apps.",
     "Windows blocked input",
-    "Sign in with ChatGPT",
+    "Sign in with Codex",
     "This model needs a newer Codex CLI.",
     "usage limit",
     "Check your API key.",
@@ -205,7 +205,7 @@ test("data that is shown later is translated too", () => {
     "Unsupported app",
     "Missing screen image.",
   ])
-    for (const connection of ["chatgpt", "openai", "custom", "ollama"])
+    for (const connection of ["codex", "openai", "custom", "ollama"])
       trouble((messages.push(message), message), {
         connection,
         platform: "darwin",

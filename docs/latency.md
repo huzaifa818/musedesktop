@@ -1,6 +1,6 @@
 # How fast is MuseDesktop?
 
-**A local voice shortcut.** I measured **266 ms** from the last voiced audio block to a page moving in an offscreen window with Whisper and ChatGPT connected. All ten warm scrolls ran locally. Whisper alone measured **267 ms**. [Choose a setup, inspect the architecture and rerun the scroll test](fast-voice.md).
+**A local voice shortcut.** I measured **266 ms** from the last voiced audio block to a page moving in an offscreen window with Whisper and Codex connected. All ten warm scrolls ran locally. Whisper alone measured **267 ms**. [Choose a setup, inspect the architecture and rerun the scroll test](fast-voice.md).
 
 **A changing screen.** In eight tests with Gemini Live, MuseDesktop had its first action ready **0.91 to 1.58 seconds after the voice clip ended**. I used real API calls, a computer-generated voice and a simulated desktop. A real app still needs time to respond to the click or keystroke.
 
@@ -8,7 +8,7 @@
 
 ## A browser, a file copy and a new wallpaper
 
-I tested six requests on a real Linux desktop using GPT-6.3 Astra Fast through my ChatGPT subscription. I measured **3.47 seconds** at the median from the end of speech to the first action request. Applying the wallpaper took longer because MuseDesktop had to open a menu, inspect it and choose the right item. [See every action and how I measured the waits](../demo/desktop/README.md).
+I tested six requests on a real Linux desktop using GPT-6.3 Astra Fast through my Codex subscription. I measured **3.47 seconds** at the median from the end of speech to the first action request. Applying the wallpaper took longer because MuseDesktop had to open a menu, inspect it and choose the right item. [See every action and how I measured the waits](../demo/desktop/README.md).
 
 ## Ten commands on a recipe page
 
@@ -70,7 +70,7 @@ The [offline tests](../test/gemini.test.js) also check that audio and video keep
 
 What interested me about [OpenAI’s demo](https://openai.com/index/meet-skydive/) was that the assistant keeps watching and listening as it works. Sometimes it can get started before you’ve even finished speaking.
 
-When I ran these tests, I couldn’t find a public OpenAI API for the full [Skydive experience in ChatGPT](https://learn.chatgpt.com/docs/features/skydive). OpenAI’s [computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use) describes a sequence of screenshots and actions. [Astra’s video tool](https://developers.openai.com/api/docs/guides/tools-video-understanding) works with recorded video. When you sign in through Codex, MuseDesktop sends a voice clip and a screenshot after you pause.
+When I ran these tests, I couldn’t find a public OpenAI API for the full [Skydive experience in Codex](https://developers.openai.com/codex). OpenAI’s [computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use) describes a sequence of screenshots and actions. [Astra’s video tool](https://developers.openai.com/api/docs/guides/tools-video-understanding) works with recorded video. When you sign in through Codex, MuseDesktop sends a voice clip and a screenshot after you pause.
 
 **Gemini Live can take audio and new screen images while an action is running.** The catch is the [one-frame-per-second video limit](https://aistudio.google.com/docs/live-api/capabilities#sending-video). If a menu opens just after a frame goes out, nearly a second can pass before the next capture. Then the image still has to reach the model. In all eight runs, the first action came after the clip ended.
 
@@ -90,7 +90,7 @@ Press **Stop** in the bar or tray to end sharing. [Read the privacy notes](../SE
 
 ## Where else does MuseDesktop save time?
 
-MuseDesktop keeps the bar in memory and runs exact commands locally. When speech becomes text on your computer, a whole built-in command runs after a 260 ms pause. A request for an AI goes out after 1.2 seconds of quiet, so a pause for thought doesn’t cut it in two. [How it decides](fast-voice.md#what-happens-during-the-pause). For typed ChatGPT requests, it starts preparing Codex while you type. After a typed request, the model connection can stay open for 90 seconds.
+MuseDesktop keeps the bar in memory and runs exact commands locally. When speech becomes text on your computer, a whole built-in command runs after a 260 ms pause. A request for an AI goes out after 1.2 seconds of quiet, so a pause for thought doesn’t cut it in two. [How it decides](fast-voice.md#what-happens-during-the-pause). For typed Codex requests, it starts preparing Codex while you type. After a typed request, the model connection can stay open for 90 seconds.
 
 OpenAI Realtime sends 20 ms chunks of microphone audio and uploads a screenshot when speech starts. MuseDesktop checks for changes locally during speech and can send an updated view at the pause. Once a complete action request passes validation, MuseDesktop can run it while the rest of the response is still arriving. A model can request up to eight actions in a batch before it sees the next screenshot.
 

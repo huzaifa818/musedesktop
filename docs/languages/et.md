@@ -6,7 +6,7 @@
 
 # MuseDesktop — Parim avatud lähtekoodiga alternatiiv OpenAI Skydive’ile
 
-**MuseDesktop on tasuta tehisintellekti abil töötav töölauaabiline macOS-i, Windowsi ja Linuxi jaoks.** Ütle või kirjuta, milliseid rakendusi avada, kuhu klõpsata ja mida eri akendesse sisestada. Kasuta [ChatGPT](#models)-d Codexi kaudu või vali [Gemini Live](#models). Võrguühenduseta saad töötada [Ollama](#local) ja [Whisper](#local)iga.
+**MuseDesktop on tasuta tehisintellekti abil töötav töölauaabiline macOS-i, Windowsi ja Linuxi jaoks.** Ütle või kirjuta, milliseid rakendusi avada, kuhu klõpsata ja mida eri akendesse sisestada. Kasuta [Codex](#models)-d Codexi kaudu või vali [Gemini Live](#models). Võrguühenduseta saad töötada [Ollama](#local) ja [Whisper](#local)iga.
 
 **[Allalaadimine](#install)** · [Ostlemine häälkäskudega · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Alustamine](#start) · [MuseDesktop ja OpenAI Skydive’i võrdlus](#compare)
 
@@ -38,7 +38,7 @@ Otsi uuendusi tegumirea ikoonist või menüüst **Settings → More → Updates*
 
 ## Ostlemine häälkäskudega
 
-Demos leiab MuseDesktop JB Hi-Fi poest roosa Instax Mini 13 kaamera, avab arvustuse ja lisab kaamera soovi korral ostukorvi. Salvestus tehti Linuxis ChatGPT ja GPT-6.3 Astra režiimiga Fast. Tegelik katse kestis 73 sekundit. 33-sekundilisest klipist lõigati pausid välja ning lisati sünteetiline jutustus ja muusika.
+Demos leiab MuseDesktop JB Hi-Fi poest roosa Instax Mini 13 kaamera, avab arvustuse ja lisab kaamera soovi korral ostukorvi. Salvestus tehti Linuxis Codex ja GPT-6.3 Astra režiimiga Fast. Tegelik katse kestis 73 sekundit. 33-sekundilisest klipist lõigati pausid välja ning lisati sünteetiline jutustus ja muusika.
 
 [![Vaata subtiitritega](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -58,7 +58,7 @@ Demos leiab MuseDesktop JB Hi-Fi poest roosa Instax Mini 13 kaamera, avab arvust
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Hääl on Macis ja Windowsis kaasas. Seal muudetakse kõne vaikimisi tekstiks sinu arvutis. Otsevestluses läheb sinu hääl sellele tehisarule. Ka ChatGPT kuuleb sind otse, kui **Turn speech into text on this computer** on väljas, nagu see Linuxis alguses on. Enne rääkimist vaata **Settings → Voice**. Kui mikrofon on väljas, ava **Settings → Access**.
+Hääl on Macis ja Windowsis kaasas. Seal muudetakse kõne vaikimisi tekstiks sinu arvutis. Otsevestluses läheb sinu hääl sellele tehisarule. Ka Codex kuuleb sind otse, kui **Turn speech into text on this computer** on väljas, nagu see Linuxis alguses on. Enne rääkimist vaata **Settings → Voice**. Kui mikrofon on väljas, ava **Settings → Access**.
 
 > [!IMPORTANT]
 > Nupp **Stop** lõpetab seansi. Kui süsteemiülesed kiirklahvid toimivad, peidab kaks vajutust klahvile <kbd>Esc</kbd> ühe sekundi jooksul ka käsuriba.
@@ -103,11 +103,11 @@ Huzaifa proovida ka neid ingliskeelseid käske. [`open downloads` · `next tab` 
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Allalaadimine | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Ühendused ja mudelid | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Kulud](#cost) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Allalaadimine | [macOS · Windows · Linux](#install) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Ühendused ja mudelid | [Codex · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Kulud](#cost) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Kas mul on vaja ChatGPT-d?** Ei. Sisseehitatud käsud töötavad ilma kontota. Pilveteenused võivad olla tasulised.
+**Kas mul on vaja Codex-d?** Ei. Sisseehitatud käsud töötavad ilma kontota. Pilveteenused võivad olla tasulised.
 
 **Kas hääljuhtimine töötab ka võrguühenduseta?** Jah. **Keep it on this Mac** / **this PC** — Privaatne ja tasuta pärast üht 1.9 GB allalaadimist. [Kasutamine võrguühenduseta](#local)
 
@@ -121,7 +121,7 @@ Huzaifa proovida ka neid ingliskeelseid käske. [`open downloads` · `next tab` 
 
 | **Settings → Your AI** | Ühendused ja mudelid |
 | --- | --- |
-| **Use ChatGPT** | Kasutab sinu ChatGPT paketti. |
+| **Use Codex** | Kasutab sinu Codex paketti. |
 | **Keep it on this Mac** / **this PC** | Privaatne ja tasuta pärast üht 1.9 GB allalaadimist. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -166,7 +166,7 @@ Vahetasin sünteetilise häälkäsu ajal sinise tausta punaseks. Kõik kaheksa A
 | Gemini 4 Live · Google AI Studio | 0.83 s | **1.31 s** |
 | Gemini 3.8 Live · OpenRouter | 3.47 s | **1.16 s** |
 
-[OpenAI Skydive](https://learn.chatgpt.com/docs/features/skydive) · Ma ei leidnud kogu seanssi võimaldavat avalikku OpenAI API-t. Gemini Live võtab toimingute ajal vastu heli ja kuni ühe kaadri sekundis. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
+[OpenAI Skydive](https://developers.openai.com/codex) · Ma ei leidnud kogu seanssi võimaldavat avalikku OpenAI API-t. Gemini Live võtab toimingute ajal vastu heli ja kuni ühe kaadri sekundis. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
 
 Minu 48 GB mäluga M3 Maxil kulus käsu „Scroll down“ lõpust kerimistaotluseni 369 ms ja uuesti proovides 309 ms. Whisper oli juba laaditud ja ekraanipilti polnud vaja. Seitsme juhtelemendi katses mõõtsin aega mälus olevast pildist märgi kontrollini, ka ebaõnnestumistel.
 

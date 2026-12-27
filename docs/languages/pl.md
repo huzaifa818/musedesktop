@@ -6,7 +6,7 @@
 
 # MuseDesktop — Najlepsza otwartoźródłowa alternatywa dla OpenAI Skydive
 
-**MuseDesktop to bezpłatny agent AI dla systemów macOS, Windows i Linux.** Powiedz lub napisz, które aplikacje ma otworzyć, gdzie kliknąć i co wpisać w poszczególnych oknach. Używaj [ChatGPT](#connections) przez Codex albo wybierz [Gemini Live](#connections). Z [Ollama](#local) i [Whisper](#local) możesz pracować bez internetu.
+**MuseDesktop to bezpłatny agent AI dla systemów macOS, Windows i Linux.** Powiedz lub napisz, które aplikacje ma otworzyć, gdzie kliknąć i co wpisać w poszczególnych oknach. Używaj [Codex](#connections) przez Codex albo wybierz [Gemini Live](#connections). Z [Ollama](#local) i [Whisper](#local) możesz pracować bez internetu.
 
 **[Pobieranie i instalacja](#download)** · [Demonstracja · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Pierwsze uruchomienie](#quick-start) · [Porównanie MuseDesktop i OpenAI Skydive](#compare)
 
@@ -40,7 +40,7 @@ Pliki do pobrania dla macOS i Windows są podpisane cyfrowo. Apple zweryfikował
 
 [![MuseDesktop zakupy głosowe na Linuxie](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
-W demonstracji MuseDesktop znajduje różowy aparat Instax Mini 13 w sklepie JB Hi-Fi, otwiera recenzję i na polecenie dodaje aparat do koszyka. Nagranie powstało na Linuksie z ChatGPT i GPT-6.3 Astra w trybie Fast. Wykonanie zajęło 73 sekundy. W 33-sekundowym filmie usunięto przerwy oraz dodano syntetyczny głos i muzykę. [Obejrzyj z napisami](https://huzaifa818.github.io/musedesktop/#demo) · [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+W demonstracji MuseDesktop znajduje różowy aparat Instax Mini 13 w sklepie JB Hi-Fi, otwiera recenzję i na polecenie dodaje aparat do koszyka. Nagranie powstało na Linuksie z Codex i GPT-6.3 Astra w trybie Fast. Wykonanie zajęło 73 sekundy. W 33-sekundowym filmie usunięto przerwy oraz dodano syntetyczny głos i muzykę. [Obejrzyj z napisami](https://huzaifa818.github.io/musedesktop/#demo) · [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![Druga demonstracja · 3:40 · 2048 → LibreOffice → Excalidraw → tapeta](../demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing)
 
@@ -56,7 +56,7 @@ W demonstracji MuseDesktop znajduje różowy aparat Instax Mini 13 w sklepie JB 
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Obsługa głosu jest wbudowana na Macu i w Windows. Tam mowa domyślnie zamienia się w tekst na twoim komputerze. W rozmowie na żywo twój głos trafia do danej AI. ChatGPT też słyszy cię bezpośrednio, gdy opcja **Turn speech into text on this computer** jest wyłączona, tak jak na początku w Linuksie. Zanim zaczniesz mówić, sprawdź **Settings → Voice**. Jeśli mikrofon jest wyłączony, otwórz **Settings → Access**.
+Obsługa głosu jest wbudowana na Macu i w Windows. Tam mowa domyślnie zamienia się w tekst na twoim komputerze. W rozmowie na żywo twój głos trafia do danej AI. Codex też słyszy cię bezpośrednio, gdy opcja **Turn speech into text on this computer** jest wyłączona, tak jak na początku w Linuksie. Zanim zaczniesz mówić, sprawdź **Settings → Voice**. Jeśli mikrofon jest wyłączony, otwórz **Settings → Access**.
 
 > [!IMPORTANT]
 > **Stop** — Zakończ sesję z paska lub z menu w obszarze powiadomień. Gemini Live i MiniCPM Live przesyłają dźwięk z mikrofonu oraz obraz z głównego ekranu także wtedy, gdy milczysz. MiniCPM przetwarza strumień lokalnie. **Start listening when MuseDesktop opens** — Po włączeniu tej opcji udostępnianie rusza od razu przy otwarciu MuseDesktop. Zamknij prywatne okna i obserwuj wykonywane działania. [Prywatność i przepływy danych](../../SECURITY.md)
@@ -102,11 +102,11 @@ Dłuższe żądania zależą od modelu. W przypadku mowy offline użyj wielojęz
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Pobieranie i instalacja | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Wybór połączenia | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Koszty](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Pobieranie i instalacja | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Wybór połączenia | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Koszty](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Czy potrzebuję ChatGPT?** Nie. Wbudowane polecenia działają bez konta. Usługi w chmurze mogą być dodatkowo płatne.
+**Czy potrzebuję Codex?** Nie. Wbudowane polecenia działają bez konta. Usługi w chmurze mogą być dodatkowo płatne.
 
 **Czy sterowanie głosem działa bez internetu?** Tak. **Keep it on this Mac** / **this PC** — Prywatnie i za darmo po jednym pobraniu 1.9 GB. [Modele lokalne](#local)
 
@@ -120,7 +120,7 @@ Dłuższe żądania zależą od modelu. W przypadku mowy offline użyj wielojęz
 
 | **Settings → Your AI** | Wybór połączenia |
 | --- | --- |
-| **Use ChatGPT** | Korzysta z twojego planu ChatGPT. |
+| **Use Codex** | Korzysta z twojego planu Codex. |
 | **Keep it on this Mac** / **this PC** | Prywatnie i za darmo po jednym pobraniu 1.9 GB. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -167,7 +167,7 @@ Na symulowanym pulpicie tło zmieniło się z niebieskiego na czerwone w połowi
 | Gemini 4 Live · Google AI Studio | 0.83 | **1.31** |
 | Gemini 3.8 Live · OpenRouter | 3.47 | **1.16** |
 
-Google ogranicza wideo Gemini Live do jednej klatki na sekundę. W testach pierwsze żądanie akcji pojawiało się po zakończeniu mowy. Skydive mierzy czas od pojawienia się nowej informacji do kliknięcia, więc wyników nie da się porównać bezpośrednio. [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Ograniczenie wideo](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Metoda badań i dane](../latency.md)
+Google ogranicza wideo Gemini Live do jednej klatki na sekundę. W testach pierwsze żądanie akcji pojawiało się po zakończeniu mowy. Skydive mierzy czas od pojawienia się nowej informacji do kliknięcia, więc wyników nie da się porównać bezpośrednio. [Skydive](https://developers.openai.com/codex) · [Ograniczenie wideo](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Metoda badań i dane](../latency.md)
 
 Z już wczytanym Whisperem na M3 Max z 48 GB pamięci przewijanie od końca wypowiedzi do żądania akcji zajęło 369 ms, a w powtórzeniu 309 ms. Zrzut ekranu nie był potrzebny. W 20 próbach z `label` na Apple Silicon przy otwartym pasku mediana do aktualizacji nakładki wyniosła 7,7 ms, a 95. percentyl 10,1 ms, przed odświeżeniem obrazu.
 
@@ -187,7 +187,7 @@ W innym teście MiniCPM Live rozpoznał nowy kolor we wszystkich sześciu próba
 
 ## Koszty
 
-MuseDesktop jest bezpłatny. Polecenia wbudowane i modele lokalne nie generują opłat za API. ChatGPT korzysta z limitu Codexa. Szacunki w dolarach amerykańskich zakładają 30 sześciusekundowych poleceń głosowych na godzinę, jedną akcję i kolejne żądanie na polecenie i nową sesję co trzy polecenia.
+MuseDesktop jest bezpłatny. Polecenia wbudowane i modele lokalne nie generują opłat za API. Codex korzysta z limitu Codexa. Szacunki w dolarach amerykańskich zakładają 30 sześciusekundowych poleceń głosowych na godzinę, jedną akcję i kolejne żądanie na polecenie i nową sesję co trzy polecenia.
 
 | Połączenie | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |

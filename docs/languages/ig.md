@@ -6,7 +6,7 @@
 
 # MuseDesktop — Ngwa kacha mma nwere koodu mepere emepe iji dochie OpenAI Skydive
 
-**MuseDesktop bụ onye enyemaka AI n’efu maka macOS, Windows na Linux.** Jiri olu ma ọ bụ ederede gwa ya ka o meghee ngwa, pịa bọtịnụ ma ọ bụ pịnye ihe na windo dị iche iche. Jiri [ChatGPT](#connections) site na Codex ma ọ bụ họrọ [Gemini Live](#connections). Iji rụọ ọrụ na-enweghị ịntanetị, jiri [Ollama](#local) na [Whisper](#local).
+**MuseDesktop bụ onye enyemaka AI n’efu maka macOS, Windows na Linux.** Jiri olu ma ọ bụ ederede gwa ya ka o meghee ngwa, pịa bọtịnụ ma ọ bụ pịnye ihe na windo dị iche iche. Jiri [Codex](#connections) site na Codex ma ọ bụ họrọ [Gemini Live](#connections). Iji rụọ ọrụ na-enweghị ịntanetị, jiri [Ollama](#local) na [Whisper](#local).
 
 **[Budata MuseDesktop](#download)** · [Jiri olu zụọ ihe · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Malite iji ya](#quick-start) · [Ntụnyere MuseDesktop na OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Chọọ mmelite na tray ma ọ bụ na **Settings → More → Updates**. MuseD
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Olu so na Mac na Windows. N’ebe ahụ, a na-agbanwe okwu gị ka ọ bụrụ ederede na kọmputa gị na ndabara. Na mkparịta ụka na-aga n’ihu, olu gị na-aga AI ahụ. ChatGPT na-anụkwa gị ozugbo ma ọ bụrụ na **Turn speech into text on this computer** agbanyụrụ, dịka ọ dị na mbido na Linux. Lelee **Settings → Voice** tupu i kwuo okwu. Ọ bụrụ na agbanyụrụ maikrofon, mepee **Settings → Access**.
+Olu so na Mac na Windows. N’ebe ahụ, a na-agbanwe okwu gị ka ọ bụrụ ederede na kọmputa gị na ndabara. Na mkparịta ụka na-aga n’ihu, olu gị na-aga AI ahụ. Codex na-anụkwa gị ozugbo ma ọ bụrụ na **Turn speech into text on this computer** agbanyụrụ, dịka ọ dị na mbido na Linux. Lelee **Settings → Voice** tupu i kwuo okwu. Ọ bụrụ na agbanyụrụ maikrofon, mepee **Settings → Access**.
 
 ### Jiri asụsụ gị
 
@@ -101,11 +101,11 @@ Na vidiyo MuseDesktop chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha nd
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Budata MuseDesktop | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Họrọ njikọ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Ụgwọ](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Budata MuseDesktop | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Họrọ njikọ | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Ụgwọ](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Ọ dị m mkpa iji ChatGPT?** Mba. Iwu ndị dị na ngwa ahụ na-arụ ọrụ na-enweghị akaụntụ. Ụfọdụ ọrụ igwe ojii nwere ike ịna-ana ego.
+**Ọ dị m mkpa iji Codex?** Mba. Iwu ndị dị na ngwa ahụ na-arụ ọrụ na-enweghị akaụntụ. Ụfọdụ ọrụ igwe ojii nwere ike ịna-ana ego.
 
 **Enwere m ike iji olu nye iwu na-enweghị ịntanetị?** Ee. **Keep it on this Mac** / **this PC** — Nke nzuzo na n’efu mgbe i budatara 1.9 GB otu ugboro. [Ụdị AI n’ime kọmputa](#local)
 
@@ -119,7 +119,7 @@ Na vidiyo MuseDesktop chọtara Instax Mini 13 pink na JB Hi-Fi, mepee nyocha nd
 
 | **Settings → Your AI** | Họrọ njikọ |
 | --- | --- |
-| **Use ChatGPT** | Ọ na-eji atụmatụ ChatGPT gị. |
+| **Use Codex** | Ọ na-eji atụmatụ Codex gị. |
 | **Keep it on this Mac** / **this PC** | Nke nzuzo na n’efu mgbe i budatara 1.9 GB otu ugboro. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live na MiniCPM Live na-ekekọrịta igwe okwu na ihuenyo mbụ ọbụn
 
 ## Oge nzaghachi
 
-N’ule, agba azụ si na anụnụ anụnụ ghọọ ọbara ọbara n’etiti okwu. Nzaghachi asatọ niile kwuru ọbara ọbara. Oge etiti maka njikọ na site na ngwụcha okwu ruo arịrịọ mbụ bụ 0.83 na 1.31 s na Gemini 4 Live, 3.47 na 1.16 s na Gemini 3.8 Live nke OpenRouter. Ịpị n’onwe ya esoghị. Gemini nwere oke [otu onyonyo kwa sekọnd](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Nnwale [Skydive](https://learn.chatgpt.com/docs/features/skydive) na-atụ oge ịhụ mgbanwe na ịpị.
+N’ule, agba azụ si na anụnụ anụnụ ghọọ ọbara ọbara n’etiti okwu. Nzaghachi asatọ niile kwuru ọbara ọbara. Oge etiti maka njikọ na site na ngwụcha okwu ruo arịrịọ mbụ bụ 0.83 na 1.31 s na Gemini 4 Live, 3.47 na 1.16 s na Gemini 3.8 Live nke OpenRouter. Ịpị n’onwe ya esoghị. Gemini nwere oke [otu onyonyo kwa sekọnd](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Nnwale [Skydive](https://developers.openai.com/codex) na-atụ oge ịhụ mgbanwe na ịpị.
 
 Na M3 Max nwere 48 GB, Whisper dị njikere rịọrọ ịkwaga peeji 369 ms ka olu kwụsịrị, na 309 ms n’ule ọzọ. Onyonyo adịghị mkpa. Oge etiti `label` bụ 7.7 ms n’ule 20 ogwe ghe oghe. Tebụl nwere nnwale asaa kwa ụdị, site na onyonyo dị na ebe nchekwa ruo nyocha akara. MiniCPM matara agba ọhụrụ ugboro isii n’ime isii na 1.31 s. N’ule ọzọ Memory Saver belatara ebe nchekwa kachasị site na 11.47 ruo 9.89 GiB.
 
@@ -181,7 +181,7 @@ Na M3 Max nwere 48 GB, Whisper dị njikere rịọrọ ịkwaga peeji 369 ms ka
 
 ## Ụgwọ
 
-MuseDesktop bụ n’efu. Iwu kọmputa na ụdị dị n’ime ya enweghị ụgwọ API. ChatGPT na-eji oke Codex. Atụmatụ USD gụnyere iwu 30 nke sekọnd isii n’otu awa, otu ihe na nzaghachi ọzọ n’iwu ọ bụla, na nnọkọ ọhụrụ kwa iwu atọ. Ogologo oge nkekọrịta dị iche n’ahịrị Gemini Live abụọ ahụ.
+MuseDesktop bụ n’efu. Iwu kọmputa na ụdị dị n’ime ya enweghị ụgwọ API. Codex na-eji oke Codex. Atụmatụ USD gụnyere iwu 30 nke sekọnd isii n’otu awa, otu ihe na nzaghachi ọzọ n’iwu ọ bụla, na nnọkọ ọhụrụ kwa iwu atọ. Ogologo oge nkekọrịta dị iche n’ahịrị Gemini Live abụọ ahụ.
 
 | Njikọ | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop bụ n’efu. Iwu kọmputa na ụdị dị n’ime ya enweghị ụ
 
 ## Idozi nsogbu
 
-Olu so na Mac na Windows. N’ebe ahụ, a na-agbanwe okwu gị ka ọ bụrụ ederede na kọmputa gị na ndabara. Na mkparịta ụka na-aga n’ihu, olu gị na-aga AI ahụ. ChatGPT na-anụkwa gị ozugbo ma ọ bụrụ na **Turn speech into text on this computer** agbanyụrụ, dịka ọ dị na mbido na Linux. Lelee **Settings → Voice** tupu i kwuo okwu. Ọ bụrụ na agbanyụrụ maikrofon, mepee **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Olu so na Mac na Windows. N’ebe ahụ, a na-agbanwe okwu gị ka ọ bụrụ ederede na kọmputa gị na ndabara. Na mkparịta ụka na-aga n’ihu, olu gị na-aga AI ahụ. Codex na-anụkwa gị ozugbo ma ọ bụrụ na **Turn speech into text on this computer** agbanyụrụ, dịka ọ dị na mbido na Linux. Lelee **Settings → Voice** tupu i kwuo okwu. Ọ bụrụ na agbanyụrụ maikrofon, mepee **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

@@ -6,7 +6,7 @@
 
 # MuseDesktop — Ètò tó dára jù lọ láti fi rọ́pò OpenAI Skydive tí kóòdù rẹ̀ sì ṣí sí gbogbo ènìyàn
 
-**MuseDesktop jẹ́ olùrànlọ́wọ́ AI ọ̀fẹ́ fún macOS, Windows àti Linux.** Fi ohùn tàbí àkọsílẹ̀ sọ fún un pé kí ó ṣí àwọn ohun èlò, tẹ bọ́tìnì, kí ó sì tẹ ọ̀rọ̀ sí orí àwọn fèrèsé ọ̀tọ̀ọ̀tọ̀. Lo [ChatGPT](#connections) nípasẹ̀ Codex tàbí yan [Gemini Live](#connections). Lo [Ollama](#local) àti [Whisper](#local) láti ṣiṣẹ́ láìsí ìkànnì ayélujára.
+**MuseDesktop jẹ́ olùrànlọ́wọ́ AI ọ̀fẹ́ fún macOS, Windows àti Linux.** Fi ohùn tàbí àkọsílẹ̀ sọ fún un pé kí ó ṣí àwọn ohun èlò, tẹ bọ́tìnì, kí ó sì tẹ ọ̀rọ̀ sí orí àwọn fèrèsé ọ̀tọ̀ọ̀tọ̀. Lo [Codex](#connections) nípasẹ̀ Codex tàbí yan [Gemini Live](#connections). Lo [Ollama](#local) àti [Whisper](#local) láti ṣiṣẹ́ láìsí ìkànnì ayélujára.
 
 **[Ìgbàsílẹ̀](#download)** · [Rírà pẹ̀lú ohùn · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Bí a ṣe bẹ̀rẹ̀](#quick-start) · [Ìfiwéra MuseDesktop àti OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Wá àwọn ìmúdójúìwọ̀n nínú tray tàbí ní **Settings → More → 
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Ohùn wà nínú Mac àti Windows. Níbẹ̀, ọ̀rọ̀ rẹ máa ń di ọ̀rọ̀ kíkọ lórí kọ̀ǹpútà rẹ bí o kò bá yí i padà. Nínú ìjíròrò tààrà, ohùn rẹ máa ń lọ sí AI náà. ChatGPT náà máa ń gbọ́ ọ tààrà bí **Turn speech into text on this computer** bá wà ní pípa, bí ó ṣe rí ní ìbẹ̀rẹ̀ lórí Linux. Wo **Settings → Voice** kí o tó sọ̀rọ̀. Bí gbohùngbohùn bá wà ní pípa, ṣí **Settings → Access**.
+Ohùn wà nínú Mac àti Windows. Níbẹ̀, ọ̀rọ̀ rẹ máa ń di ọ̀rọ̀ kíkọ lórí kọ̀ǹpútà rẹ bí o kò bá yí i padà. Nínú ìjíròrò tààrà, ohùn rẹ máa ń lọ sí AI náà. Codex náà máa ń gbọ́ ọ tààrà bí **Turn speech into text on this computer** bá wà ní pípa, bí ó ṣe rí ní ìbẹ̀rẹ̀ lórí Linux. Wo **Settings → Voice** kí o tó sọ̀rọ̀. Bí gbohùngbohùn bá wà ní pípa, ṣí **Settings → Access**.
 
 ### Lo èdè rẹ
 
@@ -101,11 +101,11 @@ Nínú fídíò MuseDesktop rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, 
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Ìgbàsílẹ̀ | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Yan ìsopọ̀ | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Iye owó](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Ìgbàsílẹ̀ | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Yan ìsopọ̀ | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Iye owó](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Ṣé mo nílò ChatGPT?** Rárá. Àwọn àṣẹ tó wà nínú ètò náà ń ṣiṣẹ́ láìsí àkọọ́lẹ̀. Àwọn iṣẹ́ orí íńtánẹ́ẹ̀tì lè gba àfikún owó.
+**Ṣé mo nílò Codex?** Rárá. Àwọn àṣẹ tó wà nínú ètò náà ń ṣiṣẹ́ láìsí àkọọ́lẹ̀. Àwọn iṣẹ́ orí íńtánẹ́ẹ̀tì lè gba àfikún owó.
 
 **Ṣé mo lè fi ohùn pàṣẹ láìsí íńtánẹ́ẹ̀tì?** Bẹ́ẹ̀ ni. **Keep it on this Mac** / **this PC** — Ìkọ̀kọ̀ ni, ọ̀fẹ́ sì ni lẹ́yìn gbígba 1.9 GB sílẹ̀ lẹ́ẹ̀kan. [Àwòṣe inú kọ̀ǹpútà](#local)
 
@@ -119,7 +119,7 @@ Nínú fídíò MuseDesktop rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, 
 
 | **Settings → Your AI** | Yan ìsopọ̀ |
 | --- | --- |
-| **Use ChatGPT** | Ó ń lo ètò ChatGPT rẹ. |
+| **Use Codex** | Ó ń lo ètò Codex rẹ. |
 | **Keep it on this Mac** / **this PC** | Ìkọ̀kọ̀ ni, ọ̀fẹ́ sì ni lẹ́yìn gbígba 1.9 GB sílẹ̀ lẹ́ẹ̀kan. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live àti MiniCPM Live ń pín gbohùngbohùn àti ìbojú àkọ́kọ́
 
 ## Bí ìdáhùn ṣe yára
 
-Nínú ìdánwò, àwọ̀ ẹ̀yìn yí láti búlúù sí pupa nígbà ọ̀rọ̀. Gbogbo ìdáhùn mẹ́jọ sọ pé pupa. Àkókò ìsopọ̀ àti láti òpin ìsọ̀rọ̀ sí ìbéèrè iṣẹ́ jẹ́ 0.83 àti 1.31 s fún Gemini 4 Live, 3.47 àti 1.16 s fún Gemini 3.8 Live ní OpenRouter. A kò ka àkókò títẹ bọ́tìnì. Gemini lè rán [àwòrán kan ní ìṣẹ́jú àáyá kọ̀ọ̀kan](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Ìdánwò [Skydive](https://learn.chatgpt.com/docs/features/skydive) ń ka rírí ìyípadà àti títẹ bọ́tìnì.
+Nínú ìdánwò, àwọ̀ ẹ̀yìn yí láti búlúù sí pupa nígbà ọ̀rọ̀. Gbogbo ìdáhùn mẹ́jọ sọ pé pupa. Àkókò ìsopọ̀ àti láti òpin ìsọ̀rọ̀ sí ìbéèrè iṣẹ́ jẹ́ 0.83 àti 1.31 s fún Gemini 4 Live, 3.47 àti 1.16 s fún Gemini 3.8 Live ní OpenRouter. A kò ka àkókò títẹ bọ́tìnì. Gemini lè rán [àwòrán kan ní ìṣẹ́jú àáyá kọ̀ọ̀kan](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Ìdánwò [Skydive](https://developers.openai.com/codex) ń ka rírí ìyípadà àti títẹ bọ́tìnì.
 
 Ní M3 Max tó ní 48 GB, Whisper tó ti ṣetán béèrè yíyí ojú ìwé lẹ́yìn 369 ms láti òpin ohùn, àti 309 ms nígbà àtúnṣe. Àwòrán kò ṣe pàtàkì. Àkókò àárín `label` jẹ́ 7.7 ms nínú ìdánwò 20 nígbà tí igi ṣí. Tábìlì ni ìdánwò méje fún àwòṣe kọ̀ọ̀kan, láti àwòrán nínú ìrántí dé ìmúdájú àmì. MiniCPM sọ àwọ̀ tuntun ní ìdánwò mẹ́fà nínú mẹ́fà ní 1.31 s. Nínú ìdánwò míì Memory Saver dín ìrántí tó ga jù láti 11.47 sí 9.89 GiB.
 
@@ -181,7 +181,7 @@ Ní M3 Max tó ní 48 GB, Whisper tó ti ṣetán béèrè yíyí ojú ìwé l�
 
 ## Iye owó
 
-MuseDesktop jẹ́ ọ̀fẹ́. Àṣẹ àti àwòṣe inú kọ̀ǹpútà kò ná owó API. ChatGPT ń lo ìpín Codex. Ìṣírò USD ní àṣẹ 30 tó gba ìṣẹ́jú àáyá mẹ́fà ní wákàtí kan, ìṣe àti ìtẹ̀lé fún àṣẹ kọ̀ọ̀kan, àti ìpàdé tuntun lẹ́yìn àṣẹ mẹ́ta. Ìlà Gemini Live méjì yàtọ̀ ní ìgbà pínpín.
+MuseDesktop jẹ́ ọ̀fẹ́. Àṣẹ àti àwòṣe inú kọ̀ǹpútà kò ná owó API. Codex ń lo ìpín Codex. Ìṣírò USD ní àṣẹ 30 tó gba ìṣẹ́jú àáyá mẹ́fà ní wákàtí kan, ìṣe àti ìtẹ̀lé fún àṣẹ kọ̀ọ̀kan, àti ìpàdé tuntun lẹ́yìn àṣẹ mẹ́ta. Ìlà Gemini Live méjì yàtọ̀ ní ìgbà pínpín.
 
 | Ìsopọ̀ | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop jẹ́ ọ̀fẹ́. Àṣẹ àti àwòṣe inú kọ̀ǹpútà kò 
 
 ## Ṣíṣe àtúnṣe ìṣòro
 
-Ohùn wà nínú Mac àti Windows. Níbẹ̀, ọ̀rọ̀ rẹ máa ń di ọ̀rọ̀ kíkọ lórí kọ̀ǹpútà rẹ bí o kò bá yí i padà. Nínú ìjíròrò tààrà, ohùn rẹ máa ń lọ sí AI náà. ChatGPT náà máa ń gbọ́ ọ tààrà bí **Turn speech into text on this computer** bá wà ní pípa, bí ó ṣe rí ní ìbẹ̀rẹ̀ lórí Linux. Wo **Settings → Voice** kí o tó sọ̀rọ̀. Bí gbohùngbohùn bá wà ní pípa, ṣí **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Ohùn wà nínú Mac àti Windows. Níbẹ̀, ọ̀rọ̀ rẹ máa ń di ọ̀rọ̀ kíkọ lórí kọ̀ǹpútà rẹ bí o kò bá yí i padà. Nínú ìjíròrò tààrà, ohùn rẹ máa ń lọ sí AI náà. Codex náà máa ń gbọ́ ọ tààrà bí **Turn speech into text on this computer** bá wà ní pípa, bí ó ṣe rí ní ìbẹ̀rẹ̀ lórí Linux. Wo **Settings → Voice** kí o tó sọ̀rọ̀. Bí gbohùngbohùn bá wà ní pípa, ṣí **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

@@ -6,7 +6,7 @@
 
 # MuseDesktop — Die beste Open-Source-Alternative zu OpenAI Skydive
 
-**MuseDesktop ist ein kostenloser KI-Agent für macOS, Windows und Linux.** Sag oder schreib ihm, welche Apps er öffnen, wo er klicken und was er in einzelne Fenster eingeben soll. Nutze [ChatGPT](#models) über Codex oder [Gemini Live](#models). Mit [Ollama](#local) und [Whisper](#local) kannst du offline arbeiten.
+**MuseDesktop ist ein kostenloser KI-Agent für macOS, Windows und Linux.** Sag oder schreib ihm, welche Apps er öffnen, wo er klicken und was er in einzelne Fenster eingeben soll. Nutze [Codex](#models) über Codex oder [Gemini Live](#models). Mit [Ollama](#local) und [Whisper](#local) kannst du offline arbeiten.
 
 **[Download](#install)** · [Einkaufen per Sprache · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Erste Schritte](#start) · [MuseDesktop und OpenAI Skydive im Vergleich](#compare)
 
@@ -38,7 +38,7 @@ Updates findest du im Infobereich oder unter **Settings → More → Updates**. 
 
 ## Einkaufen per Sprache
 
-In der Demo findet MuseDesktop eine rosa Instax Mini 13 bei JB Hi-Fi, öffnet eine Rezension und legt die Kamera auf Nachfrage in den Warenkorb. Die Aufnahme entstand unter Linux mit ChatGPT und GPT-6.3 Astra im Modus Fast. Der Durchlauf dauerte 73 Sekunden. Im 33-Sekunden-Clip wurden Pausen herausgeschnitten und eine synthetische Sprecherstimme sowie Musik ergänzt.
+In der Demo findet MuseDesktop eine rosa Instax Mini 13 bei JB Hi-Fi, öffnet eine Rezension und legt die Kamera auf Nachfrage in den Warenkorb. Die Aufnahme entstand unter Linux mit Codex und GPT-6.3 Astra im Modus Fast. Der Durchlauf dauerte 73 Sekunden. Im 33-Sekunden-Clip wurden Pausen herausgeschnitten und eine synthetische Sprecherstimme sowie Musik ergänzt.
 
 [![Mit Untertiteln ansehen](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -58,7 +58,7 @@ In der Demo findet MuseDesktop eine rosa Instax Mini 13 bei JB Hi-Fi, öffnet ei
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Sprache ist auf Mac und Windows schon dabei. Dort wird standardmäßig auf deinem Rechner in Text umgewandelt, was du sagst. Bei einem Live-Gespräch geht deine Stimme an die jeweilige KI. Auch ChatGPT hört dich direkt, wenn **Turn speech into text on this computer** aus ist. Unter Linux ist das am Anfang so. Sieh unter **Settings → Voice** nach, bevor du sprichst. Ist das Mikrofon aus, öffne **Settings → Access**.
+Sprache ist auf Mac und Windows schon dabei. Dort wird standardmäßig auf deinem Rechner in Text umgewandelt, was du sagst. Bei einem Live-Gespräch geht deine Stimme an die jeweilige KI. Auch Codex hört dich direkt, wenn **Turn speech into text on this computer** aus ist. Unter Linux ist das am Anfang so. Sieh unter **Settings → Voice** nach, bevor du sprichst. Ist das Mikrofon aus, öffne **Settings → Access**.
 
 > [!IMPORTANT]
 > **Stop** beendet die Sitzung. Wenn globale Tastenkürzel funktionieren, drücke innerhalb einer Sekunde zweimal <kbd>Esc</kbd>, um auch die Leiste auszublenden.
@@ -103,11 +103,11 @@ Du kannst auch diese englischen Kurzbefehle nutzen. [`open downloads` · `next t
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Download | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Anbieter und Modelle | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Kosten](#cost) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Download | [macOS · Windows · Linux](#install) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Anbieter und Modelle | [Codex · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Kosten](#cost) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Brauche ich ChatGPT?** Nein. Die integrierten Befehle funktionieren ohne Konto. Für Cloud-Dienste können zusätzliche Kosten anfallen.
+**Brauche ich Codex?** Nein. Die integrierten Befehle funktionieren ohne Konto. Für Cloud-Dienste können zusätzliche Kosten anfallen.
 
 **Funktioniert die Sprachsteuerung offline?** Ja. **Keep it on this Mac** / **this PC** — Privat und kostenlos nach einem Download von 1.9 GB. [Offline arbeiten](#local)
 
@@ -121,7 +121,7 @@ Du kannst auch diese englischen Kurzbefehle nutzen. [`open downloads` · `next t
 
 | **Settings → Your AI** | Anbieter und Modelle |
 | --- | --- |
-| **Use ChatGPT** | Nutzt dein ChatGPT-Abo. |
+| **Use Codex** | Nutzt dein Codex-Abo. |
 | **Keep it on this Mac** / **this PC** | Privat und kostenlos nach einem Download von 1.9 GB. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -166,7 +166,7 @@ Während einer synthetischen Sprachaufnahme wechselte ich den Hintergrund von Bl
 | Gemini 4 Live · Google AI Studio | 0.83 s | **1.31 s** |
 | Gemini 3.8 Live · OpenRouter | 3.47 s | **1.16 s** |
 
-[OpenAI Skydive](https://learn.chatgpt.com/docs/features/skydive) · Ich habe keine öffentliche OpenAI-API für die komplette Sitzung gefunden. Gemini Live empfängt auch während der Aktionen Ton und bis zu ein Bild pro Sekunde. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
+[OpenAI Skydive](https://developers.openai.com/codex) · Ich habe keine öffentliche OpenAI-API für die komplette Sitzung gefunden. Gemini Live empfängt auch während der Aktionen Ton und bis zu ein Bild pro Sekunde. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
 
 Mit geladenem Whisper dauerte „Scroll down“ auf meinem M3 Max mit 48 GB ab Sprachende 369 und beim zweiten Mal 309 ms, ohne Screenshot. Bei sieben Bedienelementen maß ich die Zeit vom Bild im Speicher bis zur geprüften Markierung, einschließlich Fehlversuchen.
 

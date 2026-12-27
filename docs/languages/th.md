@@ -6,7 +6,7 @@
 
 # MuseDesktop — ทางเลือกโอเพนซอร์สที่ดีที่สุดแทน OpenAI Skydive
 
-**MuseDesktop เป็นผู้ช่วย AI ฟรีสำหรับ macOS, Windows และ Linux** สั่งด้วยเสียงหรือพิมพ์ข้อความให้เปิดแอป คลิกปุ่ม และพิมพ์ในหน้าต่างต่าง ๆ ได้ ใช้ [ChatGPT](#connections) ผ่าน Codex หรือเลือก [Gemini Live](#connections) หากต้องการทำงานแบบออฟไลน์ ให้ใช้ [Ollama](#local) และ [Whisper](#local)
+**MuseDesktop เป็นผู้ช่วย AI ฟรีสำหรับ macOS, Windows และ Linux** สั่งด้วยเสียงหรือพิมพ์ข้อความให้เปิดแอป คลิกปุ่ม และพิมพ์ในหน้าต่างต่าง ๆ ได้ ใช้ [Codex](#connections) ผ่าน Codex หรือเลือก [Gemini Live](#connections) หากต้องการทำงานแบบออฟไลน์ ให้ใช้ [Ollama](#local) และ [Whisper](#local)
 
 **[ดาวน์โหลด](#download)** · [ซื้อของด้วยเสียง · 33 วินาที](https://huzaifa818.github.io/musedesktop/#demo) · [เริ่มต้นใช้งาน](#quick-start) · [เปรียบเทียบ MuseDesktop กับ OpenAI Skydive](#compare)
 
@@ -38,7 +38,7 @@
 
 ## ซื้อของด้วยเสียง
 
-ผมให้ MuseDesktop ค้นหากล้อง Instax Mini 13 สีชมพูที่ JB Hi-Fi เปิดหน้ารีวิว แล้วใส่กล้องในรถเข็นก่อนหยุด วิดีโอพร้อมคำบรรยายยาว 33 วินาที ส่วนการใช้งานจริงบน Linux กับ ChatGPT และ GPT-6.3 Astra **Fast** ใช้ 73 วินาที ผมตัดช่วงรอออกบางส่วนและเพิ่มเสียงบรรยายสังเคราะห์กับเพลง [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+ผมให้ MuseDesktop ค้นหากล้อง Instax Mini 13 สีชมพูที่ JB Hi-Fi เปิดหน้ารีวิว แล้วใส่กล้องในรถเข็นก่อนหยุด วิดีโอพร้อมคำบรรยายยาว 33 วินาที ส่วนการใช้งานจริงบน Linux กับ Codex และ GPT-6.3 Astra **Fast** ใช้ 73 วินาที ผมตัดช่วงรอออกบางส่วนและเพิ่มเสียงบรรยายสังเคราะห์กับเพลง [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![ซื้อของด้วยเสียง](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -56,7 +56,7 @@
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mac และ Windows มีระบบเสียงมาให้แล้ว โดยปกติเสียงพูดจะถูกแปลงเป็นข้อความบนคอมพิวเตอร์ของคุณ ในการสนทนาสด เสียงของคุณจะถูกส่งไปยัง AI นั้น ChatGPT ก็ได้ยินคุณโดยตรงเช่นกันเมื่อปิด **Turn speech into text on this computer** ซึ่งบน Linux จะปิดอยู่ตอนเริ่มต้น ดูที่ **Settings → Voice** ก่อนพูด หากไมโครโฟนปิดอยู่ ให้เปิด **Settings → Access**
+Mac และ Windows มีระบบเสียงมาให้แล้ว โดยปกติเสียงพูดจะถูกแปลงเป็นข้อความบนคอมพิวเตอร์ของคุณ ในการสนทนาสด เสียงของคุณจะถูกส่งไปยัง AI นั้น Codex ก็ได้ยินคุณโดยตรงเช่นกันเมื่อปิด **Turn speech into text on this computer** ซึ่งบน Linux จะปิดอยู่ตอนเริ่มต้น ดูที่ **Settings → Voice** ก่อนพูด หากไมโครโฟนปิดอยู่ ให้เปิด **Settings → Access**
 
 > [!IMPORTANT]
 > กด **Stop** ในแถบหรือถาดระบบเพื่อจบเซสชัน ถ้าแป้นลัดส่วนกลางทำงาน กด <kbd>Esc</kbd> เพื่อหยุด และกดซ้ำภายในหนึ่งวินาทีเพื่อซ่อนแถบ สำหรับ Hyprland ตั้ง `musedesktop --stop` ไว้กับ <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> ได้ **Gemini Live และ MiniCPM Live แชร์ไมค์และจอหลักต่อแม้ไม่มีเสียงพูด** MiniCPM ประมวลผลบนเครื่อง หากเปิด **Start listening when MuseDesktop opens** จะเริ่มแชร์ตั้งแต่เปิดแอป ปิดหน้าต่างส่วนตัวและเฝ้าดูแต่ละการกระทำ ปุ่มหยุดย้อนการคลิกหรือกดแป้นที่เกิดไปแล้วไม่ได้
@@ -85,11 +85,11 @@ Mac และ Windows มีระบบเสียงมาให้แล้�
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| ดาวน์โหลด | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| เลือกการเชื่อมต่อและโมเดล | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [ค่าใช้จ่าย](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| ดาวน์โหลด | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| เลือกการเชื่อมต่อและโมเดล | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [ค่าใช้จ่าย](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**จำเป็นต้องใช้ ChatGPT ไหม** ไม่จำเป็น คำสั่งที่มีมาให้ใช้ได้โดยไม่ต้องมีบัญชี บริการคลาวด์อาจคิดค่าใช้จ่ายเพิ่มเติม
+**จำเป็นต้องใช้ Codex ไหม** ไม่จำเป็น คำสั่งที่มีมาให้ใช้ได้โดยไม่ต้องมีบัญชี บริการคลาวด์อาจคิดค่าใช้จ่ายเพิ่มเติม
 
 **สั่งงานด้วยเสียงโดยไม่ต่ออินเทอร์เน็ตได้ไหม** ได้ **Keep it on this Mac** / **this PC** — เป็นส่วนตัวและฟรีหลังดาวน์โหลด 1.9 GB ครั้งเดียว [รันบนเครื่องของคุณ](#local)
 
@@ -103,7 +103,7 @@ Mac และ Windows มีระบบเสียงมาให้แล้�
 
 | **Settings → Your AI** | เลือกการเชื่อมต่อและโมเดล |
 | --- | --- |
-| **Use ChatGPT** | ใช้แพ็กเกจ ChatGPT ของคุณ |
+| **Use Codex** | ใช้แพ็กเกจ Codex ของคุณ |
 | **Keep it on this Mac** / **this PC** | เป็นส่วนตัวและฟรีหลังดาวน์โหลด 1.9 GB ครั้งเดียว |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -159,13 +159,13 @@ Skydive รับฟังและดูหน้าจอได้ระหว
 
 MiniCPM Live ระบุสีใหม่ถูกทั้งหกครั้งหลังโหลดโมเดลไว้แล้ว ค่ามัธยฐานตอบข้อความ 1.31 วินาที การทดลองอีกชุดพบว่า **Memory Saver** ลดหน่วยความจำสูงสุดที่สุ่มวัดจาก 11.47 เป็น 9.89 GiB
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## ค่าใช้จ่าย
 
-MuseDesktop ใช้ฟรี คำสั่งในตัวและโมเดลบนเครื่องไม่มีค่า API ส่วน ChatGPT ใช้โควตา Codex ตารางคิดเป็นดอลลาร์สหรัฐ สำหรับ 30 คำสั่งเสียงชั่วโมงละ 6 วินาทีต่อคำสั่ง แต่ละคำสั่งมีหนึ่งการกระทำและคำตอบตามมา และเริ่มเซสชันใหม่ทุกสามคำสั่ง Gemini Live สองแบบมีจำนวนคำสั่งเท่ากัน แต่เวลาแชร์ต่างกัน
+MuseDesktop ใช้ฟรี คำสั่งในตัวและโมเดลบนเครื่องไม่มีค่า API ส่วน Codex ใช้โควตา Codex ตารางคิดเป็นดอลลาร์สหรัฐ สำหรับ 30 คำสั่งเสียงชั่วโมงละ 6 วินาทีต่อคำสั่ง แต่ละคำสั่งมีหนึ่งการกระทำและคำตอบตามมา และเริ่มเซสชันใหม่ทุกสามคำสั่ง Gemini Live สองแบบมีจำนวนคำสั่งเท่ากัน แต่เวลาแชร์ต่างกัน
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ MuseDesktop ใช้ฟรี คำสั่งในตัวและโม�
 
 ## การแก้ปัญหา
 
-Mac และ Windows มีระบบเสียงมาให้แล้ว โดยปกติเสียงพูดจะถูกแปลงเป็นข้อความบนคอมพิวเตอร์ของคุณ ในการสนทนาสด เสียงของคุณจะถูกส่งไปยัง AI นั้น ChatGPT ก็ได้ยินคุณโดยตรงเช่นกันเมื่อปิด **Turn speech into text on this computer** ซึ่งบน Linux จะปิดอยู่ตอนเริ่มต้น ดูที่ **Settings → Voice** ก่อนพูด หากไมโครโฟนปิดอยู่ ให้เปิด **Settings → Access** [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mac และ Windows มีระบบเสียงมาให้แล้ว โดยปกติเสียงพูดจะถูกแปลงเป็นข้อความบนคอมพิวเตอร์ของคุณ ในการสนทนาสด เสียงของคุณจะถูกส่งไปยัง AI นั้น Codex ก็ได้ยินคุณโดยตรงเช่นกันเมื่อปิด **Turn speech into text on this computer** ซึ่งบน Linux จะปิดอยู่ตอนเริ่มต้น ดูที่ **Settings → Voice** ก่อนพูด หากไมโครโฟนปิดอยู่ ให้เปิด **Settings → Access** [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

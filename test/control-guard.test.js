@@ -122,7 +122,7 @@ test("sharing is explicit, and changing a custom destination revokes it", () => 
   assert.equal(
     saveConfig(
       consent,
-      { ...prefs, provider: "chatgpt", model: "vision" },
+      { ...prefs, provider: "codex", model: "vision" },
       {},
       {},
     ).shareControls,
@@ -134,7 +134,7 @@ test("the choice to share names isn’t saved for an AI that doesn’t get them"
     ["gemini", "gemini-4-live", false],
     ["minicpm", "MiniCPM-o 4.5", false],
     ["routerlive", "google/gemini-3.8-live", true],
-    ["chatgpt", "vision", true],
+    ["codex", "vision", true],
   ]) {
     const prefs = { provider, model, preferences: "", shareControls: true };
     const env = {
@@ -334,7 +334,7 @@ test("an approval applies once to the original target and cannot come from model
   assert(!needsReview({ action: "scroll", dy: 100 }));
 });
 test("action approval level is saved and never loosens by itself", () => {
-  const prefs = { provider: "chatgpt", model: "vision", preferences: "" };
+  const prefs = { provider: "codex", model: "vision", preferences: "" };
   assert.equal(saveConfig({}, prefs, {}, {}).reviewMode, "matters");
   // Earlier versions offered “clicks”, or saved nothing. Both now ask only
   // when it matters.
@@ -360,14 +360,14 @@ test("action approval level is saved and never loosens by itself", () => {
 });
 test("an update asks less only once, and never overrides a later choice", () => {
   // 0.8.0 saved “all” for everyone, so it isn't known to be a choice.
-  const old = { reviewMode: "all", provider: "chatgpt" };
+  const old = { reviewMode: "all", provider: "codex" };
   const updated = askLess(old);
   assert.deepEqual(updated, { ...old, reviewMode: "matters", asksLess: false });
   assert.equal(askLess(updated), updated);
   // Choosing every click again stays, through restarts and a new AI.
   const chosen = setOption(updated, "reviewMode", "all");
   assert.equal(askLess(chosen).reviewMode, "all");
-  const prefs = { provider: "chatgpt", model: "vision", preferences: "" };
+  const prefs = { provider: "codex", model: "vision", preferences: "" };
   const saved = saveConfig(chosen, { ...prefs, reviewMode: "all" }, {}, {});
   assert.equal(askLess(saved).reviewMode, "all");
   // So does choosing it in a new setup.
@@ -384,16 +384,16 @@ test("a new connection or custom API root resets action approval", () => {
     encryptString: (text) => Buffer.from(text),
     decryptString: (secret) => secret.toString(),
   };
-  const chatgpt = {
-    provider: "chatgpt",
+  const codex = {
+    provider: "codex",
     model: "mock",
     preferences: "",
     reviewMode: "never",
   };
-  let saved = saveConfig({}, chatgpt, storage, {});
+  let saved = saveConfig({}, codex, storage, {});
   assert.equal(saved.reviewMode, "never");
   assert.equal(
-    saveConfig(saved, { ...chatgpt, slow: true }, storage, {}).reviewMode,
+    saveConfig(saved, { ...codex, slow: true }, storage, {}).reviewMode,
     "never",
   );
   const custom = {
@@ -419,14 +419,14 @@ test("a new connection or custom API root resets action approval", () => {
     {},
   );
   assert.equal(saved.reviewMode, "matters");
-  saved = saveConfig(saved, { ...chatgpt, reviewMode: "never" }, storage, {});
+  saved = saveConfig(saved, { ...codex, reviewMode: "never" }, storage, {});
   assert.equal(saved.reviewMode, "matters");
-  saved = saveConfig(saved, { ...chatgpt, reviewMode: "never" }, storage, {});
+  saved = saveConfig(saved, { ...codex, reviewMode: "never" }, storage, {});
   assert.equal(saved.reviewMode, "never");
   saved = saveConfig(saved, custom, storage, {});
   assert.equal(saved.reviewMode, "matters");
   // Moving to another AI never turns off questions someone asked for.
-  saved = saveConfig(saved, { ...chatgpt, reviewMode: "all" }, storage, {});
+  saved = saveConfig(saved, { ...codex, reviewMode: "all" }, storage, {});
   assert.equal(saved.reviewMode, "all");
 });
 test("action approval levels ask for the selected subset of actions", async () => {

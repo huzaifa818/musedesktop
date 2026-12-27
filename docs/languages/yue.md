@@ -6,7 +6,7 @@
 
 # MuseDesktop — OpenAI Skydive 嘅最佳開源替代方案
 
-**MuseDesktop 係免費嘅 AI 桌面助手，支援 macOS、Windows 同 Linux。** 你可以用把聲或者打字叫佢開程式、撳掣，仲可以喺唔同視窗入面打字。你可以經 Codex 用 [ChatGPT](#connections)，或者揀 [Gemini Live](#connections)。想離線用，就配搭 [Ollama](#local) 同 [Whisper](#local)。
+**MuseDesktop 係免費嘅 AI 桌面助手，支援 macOS、Windows 同 Linux。** 你可以用把聲或者打字叫佢開程式、撳掣，仲可以喺唔同視窗入面打字。你可以經 Codex 用 [Codex](#connections)，或者揀 [Gemini Live](#connections)。想離線用，就配搭 [Ollama](#local) 同 [Whisper](#local)。
 
 **[下載](#download)** · [用把聲買嘢 · 33 秒](https://huzaifa818.github.io/musedesktop/#demo) · [快速上手](#quick-start) · [MuseDesktop 同 OpenAI Skydive 有咩分別？](#compare)
 
@@ -38,7 +38,7 @@ Mac 同 Windows 嘅下載檔都有簽署。Apple 已經公證 Mac 應用程式�
 
 ## 用把聲買嘢
 
-我叫 MuseDesktop 喺 JB Hi-Fi 搵粉紅色 Instax Mini 13、打開評價，再將部相機放入購物車，去到落單前就停咗。有字幕嘅示範片長 33 秒。實際喺 Linux 用 ChatGPT 同 GPT-6.3 Astra **Fast** 做嗰次用咗 73 秒。我剪走咗等候，仲加咗合成旁白同音樂。[MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+我叫 MuseDesktop 喺 JB Hi-Fi 搵粉紅色 Instax Mini 13、打開評價，再將部相機放入購物車，去到落單前就停咗。有字幕嘅示範片長 33 秒。實際喺 Linux 用 Codex 同 GPT-6.3 Astra **Fast** 做嗰次用咗 73 秒。我剪走咗等候，仲加咗合成旁白同音樂。[MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![用把聲買嘢](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -56,7 +56,7 @@ Mac 同 Windows 嘅下載檔都有簽署。Apple 已經公證 Mac 應用程式�
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己部電腦度變成文字。用即時對話嘅話，你把聲會傳去嗰個 AI。如果 **Turn speech into text on this computer** 熄咗，ChatGPT 都會直接聽到你把聲，Linux 一開始就係咁。講嘢之前睇下 **Settings → Voice**。如果咪高峰熄咗，就打開 **Settings → Access**。
+Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己部電腦度變成文字。用即時對話嘅話，你把聲會傳去嗰個 AI。如果 **Turn speech into text on this computer** 熄咗，Codex 都會直接聽到你把聲，Linux 一開始就係咁。講嘢之前睇下 **Settings → Voice**。如果咪高峰熄咗，就打開 **Settings → Access**。
 
 > [!IMPORTANT]
 > 喺指令列或系統匣撳 **Stop** 完結連線。全域快捷鍵用到嘅話，撳 <kbd>Esc</kbd> 停低，1 秒內再撳一次收埋指令列。Hyprland 可以用 <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> 行 `musedesktop --stop`。**Gemini Live 同 MiniCPM Live 就算冇人講嘢，都會共享咪高峰同主畫面。** MiniCPM 喺本機處理。開咗 **Start listening when MuseDesktop opens** 就會一開應用程式開始共享。關埋有私人資料嘅視窗，睇住佢做。已經撳咗嘅掣或者打咗嘅字唔會因為停止而還原。
@@ -85,11 +85,11 @@ Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己�
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| 下載 | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| 揀連線同模型 | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [費用](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| 下載 | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| 揀連線同模型 | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [費用](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**一定要用 ChatGPT 嗎？** 唔使。內置指令唔需要帳戶。雲端服務可能會另外收費。
+**一定要用 Codex 嗎？** 唔使。內置指令唔需要帳戶。雲端服務可能會另外收費。
 
 **冇上網都可以用把聲控制電腦嗎？** 得。 **Keep it on this Mac** / **this PC** — 下載一次 1.9 GB 之後，私隱又免費。 [喺自己部機度行](#local)
 
@@ -103,7 +103,7 @@ Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己�
 
 | **Settings → Your AI** | 揀連線同模型 |
 | --- | --- |
-| **Use ChatGPT** | 用你嘅 ChatGPT 計劃。 |
+| **Use Codex** | 用你嘅 Codex 計劃。 |
 | **Keep it on this Mac** / **this PC** | 下載一次 1.9 GB 之後，私隱又免費。 |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -159,13 +159,13 @@ Skydive 做緊嘢都可以一邊聽同睇，我當時搵唔到 OpenAI 有畀成�
 
 MiniCPM Live 預先載好後六次都答中咗新顏色，出文字嘅中位數係 1.31 秒。另一次量度，Studio 嘅 **Memory Saver** 將伺服器嘅取樣記憶體峰值由 11.47 GiB 減到 9.89 GiB。
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## 費用
 
-MuseDesktop 免費。內置指令同本機模型冇 API 費，ChatGPT 會用 Codex 額度。下面係美元估算，每小時 30 條、每條 6 秒嘅語音指令，各有一個動作同一次後續答覆，每三條開過個連線。Gemini Live 兩行嘅指令數一樣，收費差別係共享咗幾耐。
+MuseDesktop 免費。內置指令同本機模型冇 API 費，Codex 會用 Codex 額度。下面係美元估算，每小時 30 條、每條 6 秒嘅語音指令，各有一個動作同一次後續答覆，每三條開過個連線。Gemini Live 兩行嘅指令數一樣，收費差別係共享咗幾耐。
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ MuseDesktop 免費。內置指令同本機模型冇 API 費，ChatGPT 會用 Cod
 
 ## 有問題點算
 
-Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己部電腦度變成文字。用即時對話嘅話，你把聲會傳去嗰個 AI。如果 **Turn speech into text on this computer** 熄咗，ChatGPT 都會直接聽到你把聲，Linux 一開始就係咁。講嘢之前睇下 **Settings → Voice**。如果咪高峰熄咗，就打開 **Settings → Access**。 [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己部電腦度變成文字。用即時對話嘅話，你把聲會傳去嗰個 AI。如果 **Turn speech into text on this computer** 熄咗，Codex 都會直接聽到你把聲，Linux 一開始就係咁。講嘢之前睇下 **Settings → Voice**。如果咪高峰熄咗，就打開 **Settings → Access**。 [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

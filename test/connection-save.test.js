@@ -88,7 +88,7 @@ function session(initial = {}, env = {}, file) {
   const boot = compileFunction(
     readFileSync(filename, "utf8") +
       `\nconfigPath = file;
-      config = { provider: "chatgpt", ...initial };
+      config = { provider: "codex", ...initial };
       setup = { owns: () => true, send() {}, ended() {}, stopTrial() {} };
       settings = () => ({ provider: provider(), model: config.models?.[provider()] });`,
     ["require", "process", "initial", "file"],
@@ -138,12 +138,12 @@ test("More models checks just the chosen local model before switching", async ()
   );
 });
 
-test("a ChatGPT model change requires a current, available vision model", async () => {
+test("a Codex model change requires a current, available vision model", async () => {
   const { invoke, writes, catalogs } = session({
-    provider: "chatgpt",
-    models: { chatgpt: "current" },
+    provider: "codex",
+    models: { codex: "current" },
   });
-  const choose = (model) => invoke("connect", { connection: "chatgpt", model });
+  const choose = (model) => invoke("connect", { connection: "codex", model });
   const data = [
     { model: "hidden", hidden: true, inputModalities: ["image"] },
     { model: "text", inputModalities: ["text"] },
@@ -153,7 +153,7 @@ test("a ChatGPT model change requires a current, available vision model", async 
     const pending = choose(id);
     await Promise.resolve();
     catalogs.shift()?.resolve({ data });
-    await assert.rejects(pending, /available ChatGPT vision model/);
+    await assert.rejects(pending, /available Codex vision model/);
     assert.equal(writes.length, 0);
   }
   const pending = choose("available");
@@ -169,26 +169,23 @@ test("a ChatGPT model change requires a current, available vision model", async 
   assert.equal(await late, null);
   assert.deepEqual(
     writes.map((w) => w.provider),
-    ["chatgpt", "here"],
+    ["codex", "here"],
   );
 });
 
 test("a model that an old Codex doesn't know says how to get it", async () => {
   const { invoke, writes, catalogs, codex } = session({
-    models: { chatgpt: "gpt-5.5" },
+    models: { codex: "gpt-5.5" },
   });
   codex.outdated = true;
   const pending = invoke("connect", {
-    connection: "chatgpt",
+    connection: "codex",
     model: "gpt-6.1-terra",
   });
   await Promise.resolve();
   const data = [{ model: "gpt-5.5", inputModalities: ["image"] }];
   catalogs.shift().resolve({ data });
-  await assert.rejects(
-    pending,
-    /needs a newer ChatGPT connector\. Press Switch/,
-  );
+  await assert.rejects(pending, /needs a newer Codex connector\. Press Switch/);
   assert.equal(writes.length, 0);
 });
 
@@ -264,7 +261,7 @@ test("a partial settings write or failed replacement preserves the saved prefere
 test("Switch AI can check an inactive OpenRouter environment key without exposing it", async () => {
   const env = { OPENROUTER_API_KEY: "sk-or-synthetic" };
   const initial = {
-    provider: "chatgpt",
+    provider: "codex",
     models: { openrouter: "test/vision" },
   };
   const { checks, writes, invoke } = session(initial, env);
@@ -320,7 +317,7 @@ test("Switch AI can check an inactive OpenRouter environment key without exposin
   await failed;
   assert.equal(router.disabled, false);
   assert.deepEqual(writes, []);
-  assert.equal(ui.prefs.provider, "chatgpt");
+  assert.equal(ui.prefs.provider, "codex");
   const accepted = router.onclick();
   checks[1].resolve();
   await accepted;
@@ -403,7 +400,7 @@ test("the latest key check keeps settings changed while it ran", async () => {
 test("a key change keeps the current provider’s consent and a switch respects an opt-out", async () => {
   for (const same of [true, false]) {
     const { checks, writes, invoke, connect } = session({
-      provider: same ? "openai" : "chatgpt",
+      provider: same ? "openai" : "codex",
     });
     const pending = connect("vision");
     invoke("set", "autoListen", same);

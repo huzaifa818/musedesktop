@@ -122,7 +122,7 @@ test("local providers are only used when chosen", () => {
   const ollama = selectProvider({ provider: "ollama" }, {});
   assert.equal(ollama.model, "qwen3-vl:2b-instruct");
   assert.equal(ollama.key, "");
-  assert.equal(selectProvider({ provider: "chatgpt" }, {}).model, "");
+  assert.equal(selectProvider({ provider: "codex" }, {}).model, "");
   assert.throws(
     () => selectProvider({ provider: "openrouter" }, {}),
     /Set OPENROUTER_API_KEY to use openrouter\./,
@@ -142,7 +142,7 @@ test("without a key the error lists every variable and exits 2", async () => {
     "AI_GATEWAY_API_KEY",
     "MUSEDESKTOP_CUSTOM_BASE_URL",
     "MUSEDESKTOP_CUSTOM_API_KEY",
-    "--provider ollama|chatgpt",
+    "--provider ollama|codex",
   ])
     assert.match(run.stderr(), new RegExp(name.replace("|", "\\|")));
 });

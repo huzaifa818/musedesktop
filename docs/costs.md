@@ -44,7 +44,7 @@ I calculated each total before rounding. The five- and eight-hour columns repeat
 
 - **Built-in commands** like `open calculator` and `screenshot` run on your computer for free.
 - **[Ollama, MonstarX Studio and MiniCPM Live](local.md)** run on your computer. There’s no per-request fee. You supply the hardware, electricity and model downloads.
-- **ChatGPT via Codex** uses your [plan allowance](https://developers.openai.com/codex/pricing/). Within that allowance there’s no separate API bill. Fast and Ultrafast can use more of your allowance. I left subscriptions and extra credits out of the table because limits and model access vary by plan.
+- **Codex via Codex** uses your [plan allowance](https://developers.openai.com/codex/pricing/). Within that allowance there’s no separate API bill. Fast and Ultrafast can use more of your allowance. I left subscriptions and extra credits out of the table because limits and model access vary by plan.
 
 ## What changes with Gemini Live?
 
@@ -56,7 +56,7 @@ The calculator uses the same published rates for [Gemini 4 Live on Google AI Stu
 - **Replies.** Gemini Live generates audio even though MuseDesktop shows you the transcript. I allowed two seconds of generated speech per command and 100 text tokens per response for tool arguments, reasoning and transcripts.
 - **History.** The calculator assumes the provider [processes the session history again](https://docs.cloud.google.com/gemini/platform/models/live-api/best-practices) for each response. That includes instructions, earlier frames, audio and the results of desktop actions.
 
-Press **Stop** when you step away. OpenAI Realtime also streams your microphone while it’s listening. ChatGPT gets voice clips after a pause when **Settings → Voice → Turn speech into text on this computer** is off. On Linux, an OpenRouter model that understands speech gets them too. Background speech can trigger requests.
+Press **Stop** when you step away. OpenAI Realtime also streams your microphone while it’s listening. Codex gets voice clips after a pause when **Settings → Voice → Turn speech into text on this computer** is off. On Linux, an OpenRouter model that understands speech gets them too. Background speech can trigger requests.
 
 ## Published rates
 

@@ -63,7 +63,7 @@ test("a broken npm launcher on Mac cannot block another CLI or setup", () => {
   files.set("relative/node", "executable");
   files.set(brew, "directory");
   files.set("/sample/.local/bin/node", "not executable");
-  assert.throws(command, /Sign in with ChatGPT/);
+  assert.throws(command, /Sign in with Codex/);
   const native = "/usr/local/bin/codex";
   files.set(native, "executable");
   assert.deepEqual(command(), [native, []]);

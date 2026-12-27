@@ -6,7 +6,7 @@
 
 # MuseDesktop — Lenaneo le molemo ka ho fetisisa la khoutu e bulehileng le ka nkelang OpenAI Skydive sebaka
 
-**MuseDesktop ke mothusi oa AI oa mahala bakeng sa macOS, Windows le Linux.** Mo kope ka lentsoe kapa ka mongolo ho bula mananeo, ho tobetsa likonopo le ho thaepa lifensetereng tse fapaneng. Sebelisa [ChatGPT](#connections) ka Codex kapa khetha [Gemini Live](#connections). Ha u se na inthanete, sebelisa [Ollama](#local) le [Whisper](#local).
+**MuseDesktop ke mothusi oa AI oa mahala bakeng sa macOS, Windows le Linux.** Mo kope ka lentsoe kapa ka mongolo ho bula mananeo, ho tobetsa likonopo le ho thaepa lifensetereng tse fapaneng. Sebelisa [Codex](#connections) ka Codex kapa khetha [Gemini Live](#connections). Ha u se na inthanete, sebelisa [Ollama](#local) le [Whisper](#local).
 
 **[Khoasolla](#download)** · [Reka ka lentsoe · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Qala ho sebelisa](#quick-start) · [Papiso ea MuseDesktop le OpenAI Skydive](#compare)
 
@@ -46,7 +46,7 @@ Batla dintlafatso ho tray kapa ho **Settings → More → Updates**. MuseDesktop
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Lentswe le kenyelleditswe ho Mac le Windows. Moo, puo ya hao ka tlwaelo e fetolwa mongolo khomphuteng ya hao. Puisanong ya kotloloho, lentswe la hao le ya ho AI eo. ChatGPT le yona e o utlwa ka kotloloho ha **Turn speech into text on this computer** e timilwe, jwalo ka qalong ho Linux. Sheba **Settings → Voice** pele o bua. Ha maekrofouno e timilwe, bula **Settings → Access**.
+Lentswe le kenyelleditswe ho Mac le Windows. Moo, puo ya hao ka tlwaelo e fetolwa mongolo khomphuteng ya hao. Puisanong ya kotloloho, lentswe la hao le ya ho AI eo. Codex le yona e o utlwa ka kotloloho ha **Turn speech into text on this computer** e timilwe, jwalo ka qalong ho Linux. Sheba **Settings → Voice** pele o bua. Ha maekrofouno e timilwe, bula **Settings → Access**.
 
 ### Sebelisa puo ea hao
 
@@ -101,11 +101,11 @@ Pontšong MuseDesktop e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maiku
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Khoasolla | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Khetha khokahanyo | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Litšenyehelo](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Khoasolla | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Khetha khokahanyo | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Litšenyehelo](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Na ke hloka ChatGPT?** Che. Litaelo tse seng li le lenaneong li sebetsa ntle le ak’haonte. Litšebeletso tsa cloud li ka u lefisa chelete e eketsehileng.
+**Na ke hloka Codex?** Che. Litaelo tse seng li le lenaneong li sebetsa ntle le ak’haonte. Litšebeletso tsa cloud li ka u lefisa chelete e eketsehileng.
 
 **Na nka fana ka litaelo ka lentsoe ntle le inthanete?** E. **Keep it on this Mac** / **this PC** — Ke ya lekunutu ebile ke ya mahala kamora ho jarolla 1.9 GB hanngwe. [Mehlala e sebetsang k’homphieutheng](#local)
 
@@ -119,7 +119,7 @@ Pontšong MuseDesktop e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maiku
 
 | **Settings → Your AI** | Khetha khokahanyo |
 | --- | --- |
-| **Use ChatGPT** | E sebedisa moralo wa hao wa ChatGPT. |
+| **Use Codex** | E sebedisa moralo wa hao wa Codex. |
 | **Keep it on this Mac** / **this PC** | Ke ya lekunutu ebile ke ya mahala kamora ho jarolla 1.9 GB hanngwe. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live le MiniCPM Live li arolelana maekrofono le skrine se seholo leha u k
 
 ## Lebelo la karabo
 
-Tekong, bokamorao bo ile ba fetoha ho tloha boputsoa ho ea bofubelu nakong ea puo. Likarabo tse robeli li itse bofubelu. Ho hokela le ho fihla kopong ea pele ho tloha pheletsong ea puo ho nkile 0.83 le 1.31 s ho Gemini 4 Live, 3.47 le 1.16 s ho Gemini 3.8 Live ka OpenRouter. Ho tobetsa ha hoa baloa. Gemini e lekanyelitsoe ho [setšoantšo se le seng ka motsotsoana](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Teko ea [Skydive](https://learn.chatgpt.com/docs/features/skydive) e lekanya ho bona phetoho le ho tobetsa.
+Tekong, bokamorao bo ile ba fetoha ho tloha boputsoa ho ea bofubelu nakong ea puo. Likarabo tse robeli li itse bofubelu. Ho hokela le ho fihla kopong ea pele ho tloha pheletsong ea puo ho nkile 0.83 le 1.31 s ho Gemini 4 Live, 3.47 le 1.16 s ho Gemini 3.8 Live ka OpenRouter. Ho tobetsa ha hoa baloa. Gemini e lekanyelitsoe ho [setšoantšo se le seng ka motsotsoana](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Teko ea [Skydive](https://developers.openai.com/codex) e lekanya ho bona phetoho le ho tobetsa.
 
 Ho M3 Max ea 48 GB, Whisper e loketseng e kopile ho theosa leqephe ka mor’a 369 ms ho tloha molumong oa ho qetela, le 309 ms lekhetlong le latelang. Ha ho setšoantšo se hlokahalang. `label` e bile le 7.7 ms bohareng ba liteko tse 20. Tafole e akaretsa liteko tse supileng moetsong ka mong, ho tloha setšoantšong memoring ho isa netefatsong ea letšoao. MiniCPM e khethollotse ’mala o mocha litekong tse tšeletseng ho tse tšeletseng, bohareng ba 1.31 s. Tekong e ’ngoe Memory Saver e theotse memori e holimo ho tloha ho 11.47 ho ea ho 9.89 GiB.
 
@@ -181,7 +181,7 @@ Ho M3 Max ea 48 GB, Whisper e loketseng e kopile ho theosa leqephe ka mor’a 36
 
 ## Litšenyehelo
 
-MuseDesktop ke mahala. Litaelo le mehlala ea lehae ha li lefelle API. ChatGPT e sebelisa kabelo ea Codex. Khakanyo ka USD e sebelisa litaelo tse 30 tsa metsotsoana e tšeletseng ka hora, ketso le tlhahlobo ka taelo le seboka se secha ka litaelo tse tharo. Mela ea Gemini Live e fapana ka nako ea ho arolelana.
+MuseDesktop ke mahala. Litaelo le mehlala ea lehae ha li lefelle API. Codex e sebelisa kabelo ea Codex. Khakanyo ka USD e sebelisa litaelo tse 30 tsa metsotsoana e tšeletseng ka hora, ketso le tlhahlobo ka taelo le seboka se secha ka litaelo tse tharo. Mela ea Gemini Live e fapana ka nako ea ho arolelana.
 
 | Khokahanyo | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop ke mahala. Litaelo le mehlala ea lehae ha li lefelle API. ChatGPT e 
 
 ## Ho rarolla mathata
 
-Lentswe le kenyelleditswe ho Mac le Windows. Moo, puo ya hao ka tlwaelo e fetolwa mongolo khomphuteng ya hao. Puisanong ya kotloloho, lentswe la hao le ya ho AI eo. ChatGPT le yona e o utlwa ka kotloloho ha **Turn speech into text on this computer** e timilwe, jwalo ka qalong ho Linux. Sheba **Settings → Voice** pele o bua. Ha maekrofouno e timilwe, bula **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Lentswe le kenyelleditswe ho Mac le Windows. Moo, puo ya hao ka tlwaelo e fetolwa mongolo khomphuteng ya hao. Puisanong ya kotloloho, lentswe la hao le ya ho AI eo. Codex le yona e o utlwa ka kotloloho ha **Turn speech into text on this computer** e timilwe, jwalo ka qalong ho Linux. Sheba **Settings → Voice** pele o bua. Ha maekrofouno e timilwe, bula **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

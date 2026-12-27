@@ -103,7 +103,7 @@ function command() {
     if (win && existsSync(js)) return ["node.exe", [js]];
   }
   throw Error(
-    "Sign in with ChatGPT in Settings first. MuseDesktop adds the Codex CLI for you.",
+    "Sign in with Codex in Settings first. MuseDesktop adds the Codex CLI for you.",
   );
 }
 
@@ -218,7 +218,7 @@ class Server {
     const res = await this.request("account/read", {
       refreshToken: false,
     });
-    return res?.account?.type === "chatgpt";
+    return res?.account?.type === "codex";
   }
   close(message) {
     if (this.closed) return;
@@ -328,7 +328,7 @@ class Subscription {
   }
   async start() {
     if (!(await this.server.account()))
-      throw Error("Sign in with ChatGPT in MuseDesktop Settings.");
+      throw Error("Sign in with Codex in MuseDesktop Settings.");
     const cwd = tmpdir();
     const [{ data }, mcp_servers] = await Promise.all([
       this.server.request("model/list"),
@@ -342,7 +342,7 @@ class Subscription {
       throw Error(
         this.server.outdated
           ? needsNewer
-          : "Select an available ChatGPT vision model in Settings.",
+          : "Select an available Codex vision model in Settings.",
       );
     this.hasAudio = model.audio;
     // Recheck the live account catalog before requesting higher usage.
@@ -403,7 +403,7 @@ class Subscription {
     if (this.localVoice) return ready("whisper", this.request);
     if (!this.hasAudio)
       throw Error(
-        "This ChatGPT model can’t hear you. Open Settings → Voice and turn speech into text on this computer.",
+        "This Codex model can’t hear you. Open Settings → Voice and turn speech into text on this computer.",
       );
   }
   audio(bytes) {
@@ -418,7 +418,7 @@ class Subscription {
         ? (pending?.controller ?? new AbortController())
         : null;
     if (turnController) this.voiceTurn = turnController;
-    if (!this.threadId) this.status("Connecting to ChatGPT…");
+    if (!this.threadId) this.status("Connecting to Codex…");
     await this.ready;
     if (this.closed || g !== this.generation) return;
     this.arm();
@@ -613,11 +613,10 @@ class Subscription {
     )
       active.reply = p.item.text;
     if (method === "turn/completed") {
-      if (active.pending)
-        throw Error("ChatGPT ended the turn during an action.");
+      if (active.pending) throw Error("Codex ended the turn during an action.");
       this.current = null;
       if (p.turn?.status !== "completed") {
-        const reason = p.turn?.error?.message || "ChatGPT request interrupted.";
+        const reason = p.turn?.error?.message || "Codex request interrupted.";
         throw Error(
           this.server.outdated && refusedModel.test(reason)
             ? needsNewer

@@ -32,7 +32,7 @@ const providers = {
     options: (env) => ({ baseUrl: env.MUSEDESKTOP_CUSTOM_BASE_URL }),
   },
   ollama: { Client: () => require("../local-vision") },
-  chatgpt: { Client: () => require("../codex").Subscription },
+  codex: { Client: () => require("../codex").Subscription },
 };
 
 const usageError = (message) => Object.assign(Error(message), { exit: 2 });
@@ -290,7 +290,7 @@ function createSession({
     done: (text) => settle(current, { ok: true, text }),
     error(message) {
       client = null;
-      if (provider.id === "chatgpt" && /Sign in with ChatGPT/.test(message))
+      if (provider.id === "codex" && /Sign in with Codex/.test(message))
         message += " Run codex login first.";
       settle(current, { ok: false, message });
     },

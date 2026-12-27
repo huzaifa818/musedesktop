@@ -6,7 +6,7 @@
 
 # MuseDesktop — OpenAI Skydive üçün ən yaxşı açıq mənbəli alternativ
 
-**MuseDesktop macOS, Windows və Linux üçün pulsuz süni intellekt köməkçisidir.** Səsli və ya yazılı əmrlə tətbiqləri açdırın, müxtəlif pəncərələrdə klikləyin və mətn daxil edin. Codex vasitəsilə [ChatGPT](#connections)-dən və ya [Gemini Live](#connections)-dan istifadə edin. İnternetsiz işləmək üçün [Ollama](#local) və [Whisper](#local)-i seçin.
+**MuseDesktop macOS, Windows və Linux üçün pulsuz süni intellekt köməkçisidir.** Səsli və ya yazılı əmrlə tətbiqləri açdırın, müxtəlif pəncərələrdə klikləyin və mətn daxil edin. Codex vasitəsilə [Codex](#connections)-dən və ya [Gemini Live](#connections)-dan istifadə edin. İnternetsiz işləmək üçün [Ollama](#local) və [Whisper](#local)-i seçin.
 
 **[Yükləmə](#download)** · [Səslə alış-veriş · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [İlk quraşdırma](#quick-start) · [MuseDesktop və OpenAI Skydive müqayisəsi](#compare)
 
@@ -46,7 +46,7 @@ Yeniləmələri sistem panelində və ya **Settings → More → Updates** bölm
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Səs Mac və Windows-a daxildir. Orada danışığınız standart olaraq kompüterinizdə mətnə çevrilir. Canlı söhbətdə səsiniz həmin süni intellektə gedir. **Turn speech into text on this computer** söndürülübsə, ChatGPT də sizi birbaşa eşidir. Linux-da əvvəlcə belədir. Danışmazdan əvvəl **Settings → Voice** bölməsinə baxın. Mikrofon söndürülübsə, **Settings → Access** açın.
+Səs Mac və Windows-a daxildir. Orada danışığınız standart olaraq kompüterinizdə mətnə çevrilir. Canlı söhbətdə səsiniz həmin süni intellektə gedir. **Turn speech into text on this computer** söndürülübsə, Codex də sizi birbaşa eşidir. Linux-da əvvəlcə belədir. Danışmazdan əvvəl **Settings → Voice** bölməsinə baxın. Mikrofon söndürülübsə, **Settings → Access** açın.
 
 ### Öz dilinizdə istifadə
 
@@ -101,11 +101,11 @@ Nümayişdə MuseDesktop JB Hi-Fi-də çəhrayı Instax Mini 13 tapır, rəylər
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Yükləmə | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Bağlantı seçimi | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Xərclər](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Yükləmə | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Bağlantı seçimi | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Xərclər](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**ChatGPT lazımdırmı?** Xeyr. Daxili əmrlər hesab olmadan işləyir. Bulud xidmətləri ödənişli ola bilər.
+**Codex lazımdırmı?** Xeyr. Daxili əmrlər hesab olmadan işləyir. Bulud xidmətləri ödənişli ola bilər.
 
 **İnternetsiz səsli əmrlər verə bilərəmmi?** Bəli. **Keep it on this Mac** / **this PC** — Bir dəfəlik 1.9 GB yükləmədən sonra məxfi və pulsuzdur. [Yerli modellər](#local)
 
@@ -119,7 +119,7 @@ Nümayişdə MuseDesktop JB Hi-Fi-də çəhrayı Instax Mini 13 tapır, rəylər
 
 | **Settings → Your AI** | Bağlantı seçimi |
 | --- | --- |
-| **Use ChatGPT** | ChatGPT planınızdan istifadə edir. |
+| **Use Codex** | Codex planınızdan istifadə edir. |
 | **Keep it on this Mac** / **this PC** | Bir dəfəlik 1.9 GB yükləmədən sonra məxfi və pulsuzdur. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -163,7 +163,7 @@ Gemini Live və MiniCPM Live siz susanda belə mikrofonu və əsas ekranı payla
 
 ## Cavab sürəti
 
-Sınaq masaüstündə səs yazısının ortasında fon göydən qırmızıya dəyişdirildi. Səkkiz cavabın hamısı qırmızı oldu. Bağlantı və danışıq sonundan ilk fəaliyyət tələbinə qədər median Google Gemini 4 Live üçün 0.83 və 1.31 s, OpenRouter Gemini 3.8 Live üçün 3.47 və 1.16 s idi. Klikin özü hesablanmadı. Gemini Live [saniyədə bir kadr](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ötürür. [Skydive](https://learn.chatgpt.com/docs/features/skydive) işləyərkən ekranı izləyir. OpenAI sınağı yeni məlumatı görməkdən klikə qədər ölçür.
+Sınaq masaüstündə səs yazısının ortasında fon göydən qırmızıya dəyişdirildi. Səkkiz cavabın hamısı qırmızı oldu. Bağlantı və danışıq sonundan ilk fəaliyyət tələbinə qədər median Google Gemini 4 Live üçün 0.83 və 1.31 s, OpenRouter Gemini 3.8 Live üçün 3.47 və 1.16 s idi. Klikin özü hesablanmadı. Gemini Live [saniyədə bir kadr](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ötürür. [Skydive](https://developers.openai.com/codex) işləyərkən ekranı izləyir. OpenAI sınağı yeni məlumatı görməkdən klikə qədər ölçür.
 
 48 GB yaddaşlı M3 Max-də hazır Whisper ilə sürüşdürmə son səsdən başlayaraq 369 ms, təkrarda 309 ms çəkdi. Bu əmrlər üçün görüntü çəkilmədi. Açıq paneldə 20 `label` sınağında median 7.7 ms idi. Cədvəl hər görüntü modelinin yaddaşdakı şəkildən işarənin yoxlanmasına qədər yeddi sınağını göstərir. MiniCPM altı sınağın hamısında yeni rəngi tanıdı, mətn cavabının medianı 1.31 s oldu. Ayrı sınaqda Memory Saver yaddaş pikini 11.47-dən 9.89 GiB-yə endirdi.
 
@@ -181,7 +181,7 @@ Sınaq masaüstündə səs yazısının ortasında fon göydən qırmızıya də
 
 ## Xərclər
 
-MuseDesktop pulsuzdur, yerli model və əmrlərdə API xərci yoxdur. ChatGPT Codex limitini istifadə edir. USD hesabı saatda altı saniyəlik 30 əmrə, hər əmrdə bir hərəkət və davam cavabına, hər üç əmrdə yeni sessiyaya əsaslanır. Gemini Live sətirlərində əmr sayı eynidir, paylaşım vaxtı fərqlidir.
+MuseDesktop pulsuzdur, yerli model və əmrlərdə API xərci yoxdur. Codex Codex limitini istifadə edir. USD hesabı saatda altı saniyəlik 30 əmrə, hər əmrdə bir hərəkət və davam cavabına, hər üç əmrdə yeni sessiyaya əsaslanır. Gemini Live sətirlərində əmr sayı eynidir, paylaşım vaxtı fərqlidir.
 
 | Bağlantı | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ MuseDesktop pulsuzdur, yerli model və əmrlərdə API xərci yoxdur. ChatGPT Co
 
 ## Nasazlıqlar
 
-Səs Mac və Windows-a daxildir. Orada danışığınız standart olaraq kompüterinizdə mətnə çevrilir. Canlı söhbətdə səsiniz həmin süni intellektə gedir. **Turn speech into text on this computer** söndürülübsə, ChatGPT də sizi birbaşa eşidir. Linux-da əvvəlcə belədir. Danışmazdan əvvəl **Settings → Voice** bölməsinə baxın. Mikrofon söndürülübsə, **Settings → Access** açın. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Səs Mac və Windows-a daxildir. Orada danışığınız standart olaraq kompüterinizdə mətnə çevrilir. Canlı söhbətdə səsiniz həmin süni intellektə gedir. **Turn speech into text on this computer** söndürülübsə, Codex də sizi birbaşa eşidir. Linux-da əvvəlcə belədir. Danışmazdan əvvəl **Settings → Voice** bölməsinə baxın. Mikrofon söndürülübsə, **Settings → Access** açın. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 <a id="build-from-source"></a>
 

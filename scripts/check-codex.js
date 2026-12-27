@@ -22,7 +22,7 @@ fs.writeFileSync(
   path.join(dir, "preferences.json"),
   JSON.stringify({
     onboarded: true,
-    provider: "chatgpt",
+    provider: "codex",
     model: "gpt-6.1-terra",
     voice: false,
   }),
@@ -37,12 +37,12 @@ app
     );
     const run = (code) => bar.webContents.executeJavaScript(code);
     const models = await run('sky.invoke("models")');
-    assert(models.length, "Sign in to ChatGPT in MuseDesktop or Codex first");
+    assert(models.length, "Sign in to Codex in MuseDesktop or Codex first");
     const { id } = models.find((m) => m.id === "gpt-6.1-terra") || models[0];
     await run(
-      `sky.invoke("connect", { connection: "chatgpt", model: ${JSON.stringify(id)} })`,
+      `sky.invoke("connect", { connection: "codex", model: ${JSON.stringify(id)} })`,
     );
-    console.log("Detected signed-in ChatGPT", id);
+    console.log("Detected signed-in Codex", id);
     const image =
       "data:image/png;base64," +
       fs

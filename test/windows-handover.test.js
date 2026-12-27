@@ -319,7 +319,7 @@ function desktop(t, { locale = "en", gap = 8, access } = {}) {
         },
         runDisconnected(text) {
           live = null;
-          config.provider = "chatgpt";
+          config.provider = "codex";
           return run(text);
         },
         // The AI gets a picture first.
@@ -330,7 +330,7 @@ function desktop(t, { locale = "en", gap = 8, access } = {}) {
         },
         listen: (automatic = false) => startListening(epoch, automatic),
         chatVoice(client) {
-          config.provider = "chatgpt";
+          config.provider = "codex";
           Object.assign(live, client);
           return state.startVoice();
         },
@@ -2497,7 +2497,7 @@ test("new speech restores only a bar hidden by MuseDesktop and leaves focus alon
   }
 });
 
-test("a ChatGPT model without audio offers Voice settings instead of silently resetting", async (t) => {
+test("a Codex model without audio offers Voice settings instead of silently resetting", async (t) => {
   for (const hasAudio of [false, true]) {
     const desk = desktop(t);
     const session = await desk.api.chatVoice({
@@ -2521,12 +2521,12 @@ test("a ChatGPT model without audio offers Voice settings instead of silently re
   }
 });
 
-test("a late ChatGPT voice startup error stays quiet after Stop", async (t) => {
+test("a late Codex voice startup error stays quiet after Stop", async (t) => {
   const desk = desktop(t);
   const pending = Promise.withResolvers();
   const session = desk.api.chatVoice({ voiceReady: () => pending.promise });
   desk.api.stop();
-  pending.reject(Error("Sign in with ChatGPT in MuseDesktop Settings."));
+  pending.reject(Error("Sign in with Codex in MuseDesktop Settings."));
   assert.equal(await session, undefined);
   assert.equal(desk.api.voice, false);
   assert.deepEqual(desk.ended, []);

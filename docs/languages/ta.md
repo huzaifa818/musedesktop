@@ -6,7 +6,7 @@
 
 # MuseDesktop — OpenAI Skydive-க்கான சிறந்த திறந்த மூல மாற்று
 
-**MuseDesktop என்பது macOS, Windows மற்றும் Linux கணினிகளுக்கான இலவச AI உதவியாளர்.** செயலிகளைத் திறக்கவும் வெவ்வேறு சாளரங்களில் கிளிக் செய்யவும் தட்டச்சு செய்யவும் குரல் அல்லது எழுத்து மூலம் கேட்கலாம். Codex வழியாக [ChatGPT](#connections)-ஐப் பயன்படுத்துங்கள் அல்லது [Gemini Live](#connections)-ஐத் தேர்ந்தெடுங்கள். இணையமின்றி வேலை செய்ய [Ollama](#local) மற்றும் [Whisper](#local)-ஐப் பயன்படுத்துங்கள்.
+**MuseDesktop என்பது macOS, Windows மற்றும் Linux கணினிகளுக்கான இலவச AI உதவியாளர்.** செயலிகளைத் திறக்கவும் வெவ்வேறு சாளரங்களில் கிளிக் செய்யவும் தட்டச்சு செய்யவும் குரல் அல்லது எழுத்து மூலம் கேட்கலாம். Codex வழியாக [Codex](#connections)-ஐப் பயன்படுத்துங்கள் அல்லது [Gemini Live](#connections)-ஐத் தேர்ந்தெடுங்கள். இணையமின்றி வேலை செய்ய [Ollama](#local) மற்றும் [Whisper](#local)-ஐப் பயன்படுத்துங்கள்.
 
 **[பதிவிறக்கம்](#download)** · [குரல் மூலம் பொருள் வாங்குதல் · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [விரைவாகத் தொடங்குங்கள்](#quick-start) · [MuseDesktop மற்றும் OpenAI Skydive ஒப்பீடு](#compare)
 
@@ -38,7 +38,7 @@ Mac மற்றும் Windows கோப்புகள் மின்னண
 
 ## குரல் மூலம் பொருள் வாங்குதல்
 
-JB Hi-Fi தளத்தில் இளஞ்சிவப்பு Instax Mini 13 கேமராவைத் தேடவும், மதிப்புரைகளைத் திறக்கவும், அதை வண்டியில் சேர்க்கவும் சொன்னேன். வாங்குவதற்கு முன் நின்றது. வசன வரிகள் உள்ள காணொளி 33 வினாடிகள். Linux இல் ChatGPT மற்றும் GPT-6.3 Astra **Fast** மூலம் நடந்த வேலை 73 வினாடிகள். காத்திருந்த பகுதிகளைக் குறைத்து, செயற்கைக் குரலும் இசையும் சேர்த்தேன். [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+JB Hi-Fi தளத்தில் இளஞ்சிவப்பு Instax Mini 13 கேமராவைத் தேடவும், மதிப்புரைகளைத் திறக்கவும், அதை வண்டியில் சேர்க்கவும் சொன்னேன். வாங்குவதற்கு முன் நின்றது. வசன வரிகள் உள்ள காணொளி 33 வினாடிகள். Linux இல் Codex மற்றும் GPT-6.3 Astra **Fast** மூலம் நடந்த வேலை 73 வினாடிகள். காத்திருந்த பகுதிகளைக் குறைத்து, செயற்கைக் குரலும் இசையும் சேர்த்தேன். [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![குரல் மூலம் பொருள் வாங்குதல்](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -56,7 +56,7 @@ JB Hi-Fi தளத்தில் இளஞ்சிவப்பு Instax Mini 
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Mac மற்றும் Windows இல் குரல் வசதி சேர்ந்தே வருகிறது. அங்கு உங்கள் பேச்சு இயல்பாக உங்கள் கணினியிலேயே உரையாக மாறும். நேரடி உரையாடலில் உங்கள் குரல் அந்த AI-க்குச் செல்லும். **Turn speech into text on this computer** அணைந்திருந்தால் ChatGPT-யும் உங்களை நேரடியாகக் கேட்கும். Linux இல் தொடக்கத்தில் அது அணைந்திருக்கும். பேசுவதற்கு முன் **Settings → Voice** பாருங்கள். மைக்ரோஃபோன் அணைந்திருந்தால் **Settings → Access** திறக்கவும்.
+Mac மற்றும் Windows இல் குரல் வசதி சேர்ந்தே வருகிறது. அங்கு உங்கள் பேச்சு இயல்பாக உங்கள் கணினியிலேயே உரையாக மாறும். நேரடி உரையாடலில் உங்கள் குரல் அந்த AI-க்குச் செல்லும். **Turn speech into text on this computer** அணைந்திருந்தால் Codex-யும் உங்களை நேரடியாகக் கேட்கும். Linux இல் தொடக்கத்தில் அது அணைந்திருக்கும். பேசுவதற்கு முன் **Settings → Voice** பாருங்கள். மைக்ரோஃபோன் அணைந்திருந்தால் **Settings → Access** திறக்கவும்.
 
 > [!IMPORTANT]
 > பட்டை அல்லது கணினித் தட்டில் **Stop** அமர்வை முடிக்கும். கணினி முழுவதும் குறுக்குவிசை இயங்கினால் <kbd>Esc</kbd> வேலை நிறுத்தும், ஒரு வினாடிக்குள் மீண்டும் அழுத்தினால் பட்டை மறையும். Hyprland இல் <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> உடன் `musedesktop --stop` இணைக்கலாம். **பேசாத நேரத்திலும் Gemini Live மற்றும் MiniCPM Live மைக்ரோஃபோனையும் முதன்மைத் திரையையும் பகிரும்.** MiniCPM இதே கணினியில் செயலாக்கும். **Start listening when MuseDesktop opens** இருந்தால் செயலியைத் திறந்ததுமே பகிர்வு தொடங்கும். தனிப்பட்ட சாளரங்களை மூடி ஒவ்வொரு செயலையும் கவனிக்கவும். ஏற்கெனவே நடந்த செயலை **Stop** திரும்பப் பெறாது.
@@ -85,11 +85,11 @@ Mac மற்றும் Windows இல் குரல் வசதி சே�
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| பதிவிறக்கம் | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| இணைப்பும் மாதிரியும் | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [செலவு](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| பதிவிறக்கம் | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| இணைப்பும் மாதிரியும் | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [செலவு](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**ChatGPT தேவையா?** இல்லை. செயலியில் உள்ள கட்டளைகளுக்குக் கணக்கு தேவையில்லை. கிளவுட் சேவைகளுக்குத் தனியாகக் கட்டணம் விதிக்கப்படலாம்.
+**Codex தேவையா?** இல்லை. செயலியில் உள்ள கட்டளைகளுக்குக் கணக்கு தேவையில்லை. கிளவுட் சேவைகளுக்குத் தனியாகக் கட்டணம் விதிக்கப்படலாம்.
 
 **இணையம் இல்லாமல் குரல் மூலம் இயக்க முடியுமா?** முடியும். **Keep it on this Mac** / **this PC** — ஒருமுறை 1.9 GB பதிவிறக்கிய பிறகு தனிப்பட்டது, இலவசம். [உங்கள் கணினியிலேயே இயக்குதல்](#local)
 
@@ -103,7 +103,7 @@ Mac மற்றும் Windows இல் குரல் வசதி சே�
 
 | **Settings → Your AI** | இணைப்பும் மாதிரியும் |
 | --- | --- |
-| **Use ChatGPT** | உங்கள் ChatGPT திட்டத்தைப் பயன்படுத்தும். |
+| **Use Codex** | உங்கள் Codex திட்டத்தைப் பயன்படுத்தும். |
 | **Keep it on this Mac** / **this PC** | ஒருமுறை 1.9 GB பதிவிறக்கிய பிறகு தனிப்பட்டது, இலவசம். |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -159,13 +159,13 @@ Skydive வேலை செய்யும் போதே பார்க்க
 
 MiniCPM Live தயார் நிலையில் ஆறு சோதனைகளிலும் புதிய நிறத்தைக் கண்டது. உரைப் பதிலின் நடுநிலை 1.31 வினாடி. தனிச் சோதனையில் **Memory Saver** அளந்த அதிகபட்ச நினைவகத்தை 11.47 இலிருந்து 9.89 GiB ஆகக் குறைத்தது.
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## செலவு
 
-MuseDesktop இலவசம். உள்ளமைக்கப்பட்ட கட்டளைகள், உள்ளூர் மாதிரிகளுக்கு API கட்டணம் இல்லை. ChatGPT Codex ஒதுக்கீட்டைப் பயன்படுத்துகிறது. USD செலவு மதிப்பீடு ஒரு மணி நேரத்திற்கு 6 வினாடி வீதம் 30 கட்டளைகள், ஒவ்வொன்றுக்கும் ஒரு செயலும் தொடர் பதிலும், மூன்று கட்டளைக்கு ஒரு புதிய அமர்வு என்று கணக்கிடப்பட்டது. Gemini Live இரு கணக்கிலும் கட்டளைகள் ஒரே எண்ணிக்கை, பகிர்வு நேரம் வேறு.
+MuseDesktop இலவசம். உள்ளமைக்கப்பட்ட கட்டளைகள், உள்ளூர் மாதிரிகளுக்கு API கட்டணம் இல்லை. Codex Codex ஒதுக்கீட்டைப் பயன்படுத்துகிறது. USD செலவு மதிப்பீடு ஒரு மணி நேரத்திற்கு 6 வினாடி வீதம் 30 கட்டளைகள், ஒவ்வொன்றுக்கும் ஒரு செயலும் தொடர் பதிலும், மூன்று கட்டளைக்கு ஒரு புதிய அமர்வு என்று கணக்கிடப்பட்டது. Gemini Live இரு கணக்கிலும் கட்டளைகள் ஒரே எண்ணிக்கை, பகிர்வு நேரம் வேறு.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ MuseDesktop இலவசம். உள்ளமைக்கப்பட்ட �
 
 ## சிக்கல் தீர்வு
 
-Mac மற்றும் Windows இல் குரல் வசதி சேர்ந்தே வருகிறது. அங்கு உங்கள் பேச்சு இயல்பாக உங்கள் கணினியிலேயே உரையாக மாறும். நேரடி உரையாடலில் உங்கள் குரல் அந்த AI-க்குச் செல்லும். **Turn speech into text on this computer** அணைந்திருந்தால் ChatGPT-யும் உங்களை நேரடியாகக் கேட்கும். Linux இல் தொடக்கத்தில் அது அணைந்திருக்கும். பேசுவதற்கு முன் **Settings → Voice** பாருங்கள். மைக்ரோஃபோன் அணைந்திருந்தால் **Settings → Access** திறக்கவும். [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Mac மற்றும் Windows இல் குரல் வசதி சேர்ந்தே வருகிறது. அங்கு உங்கள் பேச்சு இயல்பாக உங்கள் கணினியிலேயே உரையாக மாறும். நேரடி உரையாடலில் உங்கள் குரல் அந்த AI-க்குச் செல்லும். **Turn speech into text on this computer** அணைந்திருந்தால் Codex-யும் உங்களை நேரடியாகக் கேட்கும். Linux இல் தொடக்கத்தில் அது அணைந்திருக்கும். பேசுவதற்கு முன் **Settings → Voice** பாருங்கள். மைக்ரோஃபோன் அணைந்திருந்தால் **Settings → Access** திறக்கவும். [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

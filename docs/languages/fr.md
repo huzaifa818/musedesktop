@@ -6,7 +6,7 @@
 
 # MuseDesktop — La meilleure alternative open source à OpenAI Skydive
 
-**MuseDesktop est un agent IA gratuit pour macOS, Windows et Linux.** Demandez-lui à la voix ou par écrit d’ouvrir des applications, de cliquer ou de saisir du texte dans différentes fenêtres. Utilisez [ChatGPT](#models) via Codex ou choisissez [Gemini Live](#models). Avec [Ollama](#local) et [Whisper](#local), vous pouvez travailler hors ligne.
+**MuseDesktop est un agent IA gratuit pour macOS, Windows et Linux.** Demandez-lui à la voix ou par écrit d’ouvrir des applications, de cliquer ou de saisir du texte dans différentes fenêtres. Utilisez [Codex](#models) via Codex ou choisissez [Gemini Live](#models). Avec [Ollama](#local) et [Whisper](#local), vous pouvez travailler hors ligne.
 
 **[Téléchargement](#install)** · [Faire ses achats à la voix · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Premiers pas](#start) · [MuseDesktop et OpenAI Skydive](#compare)
 
@@ -38,7 +38,7 @@ Cherchez les mises à jour depuis la zone de notification ou dans **Settings →
 
 ## Faire ses achats à la voix
 
-Dans la démonstration, MuseDesktop trouve un Instax Mini 13 rose chez JB Hi-Fi, ouvre un avis et ajoute l’appareil photo au panier sur demande. La vidéo a été enregistrée sous Linux avec ChatGPT et GPT-6.3 Astra en mode Fast. L’exécution a duré 73 secondes. Le montage de 33 secondes coupe les pauses et ajoute une voix de synthèse et de la musique.
+Dans la démonstration, MuseDesktop trouve un Instax Mini 13 rose chez JB Hi-Fi, ouvre un avis et ajoute l’appareil photo au panier sur demande. La vidéo a été enregistrée sous Linux avec Codex et GPT-6.3 Astra en mode Fast. L’exécution a duré 73 secondes. Le montage de 33 secondes coupe les pauses et ajoute une voix de synthèse et de la musique.
 
 [![Regarder avec les sous-titres](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -58,7 +58,7 @@ Dans la démonstration, MuseDesktop trouve un Instax Mini 13 rose chez JB Hi-Fi,
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-La voix est incluse sur Mac et Windows. Par défaut, vos paroles y sont converties en texte sur votre ordinateur. Lors d’une conversation en direct, votre voix est envoyée à l’IA choisie. ChatGPT vous entend aussi directement si **Turn speech into text on this computer** est désactivé, ce qui est le cas au départ sous Linux. Consultez **Settings → Voice** avant de parler. Si le micro est désactivé, ouvrez **Settings → Access**.
+La voix est incluse sur Mac et Windows. Par défaut, vos paroles y sont converties en texte sur votre ordinateur. Lors d’une conversation en direct, votre voix est envoyée à l’IA choisie. Codex vous entend aussi directement si **Turn speech into text on this computer** est désactivé, ce qui est le cas au départ sous Linux. Consultez **Settings → Voice** avant de parler. Si le micro est désactivé, ouvrez **Settings → Access**.
 
 > [!IMPORTANT]
 > **Stop** termine la session. Avec les raccourcis globaux, deux pressions sur <kbd>Esc</kbd> en une seconde masquent aussi la barre.
@@ -103,11 +103,11 @@ Essayez aussi ces commandes en anglais. [`open downloads` · `next tab` · `zoom
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Téléchargement | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Connexions et modèles | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Coûts](#cost) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Téléchargement | [macOS · Windows · Linux](#install) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Connexions et modèles | [Codex · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Coûts](#cost) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Ai-je besoin de ChatGPT ?** Non. Les commandes intégrées fonctionnent sans compte. Les services en ligne peuvent être payants.
+**Ai-je besoin de Codex ?** Non. Les commandes intégrées fonctionnent sans compte. Les services en ligne peuvent être payants.
 
 **La commande vocale fonctionne-t-elle hors ligne ?** Oui. **Keep it on this Mac** / **this PC** — Privé et gratuit après un seul téléchargement de 1.9 GB. [Utilisation hors ligne](#local)
 
@@ -121,7 +121,7 @@ Essayez aussi ces commandes en anglais. [`open downloads` · `next tab` · `zoom
 
 | **Settings → Your AI** | Connexions et modèles |
 | --- | --- |
-| **Use ChatGPT** | Utilise votre abonnement ChatGPT. |
+| **Use Codex** | Utilise votre abonnement Codex. |
 | **Keep it on this Mac** / **this PC** | Privé et gratuit après un seul téléchargement de 1.9 GB. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -166,7 +166,7 @@ Pendant une demande en voix de synthèse, j’ai changé le fond bleu en rouge. 
 | Gemini 4 Live · Google AI Studio | 0.83 s | **1.31 s** |
 | Gemini 3.8 Live · OpenRouter | 3.47 s | **1.16 s** |
 
-[OpenAI Skydive](https://learn.chatgpt.com/docs/features/skydive) · Je n’ai pas trouvé d’API publique d’OpenAI reproduisant la session complète. Gemini Live accepte le son et les images pendant les actions, à raison d’une image par seconde au maximum. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
+[OpenAI Skydive](https://developers.openai.com/codex) · Je n’ai pas trouvé d’API publique d’OpenAI reproduisant la session complète. Gemini Live accepte le son et les images pendant les actions, à raison d’une image par seconde au maximum. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
 
 Sur mon M3 Max de 48 Go avec Whisper déjà chargé, « Scroll down » a pris 369 puis 309 ms après la fin de la voix, sans capture. Pour sept commandes à repérer, j’ai mesuré le délai entre l’image en mémoire et la validation du point, erreurs comprises.
 

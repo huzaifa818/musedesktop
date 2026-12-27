@@ -44,11 +44,11 @@ function kind(message, connection) {
   if (/microphone/i.test(message)) return "microphone";
   if (/Accessibility in Settings/.test(message)) return "access";
   if (/Windows blocked input/.test(message)) return "protected";
-  if (connection === "chatgpt") {
-    if (message.startsWith("This ChatGPT model can’t hear you."))
+  if (connection === "codex") {
+    if (message.startsWith("This Codex model can’t hear you."))
       return "voiceModel";
     if (message.startsWith("This model needs a newer Codex")) return "outdated";
-    if (/Sign in with ChatGPT|Codex CLI|launch Codex/.test(message))
+    if (/Sign in with Codex|Codex CLI|launch Codex/.test(message))
       return "signedOut";
     if (/usage limit|rate limit|quota|limit reached/i.test(message))
       return "limit";
@@ -136,23 +136,23 @@ function trouble(message, { connection, platform, tr, original = message }) {
       right: { label: "Carry on", act: "carry" },
     },
     signedOut: {
-      title: "ChatGPT needs you to sign in",
+      title: "Codex needs you to sign in",
       text: "Sign in to carry on. Your settings are still here.",
       left: dismiss("Not now"),
-      right: { label: "Sign in", act: "setup:chatgpt" },
+      right: { label: "Sign in", act: "setup:codex" },
     },
     outdated: {
-      title: "ChatGPT needs a newer connector",
+      title: "Codex needs a newer connector",
       text: "The one on {computer} is too old for this model. MuseDesktop adds its own and leaves yours as it is.",
       left: dismiss("Not now"),
-      right: { label: "Add it", act: "setup:chatgpt" },
+      right: { label: "Add it", act: "setup:codex" },
     },
     limit: {
       title: own
         ? "Your server reached its limit"
         : "You’ve reached your {service} limit",
       text:
-        connection === "chatgpt"
+        connection === "codex"
           ? "It comes back when your plan resets. Quick commands still work."
           : own
             ? "Check your credit there, or try again soon. Quick commands still work."

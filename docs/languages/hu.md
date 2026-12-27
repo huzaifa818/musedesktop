@@ -6,7 +6,7 @@
 
 # MuseDesktop — Az OpenAI Skydive legjobb nyílt forráskódú alternatívája
 
-**Az MuseDesktop ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [ChatGPT](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
+**Az MuseDesktop ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [Codex](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
 
 **[Letöltés és telepítés](#download)** · [Bemutató · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Első indítás](#quick-start) · [Az MuseDesktop és az OpenAI Skydive összehasonlítása](#compare)
 
@@ -40,7 +40,7 @@ A macOS- és Windows-letöltések digitálisan alá vannak írva. A Mac-alkalmaz
 
 [![MuseDesktop hangbeli vásárlás Linuxon](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
-A bemutatóban az MuseDesktop talál egy rózsaszín Instax Mini 13 fényképezőgépet a JB Hi-Fi oldalán, megnyit egy értékelést, és kérésre a kosárba teszi. A felvétel Linuxon készült ChatGPT-vel és GPT-6.3 Astra modellel, Fast módban. A futás 73 másodpercig tartott. A 33 másodperces videóból kivágták a szüneteket, majd mesterséges narrációt és zenét adtak hozzá. [Megtekintés felirattal](https://huzaifa818.github.io/musedesktop/#demo) · [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+A bemutatóban az MuseDesktop talál egy rózsaszín Instax Mini 13 fényképezőgépet a JB Hi-Fi oldalán, megnyit egy értékelést, és kérésre a kosárba teszi. A felvétel Linuxon készült Codex-vel és GPT-6.3 Astra modellel, Fast módban. A futás 73 másodpercig tartott. A 33 másodperces videóból kivágták a szüneteket, majd mesterséges narrációt és zenét adtak hozzá. [Megtekintés felirattal](https://huzaifa818.github.io/musedesktop/#demo) · [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](../demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing)
 
@@ -56,7 +56,7 @@ A bemutatóban az MuseDesktop talál egy rózsaszín Instax Mini 13 fényképez�
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-A hang a Macen és a Windowson az alkalmazás része. Ott a beszéd alapértelmezés szerint az Ön gépén alakul szöveggé. Élő beszélgetésnél a hangja az adott MI-hez kerül. A ChatGPT is közvetlenül hallja Önt, ha a **Turn speech into text on this computer** ki van kapcsolva, ahogy Linuxon kezdetben van. Beszéd előtt nézze meg itt: **Settings → Voice**. Ha a mikrofon ki van kapcsolva, nyissa meg ezt: **Settings → Access**.
+A hang a Macen és a Windowson az alkalmazás része. Ott a beszéd alapértelmezés szerint az Ön gépén alakul szöveggé. Élő beszélgetésnél a hangja az adott MI-hez kerül. A Codex is közvetlenül hallja Önt, ha a **Turn speech into text on this computer** ki van kapcsolva, ahogy Linuxon kezdetben van. Beszéd előtt nézze meg itt: **Settings → Voice**. Ha a mikrofon ki van kapcsolva, nyissa meg ezt: **Settings → Access**.
 
 > [!IMPORTANT]
 > **Stop** — A sávból vagy az értesítési terület menüjéből leállíthatod a munkamenetet. A Gemini Live és a MiniCPM Live csendben is továbbítja a mikrofonhangot és az elsődleges képernyő képét. A MiniCPM helyben dolgozza fel ezeket. **Start listening when MuseDesktop opens** — Bekapcsolva az MuseDesktop megnyitásakor rögtön elindul a megosztás. Zárd be a bizalmas tartalmú ablakokat, és figyeld a műveleteket. [A magánélet és az adatáramlás](../../SECURITY.md)
@@ -100,11 +100,11 @@ A hosszabb igények a modelltől függnek. Offline beszédhez használd a többn
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Letöltés és telepítés | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Kapcsolat választása | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Költségek](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Letöltés és telepítés | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Kapcsolat választása | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Költségek](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Szükségem van a ChatGPT-re?** Nem. A beépített parancsok fiók nélkül is működnek. A felhőszolgáltatásokért külön díjat számíthatnak fel.
+**Szükségem van a Codex-re?** Nem. A beépített parancsok fiók nélkül is működnek. A felhőszolgáltatásokért külön díjat számíthatnak fel.
 
 **Működik a hangvezérlés internet nélkül?** Igen. **Keep it on this Mac** / **this PC** — Privát és ingyenes egyetlen 1.9 GB-os letöltés után. [Helyi modellek](#local)
 
@@ -118,7 +118,7 @@ A hosszabb igények a modelltől függnek. Offline beszédhez használd a többn
 
 | **Settings → Your AI** | Kapcsolat választása |
 | --- | --- |
-| **Use ChatGPT** | Az Ön ChatGPT-előfizetését használja. |
+| **Use Codex** | Az Ön Codex-előfizetését használja. |
 | **Keep it on this Mac** / **this PC** | Privát és ingyenes egyetlen 1.9 GB-os letöltés után. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -165,7 +165,7 @@ A szimulált asztalon a hangfelvétel közben a háttér kékről pirosra válto
 | Gemini 4 Live · Google AI Studio | 0.83 | **1.31** |
 | Gemini 3.8 Live · OpenRouter | 3.47 | **1.16** |
 
-A Google másodpercenként egy képkockára korlátozza a Gemini Live videóját. A tesztben az első műveletkérés a beszéd vége után érkezett. A Skydive az új információ megjelenése és a kattintás közötti időt méri, ezért a számok közvetlenül nem hasonlíthatók össze. [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Videóhatár](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [A vizsgálati módszer és adatok](../latency.md)
+A Google másodpercenként egy képkockára korlátozza a Gemini Live videóját. A tesztben az első műveletkérés a beszéd vége után érkezett. A Skydive az új információ megjelenése és a kattintás közötti időt méri, ezért a számok közvetlenül nem hasonlíthatók össze. [Skydive](https://developers.openai.com/codex) · [Videóhatár](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [A vizsgálati módszer és adatok](../latency.md)
 
 A már betöltött Whisperrel, 48 GB memóriás M3 Max gépen a görgetés a beszéd végétől a műveletkérésig 369 ms, ismételve 309 ms volt, képernyőkép készítése nélkül. Apple Silicon gépen nyitott sávnál 20 `label`-futtatásnál a fedőréteg frissítéséig 7,7 ms volt a medián és 10,1 ms a 95. percentilis, a kijelző frissítése előtt.
 
@@ -185,7 +185,7 @@ Egy másik tesztben a MiniCPM Live már betöltött állapotban mind a hat alkal
 
 ## Költségek
 
-Az MuseDesktop ingyenes. A beépített parancsok és helyi modellek után nincs API-díj. A ChatGPT a Codex-keretet használja. A dollárban megadott becslés óránként 30 hat másodperces hangparancsot, parancsonként egy műveletet és egy követő kérést, valamint három parancsonként új munkamenetet feltételez.
+Az MuseDesktop ingyenes. A beépített parancsok és helyi modellek után nincs API-díj. A Codex a Codex-keretet használja. A dollárban megadott becslés óránként 30 hat másodperces hangparancsot, parancsonként egy műveletet és egy követő kérést, valamint három parancsonként új munkamenetet feltételez.
 
 | Kapcsolat | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |

@@ -101,7 +101,7 @@ function aiLine() {
 }
 function aiStatus() {
   const id = prefs.provider;
-  if (id === "chatgpt") return tr("Signed in");
+  if (id === "codex") return tr("Signed in");
   if (["here", "ollama", "studio", "minicpm"].includes(id))
     return tr("On {computer}", { computer: here() });
   const saved = prefs.credentials[id];
@@ -110,11 +110,11 @@ function aiStatus() {
     ? tr("Key from {variable}", { variable: saved.env })
     : tr("Key saved on {computer}", { computer: here() });
 }
-// Where the sound goes. Only ChatGPT works both ways without a live
+// Where the sound goes. Only Codex works both ways without a live
 // conversation, so only there it's a choice.
 function hearing() {
   const computer = { computer: here() };
-  if (prefs.provider !== "chatgpt")
+  if (prefs.provider !== "codex")
     return tip(
       prefs.hears === "ai"
         ? tr("{service} hears you directly while you talk.", {
@@ -132,7 +132,7 @@ function hearing() {
       tr(
         prefs.hears === "here"
           ? "The sound is never saved or sent"
-          : "Off. ChatGPT hears you directly.",
+          : "Off. Codex hears you directly.",
       ),
       prefs.hears === "here",
       attempt((on) => set("localVoice", on)),
@@ -238,9 +238,9 @@ const pages = {
   },
   ai() {
     const service = serviceFor(prefs.provider);
-    const chat = prefs.provider === "chatgpt";
+    const chat = prefs.provider === "codex";
     const list = chat
-      ? chatModels.map((m) => ({ ...m, connection: "chatgpt" }))
+      ? chatModels.map((m) => ({ ...m, connection: "codex" }))
       : (service?.models || []).filter((m) => !m.live || m.id === prefs.model);
     const current = prefs.provider + " " + prefs.model;
     const key = (m) => m.connection + " " + m.id;
@@ -379,7 +379,7 @@ const pages = {
         }),
       );
     return [
-      opens("ChatGPT", tr("Uses the plan you already have"), setup("chatgpt")),
+      opens("Codex", tr("Uses the plan you already have"), setup("codex")),
       opens(
         tr("On {computer}", { computer: here() }),
         tr("Private and free. One 1.9 GB download."),
@@ -959,14 +959,14 @@ sky
     setPlatform(saved.platform);
     setUiLanguage(saved.locale);
     applyPrefs(saved);
-    // A login launch stays quiet: no microphone, screen or ChatGPT process
+    // A login launch stays quiet: no microphone, screen or Codex process
     // until the bar is opened and the person asks.
     if (
       !saved.wayland &&
       !saved.startedAtLogin &&
       saved.onboarded &&
       !saved.autoListen &&
-      saved.provider === "chatgpt"
+      saved.provider === "codex"
     )
       sky.send("warm");
     settled = true;

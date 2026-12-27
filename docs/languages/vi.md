@@ -6,7 +6,7 @@
 
 # MuseDesktop — Lựa chọn mã nguồn mở tốt nhất thay thế OpenAI Skydive
 
-**MuseDesktop là trợ lý AI miễn phí cho macOS, Windows và Linux.** Hãy nói hoặc gõ yêu cầu để MuseDesktop mở ứng dụng, nhấp nút và nhập văn bản trong nhiều cửa sổ. Dùng [ChatGPT](#connections) qua Codex hoặc chọn [Gemini Live](#connections). Bạn có thể làm việc ngoại tuyến với [Ollama](#local) và [Whisper](#local).
+**MuseDesktop là trợ lý AI miễn phí cho macOS, Windows và Linux.** Hãy nói hoặc gõ yêu cầu để MuseDesktop mở ứng dụng, nhấp nút và nhập văn bản trong nhiều cửa sổ. Dùng [Codex](#connections) qua Codex hoặc chọn [Gemini Live](#connections). Bạn có thể làm việc ngoại tuyến với [Ollama](#local) và [Whisper](#local).
 
 **[Tải xuống](#download)** · [Mua sắm bằng giọng nói · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Bắt đầu nhanh](#quick-start) · [So sánh MuseDesktop và OpenAI Skydive](#compare)
 
@@ -38,7 +38,7 @@ Gói tải cho Mac và Windows đã được ký số. Apple đã công chứng 
 
 ## Mua sắm bằng giọng nói
 
-Tôi nhờ MuseDesktop tìm máy ảnh Instax Mini 13 màu hồng trên JB Hi-Fi, mở phần đánh giá rồi thêm vào giỏ hàng. Phiên làm việc dừng trước khi mua. Video có phụ đề dài 33 giây. Lần chạy trên Linux với ChatGPT và GPT-6.3 Astra **Fast** mất 73 giây. Tôi cắt bớt thời gian chờ và thêm giọng đọc tổng hợp cùng nhạc. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
+Tôi nhờ MuseDesktop tìm máy ảnh Instax Mini 13 màu hồng trên JB Hi-Fi, mở phần đánh giá rồi thêm vào giỏ hàng. Phiên làm việc dừng trước khi mua. Video có phụ đề dài 33 giây. Lần chạy trên Linux với Codex và GPT-6.3 Astra **Fast** mất 73 giây. Tôi cắt bớt thời gian chờ và thêm giọng đọc tổng hợp cùng nhạc. [MP4](https://huzaifa818.github.io/musedesktop/demo/shopping.mp4)
 
 [![Mua sắm bằng giọng nói](../demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo)
 
@@ -56,7 +56,7 @@ Tôi nhờ MuseDesktop tìm máy ảnh Instax Mini 13 màu hồng trên JB Hi-Fi
 
 <kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask MuseDesktop**
 
-Giọng nói có sẵn trên Mac và Windows. Ở đó, theo mặc định, lời nói được chuyển thành văn bản ngay trên máy tính của bạn. Trong cuộc trò chuyện trực tiếp, giọng nói của bạn được gửi tới AI đó. ChatGPT cũng nghe bạn trực tiếp nếu **Turn speech into text on this computer** đang tắt, như lúc đầu trên Linux. Hãy xem **Settings → Voice** trước khi nói. Nếu micrô đang tắt, hãy mở **Settings → Access**.
+Giọng nói có sẵn trên Mac và Windows. Ở đó, theo mặc định, lời nói được chuyển thành văn bản ngay trên máy tính của bạn. Trong cuộc trò chuyện trực tiếp, giọng nói của bạn được gửi tới AI đó. Codex cũng nghe bạn trực tiếp nếu **Turn speech into text on this computer** đang tắt, như lúc đầu trên Linux. Hãy xem **Settings → Voice** trước khi nói. Nếu micrô đang tắt, hãy mở **Settings → Access**.
 
 > [!IMPORTANT]
 > Chọn **Stop** trên thanh lệnh hoặc khay để kết thúc phiên. Khi có phím tắt toàn cục, nhấn <kbd>Esc</kbd> để dừng, sau đó nhấn lại trong vòng một giây để ẩn thanh. Trên Hyprland, đặt `musedesktop --stop` cho <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Gemini Live và MiniCPM Live tiếp tục chia sẻ mic và màn hình chính cả lúc im lặng.** MiniCPM xử lý trên máy. **Start listening when MuseDesktop opens** bắt đầu chia sẻ ngay khi mở ứng dụng. Hãy đóng các cửa sổ riêng tư và theo dõi thao tác. **Stop** không hoàn tác những gì đã xảy ra.
@@ -85,11 +85,11 @@ Mở **Settings → Voice → Language**. Giữ **Automatic** để đổi qua l
 
 | | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Tải xuống | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
-| Chọn kết nối và mô hình | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
-| [Chi phí](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
+| Tải xuống | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
+| Chọn kết nối và mô hình | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
+| [Chi phí](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
 
-**Tôi có cần ChatGPT không?** Không. Các lệnh tích hợp sẵn hoạt động mà không cần tài khoản. Dịch vụ đám mây có thể tính thêm phí.
+**Tôi có cần Codex không?** Không. Các lệnh tích hợp sẵn hoạt động mà không cần tài khoản. Dịch vụ đám mây có thể tính thêm phí.
 
 **Tôi có thể điều khiển bằng giọng nói khi không có mạng không?** Có. **Keep it on this Mac** / **this PC** — Riêng tư và miễn phí sau một lần tải 1.9 GB. [Chạy trên máy cá nhân](#local)
 
@@ -103,7 +103,7 @@ Mở **Settings → Voice → Language**. Giữ **Automatic** để đổi qua l
 
 | **Settings → Your AI** | Chọn kết nối và mô hình |
 | --- | --- |
-| **Use ChatGPT** | Dùng gói ChatGPT của bạn. |
+| **Use Codex** | Dùng gói Codex của bạn. |
 | **Keep it on this Mac** / **this PC** | Riêng tư và miễn phí sau một lần tải 1.9 GB. |
 | **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
@@ -159,13 +159,13 @@ Trên M3 Max 48 GB, Whisper đã khởi động nhận lệnh cuộn sau 369 ms 
 
 MiniCPM Live nhận ra màu mới cả sáu lần chạy khi mô hình đã sẵn sàng, với trung vị phản hồi văn bản 1,31 giây. Ở phiên khác, **Memory Saver** giảm mức bộ nhớ đỉnh đo được từ 11,47 xuống 9,89 GiB.
 
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://learn.chatgpt.com/docs/features/skydive) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
+[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Chi phí
 
-MuseDesktop miễn phí. Lệnh sẵn có và mô hình cục bộ không mất phí API. ChatGPT dùng hạn mức Codex. Ước tính bằng USD, với 30 lệnh thoại 6 giây mỗi giờ, một thao tác và một phản hồi tiếp theo mỗi lệnh, mở phiên mới sau mỗi ba lệnh. Hai hàng Gemini Live có cùng số lệnh nhưng khác thời lượng chia sẻ.
+MuseDesktop miễn phí. Lệnh sẵn có và mô hình cục bộ không mất phí API. Codex dùng hạn mức Codex. Ước tính bằng USD, với 30 lệnh thoại 6 giây mỗi giờ, một thao tác và một phản hồi tiếp theo mỗi lệnh, mở phiên mới sau mỗi ba lệnh. Hai hàng Gemini Live có cùng số lệnh nhưng khác thời lượng chia sẻ.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ Thử thêm `next tab`, `zoom in`, `open downloads`, `select all` và `bold the 
 
 ## Xử lý sự cố
 
-Giọng nói có sẵn trên Mac và Windows. Ở đó, theo mặc định, lời nói được chuyển thành văn bản ngay trên máy tính của bạn. Trong cuộc trò chuyện trực tiếp, giọng nói của bạn được gửi tới AI đó. ChatGPT cũng nghe bạn trực tiếp nếu **Turn speech into text on this computer** đang tắt, như lúc đầu trên Linux. Hãy xem **Settings → Voice** trước khi nói. Nếu micrô đang tắt, hãy mở **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
+Giọng nói có sẵn trên Mac và Windows. Ở đó, theo mặc định, lời nói được chuyển thành văn bản ngay trên máy tính của bạn. Trong cuộc trò chuyện trực tiếp, giọng nói của bạn được gửi tới AI đó. Codex cũng nghe bạn trực tiếp nếu **Turn speech into text on this computer** đang tắt, như lúc đầu trên Linux. Hãy xem **Settings → Voice** trước khi nói. Nếu micrô đang tắt, hãy mở **Settings → Access**. [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues)
 
 [Linux / Omarchy](../linux.md) · [`musedesktop.lua`](../../packaging/omarchy/musedesktop.lua) · [GitHub Issues](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
 

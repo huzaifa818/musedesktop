@@ -2,7 +2,7 @@
 
 When I say “scroll down”, my computer already knows which window has focus. Sending a picture of it to a model adds a round trip. I let Whisper start transcribing the command during the pause at the end of my sentence. By the time MuseDesktop decides I’ve stopped speaking, the words are usually ready.
 
-**266 ms** was the median time from the last voiced audio block to the first changed pixels in my test window. I had ChatGPT connected and GPT-6.1 Terra selected. **Whisper alone took 267 ms.** Neither set of scrolls called a vision model. I wouldn't buy an API key to speed up a scroll.
+**266 ms** was the median time from the last voiced audio block to the first changed pixels in my test window. I had Codex connected and GPT-6.1 Terra selected. **Whisper alone took 267 ms.** Neither set of scrolls called a vision model. I wouldn't buy an API key to speed up a scroll.
 
 [Choose a setup](#choose-a-setup) · [How I measured it](#how-i-measured-it) · [Run the test](#run-the-test) · [Raw timings](benchmarks/README.md)
 
@@ -11,7 +11,7 @@ When I say “scroll down”, my computer already knows which window has focus. 
 [MuseDesktop 1.0.0](../README.md#download) turns speech into text on your Mac or Windows PC, with nothing to install. If you have an older version, choose **Check for updates** in the menu bar or tray.
 
 <p align="center">
-  <img src="screenshots/setup-ai.png" width="60%" alt="Choose your AI: ChatGPT, this computer, an API key or your own server">
+  <img src="screenshots/setup-ai.png" width="60%" alt="Choose your AI: Codex, this computer, an API key or your own server">
 </p>
 
 ### I want it to follow my screen as I talk
@@ -22,14 +22,14 @@ On Mac, Windows and X11, switching windows while listening can share another ent
 
 In my [changing-screen test](latency.md), Gemini 4 Live took a median **1.31 seconds** after the voice clip ended to request a label for the new background color. That clock stops before the label appears.
 
-### I have a ChatGPT subscription and want quick commands
+### I have a Codex subscription and want quick commands
 
-1. In setup, choose **Use ChatGPT** and sign in.
+1. In setup, choose **Use Codex** and sign in.
 2. Check the model under **Settings → Your AI**. I used [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra). If it’s missing, use another one from your account’s list.
 3. Choose your spoken language under **Settings → Voice → Language**, or leave it on **Automatic**.
 4. With a long page open, try “scroll down” and “a little more”. For something it has to see, try “what does this warning mean?”
 
-Audio stays on your computer while **Settings → Voice → Turn speech into text on this computer** is on. If it’s off, ChatGPT gets a voice clip and even a scroll takes a model call. With it on, a built-in scroll uses none of your plan. For the warning, ChatGPT gets the text and a screenshot. Plan limits apply. Choosing **Fast** can affect requests to ChatGPT. You can always type instead.
+Audio stays on your computer while **Settings → Voice → Turn speech into text on this computer** is on. If it’s off, Codex gets a voice clip and even a scroll takes a model call. With it on, a built-in scroll uses none of your plan. For the warning, Codex gets the text and a screenshot. Plan limits apply. Choosing **Fast** can affect requests to Codex. You can always type instead.
 
 ### I want speech and vision to stay on my computer
 
@@ -68,9 +68,9 @@ If you keep talking, MuseDesktop discards the early transcript. It starts one ah
 
 **A sound during a request only stops it if there are words in it.** Transcription starts about 0.25 seconds after the sound does. Until there’s an answer, the running request doesn’t start another step.
 
-If the AI gets a voice clip directly, MuseDesktop has no words to look at. It waits for 1.2 seconds of quiet, or 0.9 seconds with ChatGPT’s **Fast** mode.
+If the AI gets a voice clip directly, MuseDesktop has no words to look at. It waits for 1.2 seconds of quiet, or 0.9 seconds with Codex’s **Fast** mode.
 
-[OpenAI’s Skydive](https://openai.com/index/meet-skydive/) streams voice and screen video while it acts. In MuseDesktop, [Gemini Live](../app/gemini.js) comes closest. The microphone stays live, background samples go out about once a second when the screen changes, and tool feedback can include a fresh image. The [ChatGPT route](../app/codex.js) uses a screenshot when the model needs one. A change between samples can cost time. The local scrolling shortcut avoids that wait entirely.
+[OpenAI’s Skydive](https://openai.com/index/meet-skydive/) streams voice and screen video while it acts. In MuseDesktop, [Gemini Live](../app/gemini.js) comes closest. The microphone stays live, background samples go out about once a second when the screen changes, and tool feedback can include a fresh image. The [Codex route](../app/codex.js) uses a screenshot when the model needs one. A change between samples can cost time. The local scrolling shortcut avoids that wait entirely.
 
 ## How I measured it
 
@@ -78,7 +78,7 @@ I played “Scroll down” and “Scroll up” in real time through the voice pi
 
 | Connection | First action, median | First changed pixels, median | Range | Correct |
 | --- | ---: | ---: | ---: | ---: |
-| [Whisper with ChatGPT connected](benchmarks/scroll-chatgpt.jsonl) | 260.5 ms | 266 ms | 265–269 ms | 10/10 |
+| [Whisper with Codex connected](benchmarks/scroll-codex.jsonl) | 260.5 ms | 266 ms | 265–269 ms | 10/10 |
 | [Whisper alone](benchmarks/scroll-local.jsonl) | 260.45 ms | 267 ms | 262–271 ms | 10/10 |
 
 Both medians fall in my **200–300 ms** target range for a familiar voice shortcut. Every warm trial finished in under 300 ms. The 1 ms gap is too small to prefer one setup. The pause itself takes about 260 ms.
@@ -87,7 +87,7 @@ Both medians fall in my **200–300 ms** target range for a familiar voice short
 - **Machine** was an Apple M3 Max with 48 GB of memory, macOS 27.2.1 and Electron 45.7.0. I used the [speech code at 28cee97](https://github.com/huzaifa818/musedesktop/tree/28cee97/app), macOS Samantha, 16 kHz mono PCM, English, multilingual Whisper `base` and [whisper.cpp](https://github.com/ggml-org/whisper.cpp/tree/96ec4d9823e9d0211944172da35f9f29134af990) with four threads.
 - **Limits** include repeated synthetic clips, a warm server and a single machine. The test skips microphone hardware, OS input injection, other applications and physical display scanout. It fails on a screenshot request or a remote model turn. The signed-in test includes an account check and session setup outside the timed section.
 
-[OpenAI’s visual reaction test](https://openai.com/index/meet-skydive/) starts when new information appears on screen and ends at a click. A full desktop task can require many such decisions. The scroll timings above answer a different question and can’t establish a speed advantage over [Skydive](https://learn.chatgpt.com/docs/features/skydive).
+[OpenAI’s visual reaction test](https://openai.com/index/meet-skydive/) starts when new information appears on screen and ends at a click. A full desktop task can require many such decisions. The scroll timings above answer a different question and can’t establish a speed advantage over [Skydive](https://developers.openai.com/codex).
 
 ## How well it hears
 
@@ -137,9 +137,9 @@ For a fresh run, [start Whisper](#start-whisper), then in a second terminal use 
 ```sh
 npm ci
 npm run test:scroll
-npm run test:scroll -- --chatgpt
+npm run test:scroll -- --codex
 ```
 
-The last command also needs Codex signed in with a ChatGPT account that offers `gpt-6.1-terra`. The local command needs only Whisper. On macOS the [test script](../scripts/check-scroll.js) generates the speech. On other systems set `MUSEDESKTOP_TEST_CLIPS` to a directory containing `up.pcm` and `down.pcm` with the two spoken commands. Use raw mono signed 16-bit little-endian PCM at 16 kHz, up to ten seconds per clip.
+The last command also needs Codex signed in with a Codex account that offers `gpt-6.1-terra`. The local command needs only Whisper. On macOS the [test script](../scripts/check-scroll.js) generates the speech. On other systems set `MUSEDESKTOP_TEST_CLIPS` to a directory containing `up.pcm` and `down.pcm` with the two spoken commands. Use raw mono signed 16-bit little-endian PCM at 16 kHz, up to ten seconds per clip.
 
 The JSON lines report `whisperMs` when transcription starts, `actionMs` at dispatch and `paintMs` at the first matching paint, all relative to the same audio block. Look at the warm trials in both directions and count misses as well as elapsed time.
