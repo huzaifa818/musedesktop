@@ -22,13 +22,13 @@
 
 ## Kumanura
 
-[MuseDesktop 3.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v3.0.0) · [SHA-256](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MuseDesktop 1.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.0) · [SHA-256](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sisitemu | Kumanura | Gushyiramo |
 | --- | --- | --- |
-| macOS · Apple Silicon · 3.0.0 | [**DMG**](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-mac-arm64.zip) | Fungura DMG ukurure MuseDesktop uyishyire muri **Applications**. |
-| Windows · x64 · 3.0.0 | [**EXE**](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-win-x64.zip) | Koresha `Setup.exe`. Kuri ZIP, pakurura ububiko bwose ukore `MuseDesktop.exe`. |
-| Linux · x64 · 3.0.0 | [**AppImage**](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-linux-x64.tar.gz) | Shyiramo [ibikoresho bya mudasobwa](../linux.md), upakurure dosiye ukore `./musedesktop`. Gutangira AppImage (`chmod +x MuseDesktop-3.0.0-linux-x64.AppImage && ./MuseDesktop-3.0.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 1.0.0 | [**DMG**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | Fungura DMG ukurure MuseDesktop uyishyire muri **Applications**. |
+| Windows · x64 · 1.0.0 | [**EXE**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | Koresha `Setup.exe`. Kuri ZIP, pakurura ububiko bwose ukore `MuseDesktop.exe`. |
+| Linux · x64 · 1.0.0 | [**AppImage**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | Shyiramo [ibikoresho bya mudasobwa](../linux.md), upakurure dosiye ukore `./musedesktop`. Gutangira AppImage (`chmod +x MuseDesktop-1.0.0-linux-x64.AppImage && ./MuseDesktop-1.0.0-linux-x64.AppImage`). |
 
 Amadosiye ya Mac na Windows yashyizweho umukono wa mudasobwa. Apple yemeje porogaramu ya Mac n’ishusho ya disiki. X11 ikoresha `xdotool`. Kuri Omarchy kurikiza amabwiriza ya Hyprland kugira ngo umurongo ugume hejuru kandi ushyireho amahinanzira. Hyprland ikenera ekara imwe ikora.
 

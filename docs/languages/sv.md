@@ -22,13 +22,13 @@
 
 ## Nedladdning och installation
 
-[MuseDesktop 3.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v3.0.0) · [SHA-256](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/SHA256SUMS) · [Bygg från källkoden](#build-from-source)
+[MuseDesktop 1.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.0) · [SHA-256](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/SHA256SUMS) · [Bygg från källkoden](#build-from-source)
 
 | Plattform | Ladda ner | Installation |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-mac-arm64.zip) | Öppna DMG-filen på Mac och dra MuseDesktop till **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-win-x64.zip) | Kör `Setup.exe` i Windows. För den bärbara ZIP, ta ut hela mappen och starta `MuseDesktop.exe`. |
-| Linux · x64 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-linux-x64.tar.gz) | **AppImage** — `chmod +x MuseDesktop-3.0.0-linux-x64.AppImage` → `./MuseDesktop-3.0.0-linux-x64.AppImage`. **tar.gz** — På Linux installerar du verktygen, packar upp arkivet och kör `./musedesktop`. [Linux-guide](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | Öppna DMG-filen på Mac och dra MuseDesktop till **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | Kör `Setup.exe` i Windows. För den bärbara ZIP, ta ut hela mappen och starta `MuseDesktop.exe`. |
+| Linux · x64 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | **AppImage** — `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage` → `./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** — På Linux installerar du verktygen, packar upp arkivet och kör `./musedesktop`. [Linux-guide](../linux.md) |
 
 Sök efter uppdateringar i systemfältet eller under **Settings → More → Updates**. MuseDesktop hämtar nya versioner från GitHub en gång om dagen och installerar dem när du avslutar. Du uppdaterar `tar.gz`-arkivet själv.
 

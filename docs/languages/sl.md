@@ -22,13 +22,13 @@
 
 ## Prenos in namestitev
 
-[MuseDesktop 3.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v3.0.0) · [SHA-256](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/SHA256SUMS) · [Gradnja iz izvorne kode](#build-from-source)
+[MuseDesktop 1.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.0) · [SHA-256](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/SHA256SUMS) · [Gradnja iz izvorne kode](#build-from-source)
 
 | Platforma | Prenesite | Vgradnja |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-mac-arm64.zip) | Na Macu povleci MuseDesktop iz datoteke DMG v mapo **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-win-x64.zip) | V sistemu Windows zaženi `Setup.exe`. Za prenosni ZIP, izvleči celoten map in zagnati `MuseDesktop.exe`. |
-| Linux · x64 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-linux-x64.tar.gz) | **AppImage** — `chmod +x MuseDesktop-3.0.0-linux-x64.AppImage` → `./MuseDesktop-3.0.0-linux-x64.AppImage`. **tar.gz** — V Linuxu namesti orodja, razširi arhiv in zaženi `./musedesktop`. [Vodnik za Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | Na Macu povleci MuseDesktop iz datoteke DMG v mapo **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | V sistemu Windows zaženi `Setup.exe`. Za prenosni ZIP, izvleči celoten map in zagnati `MuseDesktop.exe`. |
+| Linux · x64 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | **AppImage** — `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage` → `./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** — V Linuxu namesti orodja, razširi arhiv in zaženi `./musedesktop`. [Vodnik za Linux](../linux.md) |
 
 Posodobitve poiščite v sistemski vrstici ali v **Settings → More → Updates**. MuseDesktop enkrat na dan prenese nove različice z GitHuba in jih namesti, ko ga zaprete. Arhiv `tar.gz` posodobite sami.
 

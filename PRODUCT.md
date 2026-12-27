@@ -4,7 +4,7 @@ Everything MuseDesktop does, in one place: what each feature is for, how it beha
 
 It’s written for someone who joined today. You don’t need to know the code to follow it. If you do want the code, every feature ends with the files and tests behind it.
 
-This guide describes **MuseDesktop 3.0.0**.
+This guide describes **MuseDesktop 1.0.0**.
 
 **On this page**
 

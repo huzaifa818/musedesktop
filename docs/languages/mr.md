@@ -22,15 +22,15 @@
 
 ## डाउनलोड
 
-[MuseDesktop 3.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v3.0.0) · [SHA-256](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[MuseDesktop 1.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.0) · [SHA-256](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 ट्रेमधून किंवा **Settings → More → Updates** मध्ये अपडेट शोधा. MuseDesktop दिवसातून एकदा GitHub वरून नवीन आवृत्त्या आणते आणि तुम्ही ते बंद केल्यावर इंस्टॉल करते. `tar.gz` तुम्ही स्वतः अपडेट करा.
 
 | OS | डाउनलोड | इंस्टॉल करा |
 | --- | --- | --- |
-| macOS · Apple Silicon · 3.0.0 | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-mac-arm64.zip) | DMG उघडून MuseDesktop **Applications** फोल्डरमध्ये ओढा. |
-| Windows · x64 · 3.0.0 | [Setup EXE](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-win-x64.zip) | इंस्टॉलर चालवा. ZIP असल्यास संपूर्ण फोल्डर उघडून `MuseDesktop.exe` चालवा. |
-| Linux · x64 · 3.0.0 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v3.0.0/MuseDesktop-3.0.0-linux-x64.tar.gz) | AppImage साठी `chmod +x MuseDesktop-3.0.0-linux-x64.AppImage && ./MuseDesktop-3.0.0-linux-x64.AppImage`. **tar.gz** · [डेस्कटॉप साधने](../linux.md) इंस्टॉल करा, संग्रहातील फाइल काढा आणि `./musedesktop` चालवा. |
+| macOS · Apple Silicon · 1.0.0 | [DMG](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-mac-arm64.zip) | DMG उघडून MuseDesktop **Applications** फोल्डरमध्ये ओढा. |
+| Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | इंस्टॉलर चालवा. ZIP असल्यास संपूर्ण फोल्डर उघडून `MuseDesktop.exe` चालवा. |
+| Linux · x64 · 1.0.0 | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-linux-x64.tar.gz) | AppImage साठी `chmod +x MuseDesktop-1.0.0-linux-x64.AppImage && ./MuseDesktop-1.0.0-linux-x64.AppImage`. **tar.gz** · [डेस्कटॉप साधने](../linux.md) इंस्टॉल करा, संग्रहातील फाइल काढा आणि `./musedesktop` चालवा. |
 
 Mac आणि Windows डाउनलोडवर डिजिटल स्वाक्षरी आहे. Apple ने Mac अ‍ॅप आणि डिस्क इमेजचे नोटरीकरण केले आहे. Omarchy / Hyprland मध्ये एकच डिस्प्ले सक्रिय ठेवा. X11 साठी `xdotool` वापरले जाते.
 

@@ -31,11 +31,11 @@ MuseDesktop with cute icon, Muse extension connection provider (no API key), per
 
 ## Download
 
-[MuseDesktop 3.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v3.0.0) · [Build from source](#build-from-source)
+[MuseDesktop 1.0.0](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.0) · [Build from source](#build-from-source)
 
 | Desktop               | Download                                                                                                                                                                                                                       | First launch                                                                                                             |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Windows · x64         | [**Windows portable (.exe)**](https://github.com/huzaifa818/musedesktop/releases/tag/v3.0.0) · [Source ZIP](https://github.com/huzaifa818/musedesktop/blob/main/MuseDesktop-v3.0.0.zip) | Run `MuseDesktop.exe`. Unsigned build, SmartScreen may warn.                                                 |
+| Windows · x64         | [**Windows portable (.exe)**](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.0) · [Source ZIP](https://github.com/huzaifa818/musedesktop/archive/refs/heads/main.zip) | Run `MuseDesktop.exe`. Unsigned build, SmartScreen may warn.                                                 |
 
 **The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.
 

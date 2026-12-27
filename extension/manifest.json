@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MuseDesktop Bridge",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "description": "Connects Muse in Chrome to the MuseDesktop desktop orb on this PC. Localhost only, no cookies, no API key.",
   "icons": {
     "16": "icons/icon16.png",

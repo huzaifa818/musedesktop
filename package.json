@@ -1,7 +1,7 @@
 {
   "name": "musedesktop",
   "productName": "MuseDesktop",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "MuseDesktop - control your desktop by voice or text through Muse",
   "author": "Muhammad Huzaifa Khan and MuseDesktop contributors",
