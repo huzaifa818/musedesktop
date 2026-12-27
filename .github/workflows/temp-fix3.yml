@@ -26,7 +26,7 @@ jobs:
           write('README.md',s)
           for p in pathlib.Path('docs').rglob('*.html'):
               t=p.read_text(); t='\n'.join(l for l in t.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l)+'\n'; p.write_text(t)
-          for p in pathlib.Path('test').rglob('*.js'):
+          for p in [pathlib.Path('test/languages.test.js'),pathlib.Path('test/website.test.js')]:
               t=p.read_text()
               t=re.sub(r'"[^"]*(?:mac-arm64|linux-x64)[^"]*",\s*','',t)
               t=re.sub(r',\s*"[^"]*(?:mac-arm64|linux-x64)[^"]*"','',t)
