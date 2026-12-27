@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Fiteny](README.md) · Malagasy · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Ny safidy tsara indrindra misy kaody misokatra ho solon’ny OpenAI Skydive
-
 **MuseDesktop dia mpanampy AI maimaimpoana ho an’ny macOS, Windows ary Linux.** Angataho am-peo na an-tsoratra izy hanokatra rindranasa, hanindry bokotra ary hanoratra amin’ny varavarankely samihafa. Ampiasao ny [Codex](#connections) amin’ny alalan’ny Codex na fidio ny [Gemini Live](#connections). Raha tsy misy internet dia ampiasao ny [Ollama](#local) sy [Whisper](#local).
-
-**[Fampidinana](#download)** · [Miantsena amin’ny feo · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Fanombohana](#quick-start) · [Fampitahana an’i MuseDesktop sy OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Miantsena amin’ny feo · 33 s"></a>
@@ -95,21 +93,11 @@ Tao amin’ny lahatsary, nahita Instax Mini 13 mavokely tao amin’ny JB Hi-Fi i
 
 <a id="compare"></a>
 
-## Fampitahana an’i MuseDesktop sy OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Fampidinana | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Fifidianana fifandraisana | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Sarany](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Mila Codex ve aho?** Tsia. Mandeha tsy mila kaonty ireo baiko efa ao amin’ny rindranasa. Mety hisy sarany fanampiny ny tolotra an-tambajotra.
 
 **Afaka manome baiko am-peo ve aho raha tsy misy internet?** Eny. **Keep it on this Mac** / **this PC** — Tsiambaratelo sy maimaim-poana aorian’ny fisintonana 1.9 GB indray mandeha. [Modely eo amin’ny solosaina](#local)
 
 **Inona no azoko angatahina amin’ny MuseDesktop?** “Atoroy ahy ny bokotra hamonoana ny mikrô.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Mizara mikrô sy seho voalohany i Gemini Live sy MiniCPM Live na mangina aza ian
 <a id="latency"></a>
 
 ## Hafainganam-pamaliana
-
-Nandritra ny fitsapana niova avy amin’ny manga ho mena ny ambadika rehefa niteny. Valiny valo samy nilaza hoe mena. Ny fotoana fampifandraisana sy avy amin’ny faran’ny feo ka hatramin’ny fangatahana voalohany dia 0.83 sy 1.31 s ho an’ny Gemini 4 Live, 3.47 sy 1.16 s ho an’ny Gemini 3.8 Live tamin’ny OpenRouter. Tsy tafiditra ny fanindriana. Iray [isaky ny segondra](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ny sary azon’i Gemini alefa. Ny [Skydive](https://developers.openai.com/codex) mandrefy ny fahitana fiovana sy ny fanindriana.
 
 Tamin’ny M3 Max misy 48 GB, nangataka fampikorisana tao anatin’ny 369 ms avy amin’ny feo farany ny Whisper vonona, sy 309 ms tamin’ny famerenana. Tsy nilaina ny sary. 7.7 ms ny afovoan’ny fitsapana `label` 20. Tafiditra ao amin’ny tabilao ny andrana fito isaky ny modely, manomboka amin’ny sary ao amin’ny fitadidiana ka hatramin’ny fanamarinana ny marika. Nahita loko vaovao inenina tamin’ny enina ny MiniCPM, tamin’ny 1.31 s afovoany. Tamin’ny andrana hafa, nidina avy amin’ny 11.47 ho 9.89 GiB ny tampon’ny fitadidiana tamin’ny Memory Saver.
 
