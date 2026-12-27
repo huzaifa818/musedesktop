@@ -264,6 +264,7 @@ test("an older key check cannot clear the new key or advance setup", async () =>
 });
 
 test("the Windows local voice guide has a valid help section", () => {
+  const { readFileSync } = require("node:fs");
   const guide = readFileSync(require.resolve("../docs/local.md"), "utf8");
   assert.match(guide, /^# Local AI on Windows$/m);
   assert.match(guide, /^## Speech and privacy$/m);
