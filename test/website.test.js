@@ -20,14 +20,9 @@ test("every link inside the website leads somewhere", () => {
     if (file) assert.ok(existsSync(join(docs, file)), link);
     else assert.ok(ids.has(hash), hash);
   }
-  for (const id of [
-    "demo",
-    "stargazing",
-    "recording",
-    "latency",
-    "questions",
-  ])
+  for (const id of ["demo", "stargazing", "recording", "latency", "questions"]) {
     assert.ok(ids.has(id), id);
+  }
 });
 
 test("the website offers only the current Windows installer and portable archive", () => {
