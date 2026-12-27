@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Bahasa](README.md) · Bahasa Melayu · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Alternatif sumber terbuka terbaik untuk OpenAI Skydive
-
 **MuseDesktop ialah ejen AI desktop percuma untuk macOS, Windows dan Linux.** Gunakan suara atau teks untuk memintanya membuka aplikasi, mengklik butang dan menaip dalam tetingkap yang berbeza. Gunakan [Codex](#connections) melalui Codex atau pilih [Gemini Live](#connections). Untuk bekerja di luar talian, gunakan [Ollama](#local) dan [Whisper](#local).
-
-**[Muat turun](#download)** · [Membeli-belah dengan suara · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Permulaan pantas](#quick-start) · [Perbandingan MuseDesktop dengan OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Membeli-belah dengan suara · 33 s"></a>
@@ -79,21 +77,11 @@ Buka **Settings → Voice → Language**. Pilih **Automatic** untuk bertukar bah
 
 <a id="compare"></a>
 
-## Perbandingan MuseDesktop dengan OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Muat turun | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Pilih sambungan dan model | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Kos penggunaan](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Adakah saya memerlukan Codex?** Tidak. Arahan terbina dalam berfungsi tanpa akaun. Perkhidmatan awan mungkin mengenakan caj tambahan.
 
 **Bolehkah saya menggunakan arahan suara di luar talian?** Boleh. **Keep it on this Mac** / **this PC** — Peribadi dan percuma selepas satu muat turun 1.9 GB. [Jalankan secara setempat](#local)
 
 **Apa yang boleh saya minta daripada MuseDesktop?** “Tunjukkan butang untuk membisukan mikrofon.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,8 +129,6 @@ npm run musedesktop -- whisper
 
 Saya menulis tentang cara aplikasi memilih masa untuk mengambil tangkapan skrin, sebab beberapa model terlepas kotak semak yang sama dan hasil ujian audio serta video langsung. [Catatan teknikal](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive terus melihat dan mendengar semasa bertindak. Saya tidak menemui API awam OpenAI untuk sesi meja kerja penuh. Gemini Live menerima kemas kini semasa tindakan, pada had satu bingkai sesaat. MuseDesktop menyemak arahan terbina dalam dahulu dan mengambil tangkapan skrin apabila perlu.
-
 Dalam ujian, skrin simulasi berubah daripada biru kepada merah semasa klip suara. Kedua-dua model memilih merah dalam kesemua lapan percubaan. Median sambungan Gemini 4 Live dan Gemini 3.8 Live ialah 0.83 dan 3.47 saat. Median dari akhir ucapan hingga permintaan tindakan ialah 1.31 dan 1.16 saat. Ujian menggunakan audio sintetik dan API sebenar, dan masa dihentikan sebelum klik atau ketukan kekunci.
 
 Di M3 Max dengan RAM 48 GB, Whisper yang sudah sedia menghasilkan permintaan tatal dalam 369 ms, dan dalam 309 ms apabila diulang, tanpa tangkapan skrin. Jadual menunjukkan median dari imej sedia dalam memori hingga kedudukan disahkan serta bilangan sasaran tepat daripada tujuh. Percubaan tersasar diambil kira.
@@ -156,8 +142,6 @@ Di M3 Max dengan RAM 48 GB, Whisper yang sudah sedia menghasilkan permintaan tat
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live menamakan warna baharu dalam kesemua enam percubaan dengan model sedia, dengan median teks 1.31 saat. Dalam sesi berasingan **Memory Saver** mengurangkan memori puncak yang disampel daripada 11.47 kepada 9.89 GiB.
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
