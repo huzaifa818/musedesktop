@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Valodas](README.md) · Latviešu · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Labākā atvērtā pirmkoda alternatīva OpenAI Skydive
-
 **MuseDesktop ir bezmaksas mākslīgā intelekta palīgs macOS, Windows un Linux datoriem.** Ar balsi vai tekstu lūdziet atvērt lietotnes, noklikšķināt uz pogām vai ievadīt tekstu dažādos logos. Izmantojiet [Codex](#models) ar Codex starpniecību vai izvēlieties [Gemini Live](#models). Bezsaistē izmantojiet [Ollama](#local) un [Whisper](#local).
-
-**[Lejupielāde](#install)** · [Iepirkšanās ar balss komandām · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Pirmie soļi](#start) · [MuseDesktop un OpenAI Skydive salīdzinājums](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Iepirkšanās ar balss komandām · 33 s"></a>
@@ -97,21 +95,11 @@ Izmēģiniet arī šīs komandas angļu valodā. [`open downloads` · `next tab`
 
 <a id="compare"></a>
 
-## MuseDesktop un OpenAI Skydive salīdzinājums
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Lejupielāde | [macOS · Windows · Linux](#install) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Savienojumi un modeļi | [Codex · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Izmaksas](#cost) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Vai vajadzīgs Codex?** Nē. Iebūvētās komandas darbojas bez konta. Par mākoņpakalpojumiem var būt jāmaksā atsevišķi.
 
 **Vai balss vadība darbojas bez interneta?** Jā. **Keep it on this Mac** / **this PC** — Privāti un bez maksas pēc vienas 1.9 GB lejupielādes. [Darbs bezsaistē](#local)
 
 **Ko varu lūgt MuseDesktop?** “Parādi mikrofona izslēgšanas pogu.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="models"></a>
 
@@ -163,8 +151,6 @@ Sintētiskas balss komandas laikā nomainīju zilo fonu pret sarkanu. Visos asto
 | --- | ---: | ---: |
 | Gemini 4 Live · Google AI Studio | 0.83 s | **1.31 s** |
 | Gemini 3.8 Live · OpenRouter | 3.47 s | **1.16 s** |
-
-[OpenAI Skydive](https://developers.openai.com/codex) · Neatradu publisku OpenAI API visai šai sesijai. Gemini Live darbību laikā saņem skaņu un ne vairāk par vienu kadru sekundē. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
 
 M3 Max datorā ar 48 GB atmiņas un ielādētu Whisper no komandas “Scroll down” beigām līdz ritināšanas pieprasījumam pagāja 369 ms, otrajā reizē 309 ms. Ekrānuzņēmums nebija vajadzīgs. Septiņu vadīklu testā mērīju laiku no attēla atmiņā līdz atzīmes pārbaudei, ieskaitot kļūdas.
 
