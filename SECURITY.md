@@ -1,5 +1,7 @@
 # Security and privacy
 
+> **Current release scope:** Current desktop support for MuseDesktop 1.0.0 is Windows 10 and Windows 11 (64-bit) only. Platform-specific notes below that mention older macOS or Linux builds describe previous releases and should not be read as current support. See the [current download guide](README.md#download).
+
 [Report a vulnerability privately on GitHub](https://github.com/huzaifa818/musedesktop/security/advisories/new). Include the version, your desktop setup, steps to reproduce the problem with sample data and the likely impact. Keep keys, recordings, personal screenshots and exploit details out of public issues. Security fixes target the latest release.
 
 Use that channel for suspected approval bypasses, unintended data sharing, exposed credentials or compromised downloads. If a key was exposed, revoke it at the provider. Never send the key in a report. The [maintainer](GOVERNANCE.md) will follow up privately, verify the affected versions and coordinate a fix and disclosure with the reporter. Please wait for coordinated disclosure before publishing details.
