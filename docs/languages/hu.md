@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Nyelvek](README.md) · magyar · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Az OpenAI Skydive legjobb nyílt forráskódú alternatívája
-
 **Az MuseDesktop ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [Codex](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
-
-**[Letöltés és telepítés](#download)** · [Bemutató · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Első indítás](#quick-start) · [Az MuseDesktop és az OpenAI Skydive összehasonlítása](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Bemutató · 33 s"></a>
@@ -94,21 +92,11 @@ A hosszabb igények a modelltől függnek. Offline beszédhez használd a többn
 
 <a id="compare"></a>
 
-## Az MuseDesktop és az OpenAI Skydive összehasonlítása
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Letöltés és telepítés | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Kapcsolat választása | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Költségek](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Szükségem van a Codex-re?** Nem. A beépített parancsok fiók nélkül is működnek. A felhőszolgáltatásokért külön díjat számíthatnak fel.
 
 **Működik a hangvezérlés internet nélkül?** Igen. **Keep it on this Mac** / **this PC** — Privát és ingyenes egyetlen 1.9 GB-os letöltés után. [Helyi modellek](#local)
 
 **Mit kérhetek az MuseDesktop alkalmazástól?** „Mutasd meg a mikrofon némítógombját.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -162,8 +150,6 @@ A szimulált asztalon a hangfelvétel közben a háttér kékről pirosra válto
 | --- | ---: | ---: |
 | Gemini 4 Live · Google AI Studio | 0.83 | **1.31** |
 | Gemini 3.8 Live · OpenRouter | 3.47 | **1.16** |
-
-A Google másodpercenként egy képkockára korlátozza a Gemini Live videóját. A tesztben az első műveletkérés a beszéd vége után érkezett. A Skydive az új információ megjelenése és a kattintás közötti időt méri, ezért a számok közvetlenül nem hasonlíthatók össze. [Skydive](https://developers.openai.com/codex) · [Videóhatár](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [A vizsgálati módszer és adatok](../latency.md)
 
 A már betöltött Whisperrel, 48 GB memóriás M3 Max gépen a görgetés a beszéd végétől a műveletkérésig 369 ms, ismételve 309 ms volt, képernyőkép készítése nélkül. Apple Silicon gépen nyitott sávnál 20 `label`-futtatásnál a fedőréteg frissítéséig 7,7 ms volt a medián és 10,1 ms a 95. percentilis, a kijelző frissítése előtt.
 
