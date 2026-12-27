@@ -1,16 +1,12 @@
-[← MuseDesktop](../../README.md) · [Download](https://github.com/huzaifa818/musedesktop/releases/latest) · [Watch the demo](https://huzaifa818.github.io/musedesktop/#demo)
+[← MuseDesktop](../../README.md) · [Windows downloads](../../README.md#download) · [Quick start](../../README.md#quick-start)
 
-# MuseDesktop in your language
+# Archived translations
 
-> **Current release support:** MuseDesktop 1.0.0 is Windows-only and supports Windows 10 and Windows 11 (64-bit). Older platform-specific instructions in these translated guides refer to previous releases and do not apply to v1.0.0.
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. The former translated guides contained installation steps, platform details and screenshots from earlier releases. They are archived and are not current product documentation.
 
-You’ll also find downloads, permissions, offline voice setup, model choices, costs, latency, troubleshooting and build instructions. Setting names match the English interface.
+Use the [current English Windows guide](../../README.md) for installation, Setup and portable downloads, browser-extension pairing, privacy controls, AI connections and source builds. The pages below remain available as translation-history references only.
 
-[Watch the Linux demo](https://huzaifa818.github.io/musedesktop/#stargazing) · [Local commands](../commands.md) · [Help with translations](#help-with-translations) · [Report a problem](https://github.com/huzaifa818/musedesktop/issues/new?template=bug.yml)
-
-[العربية](ar.md) · [বাংলা](bn.md) · [简体中文](zh.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [日本語](ja.md) · [Kiswahili](sw.md) · [Português](pt.md) · [Русский](ru.md) · [اردو](ur.md)
-
-| Translated README | Language |
+| Archived guide | Language |
 | --- | --- |
 | [Afrikaans](af.md) | Afrikaans |
 | [Akan · Twi](ak.md) | Akan (Twi) |
@@ -87,18 +83,4 @@ You’ll also find downloads, permissions, offline voice setup, model choices, c
 | [Èdè Yorùbá](yo.md) | Yoruba |
 | [isiZulu](zu.md) | Zulu |
 
-## Voice and text
-
-In [the current downloads](../../README.md#download), go to **Settings → Voice → Language**. Choose **Automatic** if you switch languages, or select one to help with short spoken requests.
-
-- You can type a request in any language your model understands. The picker sets a preference for replies. It doesn’t install a language pack.
-- For [local speech](../local.md#add-voice-with-whisper), install multilingual Whisper. A model with `.en` in its name only recognizes English. Each cloud model has its own voice coverage.
-- The [shortcut list](../../app/phrases.json) contains the exact phrases MuseDesktop can handle without a vision model. Type a matching phrase to try it offline. In a local Whisper session the same shortcut runs after transcription.
-
-## Help with translations
-
-I used AI to help draft these guides. I’d love a native speaker’s eye on every translation, especially the instructions for permissions and how to stop sharing.
-
-**[Suggest a correction in the translation discussion](https://github.com/huzaifa818/musedesktop/discussions/176)** in your own language. Include the language or regional variety, where you saw the text, the current wording and what you’d say instead. One sentence helps. You can also volunteer to review future updates or suggest a missing language there.
-
-If you prefer, [submit a small pull request](../../CONTRIBUTING.md) for the guide. Keep the names of settings and the literal commands `label` and `open downloads` in English. You can translate the greeting after `label`.
+For current help or corrections, use the [GitHub issues page](https://github.com/huzaifa818/musedesktop/issues).
