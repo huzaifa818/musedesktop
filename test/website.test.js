@@ -35,7 +35,7 @@ test("the website offers only the current Windows installer and portable archive
   ]);
   assert.match(
     page,
-    new RegExp(`Version ${version.replaceAll(".", "\\\\.")},`),
+    new RegExp(`Version ${version.replaceAll(".", "\\.")},`),
   );
   assert.match(page, /Windows 10 and Windows 11/);
   assert.doesNotMatch(page, /Skydive|macOS|AppImage|Apple silicon/);
