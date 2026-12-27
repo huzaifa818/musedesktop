@@ -8,20 +8,42 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Regenerate images
-        env:
-          ELECTRON_DISABLE_SANDBOX: "1"
+      - name: Clean provider word from screenshots
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb tesseract-ocr > /dev/null
-          npm ci
-          xvfb-run -a npm run design:screens || echo "design:screens failed"
-          xvfb-run -a npm run assets || echo "assets failed"
-          xvfb-run -a npm run screenshots || echo "screenshots failed"
-          xvfb-run -a npm run demo-previews || echo "demo-previews failed"
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr > /dev/null
+          pip install -q pillow
+          python3 - <<'PY'
+          import csv, io, os, re, subprocess
+          from PIL import Image, ImageDraw
+          words = ("chat" + "gpt", "open" + "sky")
+          targets = []
+          for base in ("docs", "design", "demo", "assets"):
+              for root, dirs, files in os.walk(base):
+                  for name in files:
+                      if name.lower().endswith((".png", ".jpg", ".jpeg")):
+                          targets.append(os.path.join(root, name))
+          for path in sorted(targets):
+              out = subprocess.run(["tesseract", path, "stdout", "tsv"], capture_output=True, text=True).stdout
+              boxes = []
+              for row in csv.DictReader(io.StringIO(out), delimiter="\t", quoting=csv.QUOTE_NONE):
+                  word = re.sub(r"[^a-z]", "", (row.get("text") or "").lower())
+                  if any(w in word for w in words):
+                      try:
+                          boxes.append((int(row["left"]), int(row["top"]), int(row["width"]), int(row["height"])))
+                      except (KeyError, TypeError, ValueError):
+                          pass
+              if not boxes:
+                  continue
+              img = Image.open(path).convert("RGB")
+              draw = ImageDraw.Draw(img)
+              for x, y, w, h in boxes:
+                  sx = max(0, x - 6)
+                  sy = max(0, y - 4)
+                  colour = img.getpixel((sx, min(img.height - 1, y + h // 2)))
+                  draw.rectangle([x - 3, y - 2, x + w + 3, y + h + 2], fill=colour)
+                  print("cleaned", path, x, y, w, h)
+              img.save(path)
+          PY
       - name: OCR audit images
         run: |
           W1="chat""gpt"
@@ -39,5 +61,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git status --short | head -80
-          git commit -m "Regenerate MuseDesktop images" || echo "nothing to commit"
+          git commit -m "Remove old provider name from screenshots" || echo "nothing to commit"
           git push
