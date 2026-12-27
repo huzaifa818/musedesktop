@@ -19,27 +19,24 @@ jobs:
           import pathlib, re
           def read(p): return pathlib.Path(p).read_text()
           def write(p,s): pathlib.Path(p).write_text(s)
-          # README: Windows badge/tagline/downloads only
           s=read('README.md')
           s=s.replace('platform-Windows%20%7C%20macOS%20%7C%20Linux-blue','platform-Windows-blue')
           s=s.replace('your desktop assistant for Muse','your Windows desktop assistant for Muse')
-          lines=[l for l in s.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l]
-          s='\n'.join(lines)+'\n'
+          s='\n'.join(l for l in s.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l)+'\n'
           write('README.md',s)
-          # Website downloads: drop mac/linux asset lines
           for p in pathlib.Path('docs').rglob('*.html'):
               t=p.read_text(); t='\n'.join(l for l in t.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l)+'\n'; p.write_text(t)
-          # Tests: drop mac/linux download expectations
           for p in pathlib.Path('test').rglob('*.js'):
-              t=p.read_text(); t='\n'.join(l for l in t.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l)+'\n'; p.write_text(t)
-          # CI: Windows desktop only, no two-screens Linux job
+              t=p.read_text()
+              t=re.sub(r'"[^"]*(?:mac-arm64|linux-x64)[^"]*",\s*','',t)
+              t=re.sub(r',\s*"[^"]*(?:mac-arm64|linux-x64)[^"]*"','',t)
+              t=t.replace('download button for each system','Windows download button')
+              p.write_text(t)
           s=read('.github/workflows/ci.yml')
           s=s.replace('os: [ubuntu-latest, windows-latest, macos-latest]','os: [windows-latest]')
           s=re.sub(r'\n  two-screens:.*','\n',s,flags=re.S)
           write('.github/workflows/ci.yml',s)
-          # Delete Linux downloads workflow
           pathlib.Path('.github/workflows/linux-downloads.yml').unlink(missing_ok=True)
-          # Release: Windows only
           write('.github/workflows/release.yml', '''name: Release
           on:
             push:
@@ -120,7 +117,6 @@ jobs:
                       gh release create "$TAG" MuseDesktop-* latest.yml SHA256SUMS --title "MuseDesktop $TAG" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
                     fi
           ''')
-          # Verify downloads: Windows assets only
           p=pathlib.Path('.github/workflows/verify-downloads.yml')
           if p.exists():
               t=p.read_text(); t='\n'.join(l for l in t.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l)+'\n'; p.write_text(t)
