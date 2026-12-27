@@ -15,6 +15,7 @@ jobs:
       - name: Regenerate images and commit
         run: |
           set -euxo pipefail
+          export ELECTRON_DISABLE_SANDBOX=1
           npm ci
           xvfb-run -a npm run design:screens
           xvfb-run -a npm run assets
