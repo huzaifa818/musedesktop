@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Tillar](README.md) · O‘zbek · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — OpenAI Skydive uchun eng yaxshi ochiq kodli muqobil
-
 **MuseDesktop — macOS, Windows va Linux uchun bepul sun’iy intellekt yordamchisi.** Ovoz yoki matn orqali undan ilovalarni ochish, turli oynalarda tugmalarni bosish va matn kiritishni so‘rang. [Codex](#connections)’dan Codex orqali foydalaning yoki [Gemini Live](#connections)’ni tanlang. Internetsiz ishlash uchun [Ollama](#local) va [Whisper](#local)’dan foydalaning.
-
-**[Yuklab olish](#download)** · [Ovoz bilan xarid qilish · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Tez boshlash](#quick-start) · [MuseDesktop va OpenAI Skydive taqqoslanishi](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Ovoz bilan xarid qilish · 33 s"></a>
@@ -79,21 +77,11 @@ Ovoz Mac va Windows’da tayyor keladi. U yerda nutqingiz odatda o‘z kompyuter
 
 <a id="compare"></a>
 
-## MuseDesktop va OpenAI Skydive taqqoslanishi
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Yuklab olish | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Ulanish va model tanlash | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Xarajat](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Codex kerakmi?** Yo‘q. Ichki buyruqlar hisob ochmasdan ham ishlaydi. Bulut xizmatlari qo‘shimcha haq olishi mumkin.
 
 **Internetsiz ovozli buyruq bera olamanmi?** Ha. **Keep it on this Mac** / **this PC** — Bir marta 1.9 GB yuklab olgandan keyin maxfiy va bepul. [Mahalliy ishga tushirish](#local)
 
 **MuseDesktop’dan nima so‘rashim mumkin?** “Mikrofonni o‘chirish tugmasini ko‘rsat.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,8 +129,6 @@ npm run musedesktop -- whisper
 
 Ilova qachon ekran tasvirini olishi, nega bir necha model ayni belgilash katagini topolmagani va jonli ovoz hamda video sinovidan nimalarni bilib olganimni yozdim. [Texnik maqola](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive ishlayotganda ovoz va ekranni kuzatadi. Butun ish stoli seansi uchun ochiq OpenAI API topmadim. Gemini Live ishlash paytida yangilanishlarni uzatadi, ammo video soniyasiga bir kadr bilan cheklangan. MuseDesktop avval ichki buyruqni tekshiradi va kerak bo‘lsa, ekranni tasvirga oladi.
-
 Sinovda sun’iy ish stoli gap o‘rtasida ko‘kdan qizilga o‘tdi. Sakkizta urinishning hammasi qizilni topdi. Gemini 4 Live va Gemini 3.8 Live ulanish medianasi 0,83 va 3,47 soniya, nutq tugashidan birinchi harakat so‘rovigacha 1,31 va 1,16 soniya bo‘ldi. Sun’iy nutq va haqiqiy API ishlatildi, vaqt bosish yoki matn kiritishdan oldin to‘xtatildi.
 
 48 GB xotirali M3 Max’da tayyor Whisper bilan aylantirish buyrug‘i 369 ms, takror sinovda 309 ms bo‘ldi. Ekran tasviri olinmadi. Jadval xotiradagi tasvirdan joylashuv tekshirilguncha medianani va yetti nishondan nechtasiga aniq tushganini ko‘rsatadi. Xato urinishlar ham hisoblangan.
@@ -156,8 +142,6 @@ Sinovda sun’iy ish stoli gap o‘rtasida ko‘kdan qizilga o‘tdi. Sakkizta u
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live model tayyor bo‘lgan olti sinovda ham yangi rangni topdi, matnli javob medianasi 1,31 soniya. Alohida sinovda **Memory Saver** o‘lchangan xotira cho‘qqisini 11,47 dan 9,89 GiB gacha tushirdi.
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
