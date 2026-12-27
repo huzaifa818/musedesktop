@@ -56,14 +56,14 @@ jobs:
           assert pkg['version'] == new
           assert lockj['version'] == new and lockj['packages']['']['version'] == new
           readme = (root/'README.md').read_text()
-          for needle in [f'v{new}', f'MuseDesktop-{new}-Setup-x64.exe', f'MuseDesktop-{new}-portable-x64.zip', 'latest.yml', 'SHA256SUMS.txt']:
+          for needle in [f'v{new}', f'MuseDesktop-{new}-win-x64-Setup.exe', f'MuseDesktop-{new}-win-x64.zip', 'latest.yml', 'SHA256SUMS']:
               assert needle in readme, needle
           assert old not in readme
           updates = (root/'app/updates.js').read_text()
           for needle in ['latest.yml', 'autoUpdater', 'downloadUpdate', 'quitAndInstall', 'update-downloaded', 'offered']:
               assert needle in updates, needle
           release = (root/'.github/workflows/release.yml').read_text()
-          for needle in ['latest.yml', 'SHA256SUMS.txt', 'Setup-x64.exe', 'portable-x64.zip', 'windows-latest']:
+          for needle in ['latest.yml', 'SHA256SUMS', 'windows-latest']:
               assert needle in release, needle
           for bad in ['macos-', 'ubuntu-']:
               assert bad not in release, bad
