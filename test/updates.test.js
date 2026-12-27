@@ -137,7 +137,7 @@ test("Chinese update prompts preserve version numbers and the choice to defer", 
     });
     await client.check();
     assert.equal(prompt.action, download);
-    assert.match(prompt.title, /MuseDesktop 0\.10\.1/);
+    assert.match(prompt.title, /MuseDesktop 1\\.0\\.1/);
     assert.match(prompt.text, /0\.6\.2/);
     assert.deepEqual(events, []);
   }
@@ -357,7 +357,7 @@ test("only an installed Windows copy replaces itself", () => {
     installsItself({
       platform,
       execPath,
-      exists: (file) => files.has(file.replaceAll("\\\\", "/")),
+      exists: (file) => files.has(file.replaceAll("\\", "/")),
     });
   assert.ok(installs("win32", "C:/Programs/MuseDesktop/MuseDesktop.exe"));
   assert.ok(!installs("win32", "C:/Downloads/MuseDesktop/MuseDesktop.exe"));
