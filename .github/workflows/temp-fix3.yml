@@ -22,8 +22,10 @@ jobs:
           s=read('README.md')
           s=s.replace('platform-Windows%20%7C%20macOS%20%7C%20Linux-blue','platform-Windows-blue')
           s=s.replace('your desktop assistant for Muse','your Windows desktop assistant for Muse')
-          s='\n'.join(l for l in s.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l)+'\n'
           write('README.md',s)
+          for p in pathlib.Path('.').rglob('*.md'):
+              if '.git' in p.parts or 'node_modules' in p.parts: continue
+              t=p.read_text(); t='\n'.join(l for l in t.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l)+'\n'; p.write_text(t)
           for p in pathlib.Path('docs').rglob('*.html'):
               t=p.read_text(); t='\n'.join(l for l in t.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l)+'\n'; p.write_text(t)
           for p in [pathlib.Path('test/languages.test.js'),pathlib.Path('test/website.test.js')]:
