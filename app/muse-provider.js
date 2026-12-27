@@ -182,7 +182,8 @@ class MuseBridge {
             return send(res, 429, {
               error: "pairing_locked",
               retryAfterSeconds,
-              message: "Too many incorrect codes. Try pairing again after the lockout.",
+              message:
+                "Too many incorrect codes. Try pairing again after the lockout.",
             });
           if (!this.pairing || this.pairing.expiresAt < now)
             return send(res, 410, { error: "pairing_expired" });
@@ -192,7 +193,8 @@ class MuseBridge {
               return send(res, 429, {
                 error: "pairing_locked",
                 retryAfterSeconds: retryAfter,
-                message: "Too many incorrect codes. Try pairing again after the lockout.",
+                message:
+                  "Too many incorrect codes. Try pairing again after the lockout.",
               });
             return send(res, 401, {
               error: "pairing_code_mismatch",

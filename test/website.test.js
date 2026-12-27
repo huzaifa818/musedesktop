@@ -33,10 +33,7 @@ test("the website offers only the current Windows installer and portable archive
     base + "win-x64-Setup.exe",
     `https://github.com/huzaifa818/musedesktop/releases/download/v${version}/MuseDesktop-${version}-win-x64.zip`,
   ]);
-  assert.match(
-    page,
-    new RegExp(`Version ${version.replaceAll(".", "\\.")},`),
-  );
+  assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
   assert.match(page, /Windows 10 and Windows 11/);
   assert.doesNotMatch(page, /Skydive|macOS|AppImage|Apple silicon/);
 });

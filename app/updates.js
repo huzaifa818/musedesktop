@@ -81,9 +81,7 @@ function installsItself({
   exists = fs.existsSync,
 } = {}) {
   if (platform !== "win32") return false;
-  return exists(
-    path.join(path.dirname(execPath), "Uninstall MuseDesktop.exe"),
-  );
+  return exists(path.join(path.dirname(execPath), "Uninstall MuseDesktop.exe"));
 }
 
 class Updates {

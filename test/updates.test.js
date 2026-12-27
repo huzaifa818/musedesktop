@@ -329,7 +329,13 @@ test("a rejected update takes its offer back", async () => {
   assert.deepEqual(events, [address, "download"]);
 });
 test("the updater ignores legacy non-Windows release assets", () => {
-  const legacy = release("2.0.0", "mac-arm64.zip", "latest-mac.yml", "linux-x64.AppImage", "latest-linux.yml");
+  const legacy = release(
+    "2.0.0",
+    "mac-arm64.zip",
+    "latest-mac.yml",
+    "linux-x64.AppImage",
+    "latest-linux.yml",
+  );
   assert.equal(findUpdate([legacy], "1.0.0", "win32", "x64"), undefined);
   assert.equal(findUpdate([legacy], "1.0.0", "linux", "x64"), undefined);
 });
@@ -346,9 +352,7 @@ test("turning it off during the check stops before the download", async () => {
   assert.deepEqual(offers, []);
 });
 test("only an installed Windows copy replaces itself", () => {
-  const files = new Set([
-    "C:/Programs/MuseDesktop/Uninstall MuseDesktop.exe",
-  ]);
+  const files = new Set(["C:/Programs/MuseDesktop/Uninstall MuseDesktop.exe"]);
   const installs = (platform, execPath) =>
     installsItself({
       platform,

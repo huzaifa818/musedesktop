@@ -91,6 +91,9 @@ test("the lockfile root must match package identity, direct dependencies and pla
   ]) {
     const invalid = structuredClone(lock);
     invalid.packages[""][key] = value;
-    assert.throws(() => checkLockfile(manifest, invalid), /lockfile root|operating-system|Node.js engine/);
+    assert.throws(
+      () => checkLockfile(manifest, invalid),
+      /lockfile root|operating-system|Node.js engine/,
+    );
   }
 });

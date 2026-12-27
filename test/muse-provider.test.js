@@ -84,9 +84,10 @@ async function startBridge(bridge) {
   const address = server.address();
   return {
     url: `http://127.0.0.1:${address.port}`,
-    close: () => new Promise((resolve, reject) => {
-      server.close((error) => (error ? reject(error) : resolve()));
-    }),
+    close: () =>
+      new Promise((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      }),
   };
 }
 
@@ -130,10 +131,7 @@ test("pairing failures remain rate-limited across regenerated codes and app rest
   const restartedServer = await startBridge(restarted);
   t.after(restartedServer.close);
   const validCode = restarted.startPairing();
-  const locked = await confirmPairing(
-    restartedServer.url,
-    validCode,
-  );
+  const locked = await confirmPairing(restartedServer.url, validCode);
   assert.equal(locked.status, 429);
   assert.equal(locked.body.error, "pairing_locked");
 
@@ -163,10 +161,9 @@ test("queue cursor exposes a process epoch and a stable latest ID", async (t) =>
   t.after(running.close);
 
   const getQueue = async (since) => {
-    const response = await fetch(
-      running.url + "/muse/queue?since=" + since,
-      { headers: { authorization: "Bearer " + token } },
-    );
+    const response = await fetch(running.url + "/muse/queue?since=" + since, {
+      headers: { authorization: "Bearer " + token },
+    });
     assert.equal(response.status, 200);
     return response.json();
   };

@@ -54,10 +54,7 @@ test("the popup can show history on first run and does not duplicate a cursor", 
   const first = reconcile(queue, previous, { notifyOnFirst: true });
   assert.equal(first.fresh.length, 2);
 
-  const next = reconcile(
-    { ...queue, messages: [], cursor: 1 },
-    first.cursor,
-  );
+  const next = reconcile({ ...queue, messages: [], cursor: 1 }, first.cursor);
   assert.equal(next.restarted, false);
   assert.deepEqual(next.fresh, []);
   assert.equal(next.cursor.id, 2);
