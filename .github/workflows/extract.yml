@@ -27,10 +27,11 @@ jobs:
           fi
           rm -rf /tmp/extract/.git /tmp/extract/__MACOSX
           cp -a /tmp/extract/. .
-          rm -f .github/workflows/extract.yml .env .env.local
+          rm -f .env .env.local
+          for f in .github/workflows/*.yml .github/workflows/*.yaml; do [ -e "$f" ] || continue; [ "$f" = ".github/workflows/extract.yml" ] || mv "$f" "$f.txt"; done
           find . -path ./.git -prune -o -type d \( -name node_modules -o -name __pycache__ -o -name .venv \) -prune -exec rm -rf {} +
           find . -path ./.git -prune -o -depth -iname '*opensky*' -print | while IFS= read -r p; do d=$(dirname "$p"); b=$(basename "$p"); n=$(printf '%s' "$b" | sed 's/OpenSky/MuseDesktop/g;s/OPENSKY/MUSEDESKTOP/g;s/opensky/musedesktop/g'); mv "$p" "$d/$n"; done
-          grep -rlI -i opensky . --exclude-dir=.git | while IFS= read -r f; do sed -i 's/OpenSky/MuseDesktop/g;s/OPENSKY/MUSEDESKTOP/g;s/opensky/musedesktop/g' "$f"; done || true
+          grep -rlI -i opensky . --exclude-dir=.git --exclude=extract.yml | while IFS= read -r f; do sed -i 's/OpenSky/MuseDesktop/g;s/OPENSKY/MUSEDESKTOP/g;s/opensky/musedesktop/g' "$f"; done || true
           find . -type f -size +95M -not -path './.git/*' -print -delete
           git config user.name "huzaifa818"
           git config user.email "huzaifa818@users.noreply.github.com"
