@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← 語言一覽](README.md) · 粵語 · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — OpenAI Skydive 嘅最佳開源替代方案
-
 **MuseDesktop 係免費嘅 AI 桌面助手，支援 macOS、Windows 同 Linux。** 你可以用把聲或者打字叫佢開程式、撳掣，仲可以喺唔同視窗入面打字。你可以經 Codex 用 [Codex](#connections)，或者揀 [Gemini Live](#connections)。想離線用，就配搭 [Ollama](#local) 同 [Whisper](#local)。
-
-**[下載](#download)** · [用把聲買嘢 · 33 秒](https://huzaifa818.github.io/musedesktop/#demo) · [快速上手](#quick-start) · [MuseDesktop 同 OpenAI Skydive 有咩分別？](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="用把聲買嘢 · 33 秒"></a>
@@ -79,21 +77,11 @@ Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己�
 
 <a id="compare"></a>
 
-## MuseDesktop 同 OpenAI Skydive 有咩分別？
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| 下載 | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| 揀連線同模型 | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [費用](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **一定要用 Codex 嗎？** 唔使。內置指令唔需要帳戶。雲端服務可能會另外收費。
 
 **冇上網都可以用把聲控制電腦嗎？** 得。 **Keep it on this Mac** / **this PC** — 下載一次 1.9 GB 之後，私隱又免費。 [喺自己部機度行](#local)
 
 **可以叫 MuseDesktop 做啲咩？** 「指畀我睇邊個掣可以熄咪。」
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,10 +129,6 @@ npm run musedesktop -- whisper
 
 我寫低咗個程式點決定幾時截圖、點解幾個模型都指錯同一個核取方塊，同埋我試直播聲畫學到啲乜。[技術文章](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive 做緊嘢都可以一邊聽同睇，我當時搵唔到 OpenAI 有畀成套桌面功能用嘅公開 API。Gemini Live 做緊都可以繼續串流，但影片每秒最多一格，新畫面可能差唔多一秒先到。MuseDesktop 先比對內置指令，有需要先截圖。
-
-將模擬畫面喺講緊嗰陣由藍轉紅，兩個模型各試四次，八次都答紅色。Gemini 4 Live（Google）嘅連線時間中位數係 0.83 秒，最後一個音到有動作請求係 1.31 秒；Gemini 3.8 Live（OpenRouter）係 3.47 秒同 1.16 秒。用合成聲同真 API，喺點擊前停錶，同 Skydive 計點擊嘅方法唔同。
-
 48 GB M3 Max 上預先載好 Whisper，「scroll down」由講完到發出請求用咗 369 ms，重試係 309 ms，兩次都冇截圖。下面係用七個介面控件試指位嘅中位數同命中數。圖已經喺記憶體先開始計，到檢查完位置停錶，指錯嘅都有計。
 
 | Ollama / Studio | ms | ✓ / 7 |
@@ -156,8 +140,6 @@ Skydive 做緊嘢都可以一邊聽同睇，我當時搵唔到 OpenAI 有畀成�
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live 預先載好後六次都答中咗新顏色，出文字嘅中位數係 1.31 秒。另一次量度，Studio 嘅 **Memory Saver** 將伺服器嘅取樣記憶體峰值由 11.47 GiB 減到 9.89 GiB。
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
