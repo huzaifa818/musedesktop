@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Bahasa](README.md) · Bahasa Indonesia · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Alternatif sumber terbuka terbaik untuk OpenAI Skydive
-
 **MuseDesktop adalah agen AI desktop gratis untuk macOS, Windows, dan Linux.** Minta lewat suara atau teks untuk membuka aplikasi, mengeklik tombol, atau mengetik di berbagai jendela. Gunakan [Codex](#connections) melalui Codex atau pilih [Gemini Live](#connections). Untuk bekerja tanpa internet, gunakan [Ollama](#local) dan [Whisper](#local).
-
-**[Unduh](#download)** · [Belanja dengan suara · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Mulai cepat](#quick-start) · [Perbandingan MuseDesktop dan OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Belanja dengan suara · 33 s"></a>
@@ -79,21 +77,11 @@ Buka **Settings → Voice → Language**. Pilih **Automatic** untuk berganti bah
 
 <a id="compare"></a>
 
-## Perbandingan MuseDesktop dan OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Unduh | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Pilih koneksi dan model | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Biaya](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Apa saya perlu Codex?** Tidak. Perintah bawaan bisa digunakan tanpa akun. Layanan cloud mungkin mengenakan biaya tambahan.
 
 **Bisakah saya memakai perintah suara tanpa internet?** Bisa. **Keep it on this Mac** / **this PC** — Privat dan gratis setelah sekali unduh 1.9 GB. [Jalankan secara lokal](#local)
 
 **Apa yang bisa saya minta dari MuseDesktop?** “Tunjukkan tombol untuk membisukan mikrofon.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,8 +129,6 @@ npm run musedesktop -- whisper
 
 Saya menulis tentang kapan aplikasi mengambil tangkapan layar, mengapa beberapa model melewatkan kotak centang yang sama, dan apa yang saya pelajari dari pengujian audio dan video langsung. [Artikel teknis](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive terus melihat dan mendengar ketika bertindak. Saya tidak menemukan API publik OpenAI untuk sesi desktop lengkap saat membuat proyek ini. Gemini Live tetap menerima pembaruan saat bertindak, dengan batas satu bingkai per detik. MuseDesktop memeriksa perintah bawaan dahulu dan menangkap layar sesuai kebutuhan.
-
 Dalam pengujian layar simulasi berubah dari biru ke merah di tengah ucapan. Kedelapan percobaan memilih merah. Median sambung Gemini 4 Live dan Gemini 3.8 Live masing-masing 0.83 dan 3.47 dtk, sementara median akhir ucapan hingga permintaan tindakan 1.31 dan 1.16 dtk. Pengujian memakai audio sintetis dan API nyata, diukur sebelum klik atau penekanan tombol.
 
 Di M3 Max 48 GB, setelah Whisper siap, perintah menggulir perlu 369 ms dan 309 ms pada pengulangan, tanpa tangkapan layar. Tabel membandingkan median dari gambar di memori sampai verifikasi posisi pada tujuh kontrol. Percobaan yang meleset ikut dihitung.
@@ -156,8 +142,6 @@ Di M3 Max 48 GB, setelah Whisper siap, perintah menggulir perlu 369 ms dan 309 m
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live mengenali warna baru dalam enam percobaan dengan model sudah siap. Median jawaban teks 1.31 dtk. Dalam pengujian terpisah, **Memory Saver** mengurangi puncak memori terukur dari 11.47 ke 9.89 GiB.
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
