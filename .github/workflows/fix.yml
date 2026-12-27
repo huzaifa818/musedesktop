@@ -21,7 +21,7 @@ jobs:
               f"| **macOS** | [Disk image (.dmg)]({base}/MuseDesktop-mac-arm64.dmg) \u00b7 [Archive (.zip)]({base}/MuseDesktop-mac-arm64.zip) | macOS 13+ (Apple silicon) |",
               f"| **Linux** | [AppImage]({base}/MuseDesktop-linux-x64.AppImage) \u00b7 [Archive (.tar.gz)]({base}/MuseDesktop-linux-x64.tar.gz) | Ubuntu 22.04+ |",
           ])
-          text, n = re.subn(r"^\| \*\*Windows\*\* \|.*$", rows, text, count=1, flags=re.M)
+          text, n = re.subn(r"^\| Windows .*$", rows, text, count=1, flags=re.M)
           print("download rows replaced:", n)
           assert n == 1
           p.write_text(text)
