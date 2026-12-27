@@ -52,6 +52,8 @@ jobs:
           for p in sorted(targets):
               if p.exists():
                   sub(p, lambda t: t.replace(old, new).replace('1\\.0\\.0', '1\\.0\\.1'))
+          for p in sorted(root.glob('docs/languages/*.md')):
+              sub(p, lambda t: t.replace(f'/v{old}/', f'/v{new}/').replace(f'MuseDesktop-{old}-', f'MuseDesktop-{new}-'))
           def languages(t):
               t = t.replace('Windows 1.0.0 release clearly', 'Windows 1.0.1 release clearly')
               return t.replace('1\\.0\\.0', '1\\.0\\.1')
@@ -96,12 +98,6 @@ jobs:
           assert 'macos-' not in release
           print('Changed files:', len(changed))
           for c in changed: print(' -', c)
-          print('Remaining old-version references:')
-          for p in sorted(root.rglob('*')):
-              if p.is_file() and '.git' not in p.parts and p.name not in ('package-lock.json','prepare-v1.0.1.yml'):
-                  try: t = p.read_text(encoding='utf-8')
-                  except Exception: continue
-                  if old in t: print(' *', p, t.count(old))
           PY
       - name: Run targeted tests
         shell: bash
