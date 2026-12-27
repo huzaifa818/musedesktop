@@ -14,6 +14,12 @@ const {
   powerMonitor,
   shell,
 } = require("electron");
+
+if (process.platform !== "win32") {
+  console.error("MuseDesktop 1.0.0 supports Windows 10 and Windows 11 only.");
+  return app.exit(1);
+}
+
 // The request must survive failed session detection. Exit before registering
 // provider handlers or loading saved auto-listen preferences on any fallback.
 const waylandOnly = process.env.MUSEDESKTOP_WAYLAND_LOCAL === "1";
@@ -201,6 +207,9 @@ function getMuseBridge() {
   museBridge ??= new MuseBridge({
     tokenHash: config.museTokenHash || null,
     onTokenHash: (museTokenHash) => write({ ...config, museTokenHash }),
+    pairingState: config.musePairingState || null,
+    onPairingState: (musePairingState) =>
+      write({ ...config, musePairingState }),
   });
   museBridge.listen();
   return museBridge;
@@ -792,7 +801,6 @@ const updates = new Updates({
       });
     });
   },
-  renamed: (file) => login.repair(file),
   // An update is waiting, or was taken back.
   offered: () => {
     presence?.refresh();

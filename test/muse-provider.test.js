@@ -74,3 +74,132 @@ test("muse client runs reply steps through act then done", async () => {
   client.close();
   bridge.close();
 });
+
+const crypto = require("node:crypto");
+const { once } = require("node:events");
+
+async function startBridge(bridge) {
+  const server = bridge.listen(0);
+  await once(server, "listening");
+  const address = server.address();
+  return {
+    url: `http://127.0.0.1:${address.port}`,
+    close: () => new Promise((resolve, reject) => {
+      server.close((error) => (error ? reject(error) : resolve()));
+    }),
+  };
+}
+
+async function confirmPairing(url, code) {
+  const response = await fetch(url + "/pair/confirm", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ code }),
+  });
+  return { status: response.status, body: await response.json() };
+}
+
+test("pairing failures remain rate-limited across regenerated codes and app restarts", async (t) => {
+  let persisted;
+  const first = new MuseBridge({
+    onPairingState: (state) => {
+      persisted = state;
+    },
+  });
+  const running = await startBridge(first);
+  t.after(running.close);
+
+  let code = first.startPairing();
+  for (let attempt = 1; attempt <= 5; attempt++) {
+    const wrong = String(((Number(code) - 100000 + 1) % 900000) + 100000);
+    const result = await confirmPairing(running.url, wrong);
+    if (attempt < 5) {
+      assert.equal(result.status, 401);
+      assert.equal(result.body.attemptsRemaining, 5 - attempt);
+      code = first.startPairing();
+    } else {
+      assert.equal(result.status, 429);
+      assert.ok(result.body.retryAfterSeconds > 0);
+    }
+  }
+
+  assert.equal(persisted.failures, 5);
+  assert.ok(persisted.lockedUntil > Date.now());
+
+  const restarted = new MuseBridge({ pairingState: persisted });
+  const restartedServer = await startBridge(restarted);
+  t.after(restartedServer.close);
+  const validCode = restarted.startPairing();
+  const locked = await confirmPairing(
+    restartedServer.url,
+    validCode,
+  );
+  assert.equal(locked.status, 429);
+  assert.equal(locked.body.error, "pairing_locked");
+
+  restarted.pairingState = {
+    failures: 5,
+    windowStartedAt: Date.now() - 61_000,
+    lockedUntil: Date.now() - 1,
+  };
+  const freshCode = restarted.startPairing();
+  const unlocked = await confirmPairing(restartedServer.url, freshCode);
+  assert.equal(unlocked.status, 200);
+  assert.equal(unlocked.body.ok, true);
+});
+
+test("queue cursor exposes a process epoch and a stable latest ID", async (t) => {
+  const token = "queue-cursor-test-token";
+  const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+  const bridge = new MuseBridge({ tokenHash });
+  bridge.queue = Array.from({ length: 200 }, (_, index) => ({
+    id: index + 201,
+    from: "huzaifa",
+    kind: "chat",
+    text: "message " + (index + 201),
+  }));
+  bridge.nextId = 401;
+  const running = await startBridge(bridge);
+  t.after(running.close);
+
+  const getQueue = async (since) => {
+    const response = await fetch(
+      running.url + "/muse/queue?since=" + since,
+      { headers: { authorization: "Bearer " + token } },
+    );
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+
+  const first = await getQueue(1);
+  assert.match(first.queueEpoch, /^[0-9a-f-]{36}$/i);
+  assert.equal(first.oldestId, 201);
+  assert.equal(first.latestId, 400);
+  assert.equal(first.cursor, 400);
+  assert.equal(first.truncated, true);
+  assert.equal(first.messages.length, 200);
+
+  const caughtUp = await getQueue(400);
+  assert.equal(caughtUp.queueEpoch, first.queueEpoch);
+  assert.equal(caughtUp.latestId, 400);
+  assert.equal(caughtUp.cursor, 400);
+  assert.deepEqual(caughtUp.messages, []);
+});
+
+test("reply IDs resolve only their matching waiter", async () => {
+  const bridge = new MuseBridge();
+  const first = bridge.ask("first request");
+  const second = bridge.ask("second request");
+  const [firstId, secondId] = bridge.queue.map((message) => message.id);
+
+  assert.equal(bridge.handleReply("not-an-id", "wrong"), false);
+  assert.equal(bridge.handleReply(999999, "wrong"), false);
+  assert.equal(bridge.waiters.size, 2);
+
+  assert.equal(bridge.handleReply(secondId, "second answer"), true);
+  assert.equal(await second, "second answer");
+  assert.equal(bridge.waiters.has(firstId), true);
+  assert.equal(bridge.handleReply(firstId, "first answer"), true);
+  assert.equal(await first, "first answer");
+  assert.equal(bridge.waiters.size, 0);
+});

@@ -3,15 +3,15 @@
   "productName": "MuseDesktop",
   "version": "1.0.0",
   "private": true,
-  "description": "MuseDesktop",
+  "description": "A Windows desktop assistant for Muse with voice, text and local computer control.",
   "author": "huzaifa818",
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
     "cli": "node bin/musedesktop-cli.js",
     "test": "node --test",
-    "pack": "npm run servers && electron-builder --dir --config.appId=com.musedesktop.app.dev --config.mac.extendInfo.CFBundleDisplayName=\"MuseDesktop Dev\"",
-    "dist": "npm run servers && electron-builder",
+    "pack": "npm run servers && electron-builder --win --dir --config.appId=com.musedesktop.app.dev",
+    "dist": "npm run servers && electron-builder --win nsis zip --x64 --publish never",
     "servers": "node scripts/whisper.js && node scripts/llama.js && node scripts/windows-helper.js",
     "servers:arm64": "node scripts/whisper.js --arm64 && node scripts/llama.js --arm64",
     "whisper": "node scripts/whisper.js",
@@ -26,9 +26,7 @@
     "design": "node scripts/design.js",
     "design:screens": "node scripts/start.js scripts/design-screens.js",
     "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
-    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='MuseDesktop-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
     "test:codex": "node scripts/start.js scripts/check-codex.js",
-    "test:gnome": "node scripts/start.js scripts/check-gnome.js",
     "test:gemini": "node scripts/check-gemini.js",
     "test:local": "node scripts/start.js scripts/check-local.js",
     "test:voice": "node scripts/check-voice.js",
@@ -36,7 +34,6 @@
     "test:scroll": "node scripts/start.js scripts/check-scroll.js",
     "results": "node scripts/results.js",
     "post": "node scripts/post.js",
-    "verify:mac": "bash scripts/verify-mac.sh",
     "assets": "node scripts/assets.js && node scripts/start.js scripts/covers.js",
     "demo-previews": "node scripts/start.js scripts/demo-previews.js",
     "screenshots": "node scripts/start.js scripts/screenshots.js",
@@ -47,55 +44,14 @@
     "files": [
       "app/**",
       "assets/**",
-      "!node_modules/@tesseract.js-data/eng/4.0.0/**",
-      "extension/**"
+      "extension/**",
+      "!node_modules/@tesseract.js-data/eng/4.0.0/**"
     ],
     "npmRebuild": false,
     "publish": {
       "provider": "github",
       "owner": "huzaifa818",
       "repo": "musedesktop"
-    },
-    "mac": {
-      "extraResources": [
-        {
-          "from": "vendor/whisper/mac-${arch}",
-          "to": "whisper",
-          "filter": [
-            "whisper-server",
-            "ggml-base-q5_1.bin",
-            "LICENSE"
-          ]
-        },
-        {
-          "from": "vendor/llama/mac-${arch}",
-          "to": "llama",
-          "filter": [
-            "llama-server",
-            "LICENSE"
-          ]
-        }
-      ],
-      "target": [
-        "zip",
-        "dmg"
-      ],
-      "hardenedRuntime": true,
-      "entitlements": "packaging/entitlements.mac.plist",
-      "entitlementsInherit": "packaging/entitlements.mac.plist",
-      "signIgnore": [
-        "\\.(pak|bin|dat|car|asar|icns)$"
-      ],
-      "extendInfo": {
-        "NSMicrophoneUsageDescription": "MuseDesktop listens while voice control is active."
-      },
-      "files": [
-        "app/**",
-        "assets/**",
-        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
-        "!node_modules/@koromix/koffi-win32-*/**",
-        "!node_modules/@koromix/koffi-linux-*/**"
-      ]
     },
     "win": {
       "extraResources": [
@@ -136,12 +92,13 @@
         "vulkan-1.dll"
       ],
       "target": [
-        "zip",
-        "nsis"
+        "nsis",
+        "zip"
       ],
       "files": [
         "app/**",
         "assets/**",
+        "extension/**",
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@koromix/koffi-darwin-*/**",
         "!node_modules/@koromix/koffi-linux-*/**"
@@ -149,30 +106,7 @@
     },
     "icon": "assets/icon.png",
     "afterPack": "./scripts/verify-package.js",
-    "linux": {
-      "asarUnpack": [
-        "app/gnome-portal.py",
-        "app/pipewire.py"
-      ],
-      "target": [
-        "AppImage",
-        "tar.gz"
-      ],
-      "category": "Utility",
-      "executableName": "musedesktop",
-      "files": [
-        "app/**",
-        "assets/**",
-        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
-        "!node_modules/koffi/**",
-        "!node_modules/@koromix/**"
-      ],
-      "extraResources": [
-        "packaging/omarchy/musedesktop.lua",
-        "assets/icon.png"
-      ]
-    },
-    "artifactName": "MuseDesktop-${version}-${os}-${arch}.${ext}",
+    "artifactName": "MuseDesktop-${version}-win-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -186,18 +120,18 @@
   },
   "devDependencies": {
     "@electron/asar": "4.3.4",
-    "@resvg/resvg-js": "^2.6.2",
-    "electron": "^45.8.2",
-    "electron-builder": "^26.18.0",
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1",
     "marked": "18.4.4",
-    "prettier": "^3.10.3"
+    "prettier": "3.10.3"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",
     "electron-updater": "6.8.11",
-    "koffi": "^3.5.1",
+    "koffi": "3.5.1",
     "tesseract-wasm": "0.11.0",
-    "ws": "^8.23.4"
+    "ws": "8.23.4"
   },
   "license": "MIT",
   "repository": {
@@ -217,5 +151,8 @@
     "minimatch@>=7": "11.0.13",
     "semver@7": "7.8.6",
     "plist": "5.0.1"
-  }
+  },
+  "os": [
+    "win32"
+  ]
 }

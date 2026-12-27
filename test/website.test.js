@@ -18,21 +18,35 @@ test("every link inside the website leads somewhere", () => {
     if (/^https:/.test(link)) continue;
     const [file, hash] = link.split("#");
     if (file) assert.ok(existsSync(join(docs, file)), link);
-    else assert.ok(ids.has(hash), link);
+    else assert.ok(ids.has(hash), hash);
   }
-  // Other pages and the README link to these.
   for (const id of ["demo", "stargazing", "recording", "latency", "questions"])
     assert.ok(ids.has(id), id);
 });
 
-test("the website offers the current version for each system", () => {
-  const downloads = links.filter((link) => link.includes("/download/"));
-  const base = `https://github.com/huzaifa818/musedesktop/releases/download/v${version}/MuseDesktop-${version}-`;
-  assert.deepEqual(
-    downloads,
-    ["win-x64-Setup.exe"].map((name) => base + name),
+test("the website offers only the current Windows installer and portable archive", () => {
+  const downloads = links.filter(
+    (link) => link.includes("/releases/") && link.includes("/download/"),
   );
-  assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
+  const base = `https://github.com/huzaifa818/musedesktop/releases/download/v${version}/MuseDesktop-${version}-`;
+  assert.deepEqual(downloads, [
+    base + "win-x64-Setup.exe",
+    `https://github.com/huzaifa818/musedesktop/releases/latest/download/MuseDesktop-${version}-win-x64.zip`,
+  ]);
+  assert.match(
+    page,
+    new RegExp(`Version ${version.replaceAll(".", "\\\\.")},`),
+  );
+  assert.match(page, /Windows 10 and Windows 11/);
+  assert.doesNotMatch(page, /Skydive|macOS|AppImage|Apple silicon/);
+});
+
+test("package metadata and Electron builder targets are Windows-only", () => {
+  const manifest = require("../package.json");
+  assert.deepEqual(manifest.os, ["win32"]);
+  assert.equal(manifest.build.mac, undefined);
+  assert.equal(manifest.build.linux, undefined);
+  assert.deepEqual(manifest.build.win.target, ["nsis", "zip"]);
 });
 
 test("the website loads nothing from other servers", () => {

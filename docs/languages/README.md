@@ -2,6 +2,8 @@
 
 # MuseDesktop in your language
 
+> **Current release support:** MuseDesktop 1.0.0 is Windows-only and supports Windows 10 and Windows 11 (64-bit). Older platform-specific instructions in these translated guides refer to previous releases and do not apply to v1.0.0.
+
 Choose one of 74 translated READMEs below, or [read in English](../../README.md). Each guide explains what MuseDesktop spotted in the shopping demo, compares MuseDesktop with OpenAI Skydive and shows you how to try two commands without an account.
 
 You’ll also find downloads, permissions, offline voice setup, model choices, costs, latency, troubleshooting and build instructions. Setting names match the English interface.

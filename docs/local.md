@@ -1,130 +1,47 @@
-# Run MuseDesktop locally
+# Local AI on Windows
 
-**On a Mac or Windows PC, choose Keep it on this Mac or this PC in setup.** MuseDesktop downloads a vision model once, 1.9 GB, and runs it together with the speech recognition that’s already included. There’s nothing else to install, no account, no API key and no charge. After that it works with the internet disconnected.
+MuseDesktop can keep supported speech and screen processing on your Windows PC. You can also connect a compatible local model server that you manage.
 
-On Windows the private AI runs on the processor, not the graphics card, so it needs more time than on a Mac. A PC with an ARM processor uses the same download, which includes ARM programs for both. If it seems stuck, type `open Notepad`. That runs without an AI. If it works, wait for the AI’s first answer, because loading the model takes longest.
+## Keep it on this PC
 
-The rest of this page is for Linux, or for running a model of your own with **Ollama**, [MonstarX Studio](https://github.com/huzaifa818/monstarx-studio) or **Rapid-MLX**. Those servers run separately from MuseDesktop. Choose one and connect it with **Connect your own server**.
+1. Open MuseDesktop and go to **Settings → Your AI**.
+2. Choose **Keep it on this PC**.
+3. Follow the download and setup prompts. The initial model download is about 1.9 GB.
+4. Wait for the model to finish loading the first time you use it.
 
-## Ollama
+The Windows app includes local speech recognition. When local speech-to-text is enabled, audio is transcribed on your PC before the request is sent to the selected AI connection. A hosted AI connection may still receive the resulting text and any screen context needed to answer.
 
-1. Install [Ollama](https://ollama.com/download), disable its cloud features and start it. Keep the server on this computer.
-2. Run `ollama pull qwen3-vl:2b-instruct`. This was the quickest model in my [pointing test](latency.md#local-models).
-3. In setup, or under **Settings → Your AI → Switch**, choose **Connect your own server** and enter `http://localhost:11434/v1`. Press **Connect**, pick the model and press **Continue**. Try `point to the mute button` while the call controls are visible. This phrasing draws a label. It won’t click a guessed coordinate.
+The private vision model runs on the processor on Windows. Its first response can take longer while the model loads. Try a built-in command such as `open Notepad` to confirm the desktop app is responding while the model starts.
 
-On this computer or your local network, **Connect** asks for the list without asking the server to load a model. **Continue** sends just the model you picked a tiny test picture. If it can’t identify the colors, choose another model. If yours isn’t listed, type its name and press **Connect** to test it directly. For speech on Linux, add Whisper below.
+## Connect to Ollama
 
-I’d try [Qwen3-VL 2B Instruct](https://ollama.com/library/qwen3-vl:2b-instruct) first. It placed the marker inside all seven controls in my [screenshot test](latency.md#pointing-at-controls). [4B Instruct](https://ollama.com/library/qwen3-vl:4b-instruct) matched that result and took longer. Gemma 3 4B found one of seven. Check the labels in your own apps before asking a model to click. These results cover seven images and say little about longer tasks.
+Ollama is an optional server that runs separately from MuseDesktop.
 
-## MonstarX Studio
+1. Install Ollama for Windows from [ollama.com/download](https://ollama.com/download).
+2. Start Ollama and download a model that supports image input if you want screen understanding.
+3. In MuseDesktop, open **Settings → Your AI** and choose **Your own server**.
+4. Enter the server address, for example `http://127.0.0.1:11434/v1`, and select the model.
+5. Use **Connect** to check the server and **Continue** to test the selected model.
 
-1. Open [MonstarX Studio](https://github.com/huzaifa818/monstarx-studio) on Mac or Windows. Load a model that accepts pictures. I tested **Qwen4 35B-A3B 4-bit** on Apple silicon. Leave network sharing off.
-2. Keep the local API on port `8080`. In MuseDesktop choose **Connect your own server** and enter `http://localhost:8080/v1`. Check that you see the model you loaded. If you change models in Studio, connect again here too.
-3. Press **Continue** and try `highlight the Save button`. For a first test, use a window with sample data.
+Keep a local server bound to your own PC or trusted network. Do not expose an unauthenticated model endpoint to the public internet.
 
-For fast responses, keep Qwen4 in memory if it fits. In the latest Studio source the 10 GB Memory Saver preset can also read screenshots with compatible Qwen4 weights. It was much slower on my Mac. The 5 GB preset is for text. With Studio 0.6.0, switch Memory Saver off for images.
+## Speech and privacy
 
-## Rapid-MLX
+The Windows app bundles Whisper for local speech recognition. There is nothing else to install for the built-in setup. MuseDesktop starts the speech server when voice is needed and stops it when the app exits.
 
-1. On a Mac with Apple silicon, install [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX) with `pip install rapid-mlx` and run `rapid-mlx --no-telemetry serve qwen3.5-4b-4bit --port 8000`. Official Rapid-MLX builds send anonymous usage metadata by default; `--no-telemetry` turns that off for this run only, without changing your saved preference, so screenshots and requests stay on your Mac. This Qwen3.5 model reads screenshots and returns tool calls. With `--port` set, the server exits instead of moving to another port when 8000 is busy, so check that startup succeeded and that `http://127.0.0.1:8000/v1/models` lists the model before you continue. If you pick another port, use it in the base URL and the models URL below.
-2. In MuseDesktop choose **Connect your own server** and enter `http://127.0.0.1:8000/v1`. Pick `mlx-community/Qwen3.5-4B-MLX-4bit`, the ID listed at `http://127.0.0.1:8000/v1/models`. Leave the key blank.
-3. Save and try `highlight the Save button`. For a first test, use a window with sample data.
+Check **Settings → Voice** before speaking. When local speech-to-text is enabled, your audio is processed on your PC. A live hosted conversation may send microphone audio and screen updates directly to that AI provider.
 
-## Follow-up questions about the conversation
+If you configure your own compatible speech server, set `MUSEDESKTOP_WHISPER_PORT` before launching MuseDesktop. The configured server must implement the local Whisper HTTP interface expected by the app.
 
-After an answer, try “What did I just ask?” or “No, I meant the second suggestion. Why is it faster?” In English, MuseDesktop can answer explicit questions about the conversation and corrections using the recent dialogue without adding a new screenshot or control labels. It keeps up to four exchanges while the same client is open. A question like “Which button is selected?” still uses a fresh screen.
+## Local commands
 
-This applies to your own server, Vercel AI Gateway, OpenRouter and TrustedRouter, typed or spoken. It does not change a live conversation. The company or server you chose still receives the question and conversation history.
+These commands run on the PC without a hosted model:
 
-## Add voice with Whisper
-
-Once you’re listening with Whisper, you can say “Stop” or “Stop listening” on its own to end the session. “停止” and “중지” also work. Wait for the normal pause at the end of your sentence. To stop immediately, or when a live model hears you directly, press **Stop**. During a spoken approval, “Stop” declines the pending action.
-
-**The Mac and Windows apps include Whisper.** There’s nothing to install or start. MuseDesktop runs it when you first use voice and stops it when you quit. While it’s in use, your audio stays on this computer. A live conversation sends your voice to that AI instead. Check **Settings → Voice** before you speak. It shows who hears you.
-
-The rest of this section is for Linux, or for running your own speech server. Set `MUSEDESKTOP_WHISPER_PORT` to use your server in place of the included one, for example to try the larger `small` model.
-
-**On Omarchy or Arch Linux**, there’s nothing to build. Install the ready-made package, download the `base` model (148 MB) and start the server:
-
-```sh
-sudo pacman -S whisper-cpp
-curl -L -o ~/ggml-base.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
-whisper-server --port 8178 --model ~/ggml-base.bin
+```text
+open downloads
+open calculator
+scroll down
+label Hello
 ```
 
-Install the package with `pacman`. If you only unpack it into a folder, `whisper-server` can’t find its parts in `/usr/lib/ggml` and stops with `GGML_ASSERT(device) failed`.
-
-**On other systems**, use the setup below.
-
-I added two optional servers to the [Studio source tree](https://github.com/huzaifa818/monstarx-studio/blob/main/docs/musedesktop.md). You can run either from a terminal without installing the Studio desktop app. They’re separate from the Studio 0.6.0 downloads. For the setup scripts you’ll need Node.js 22.18+ or 24, CMake, a C++ toolchain, curl and tar. I tested the builds on Apple silicon, and Whisper on Ubuntu 24.04 and Arch Linux too. The other Windows and Linux builds still need testing.
-
-```sh
-git clone https://github.com/huzaifa818/monstarx-studio.git
-cd monstarx-studio
-npm run setup:musedesktop -- whisper
-npm run musedesktop -- whisper
-```
-
-Setup builds whisper.cpp and downloads the multilingual `base` model (148 MB). If you already have `base.en`, stop the server, update the Studio checkout and rerun setup. The English-only file stays on disk. The updated helper uses the multilingual model on the next start.
-
-Start with `base` for faster transcription, especially on a CPU. If Whisper often mishears short commands, try `small` (488 MB). In the [12-command test](benchmarks/whisper.md), `small` matched 10 shortcuts and `base` matched 8. Your microphone, language and hardware can change the result.
-
-To switch, stop the server, run `npm run setup:musedesktop -- whisper --small`, then restart it with `npm run musedesktop -- whisper`. Repeat without `--small` to switch back.
-
-Leave the server running and return to MuseDesktop. On Linux, if setup offers **Turn on microphone**, choose it to try Whisper locally. If you chose **Type for now** or use a build that only offers typing, turn on **Settings → Voice → Voice**.
-
-**If you use Codex, check Settings → Voice → Turn speech into text on this computer.** While it’s off, Codex can receive your voice clips even with Whisper running. Set your language under **Settings → Voice → Language**, or use **Automatic**. If Whisper doesn’t know your language, type instead or use a live conversation.
-
-Try “scroll down” in a test window. Requests that need to see the screen go to the AI you chose, as text with a screenshot. [Who receives what](../SECURITY.md#what-leaves-your-computer)
-
-**If a spoken command feels slow**, try typing the same [built-in command](commands.md) first. A match like “scroll down” runs locally. If Whisper hears different words, MuseDesktop may ask the vision model instead. With a cloud model, an action and a follow-up check of the updated screen can take two network round trips after transcription.
-
-Whisper can mishear you. A spoken command can click or type as soon as it’s recognized. Stay at the keyboard and press or say **Stop** to end listening.
-
-**If voice seems stuck**, press **Stop** and type `label Hello`. If the label appears, try speaking again. The bar shows **Starting voice…** until it can hear you. Check for a microphone prompt if it stays there.
-
-If the microphone disconnects or stops delivering audio for five seconds, MuseDesktop ends the session and releases screen sharing. A quiet room is fine. If Whisper receives audio but can’t recognize a command, MuseDesktop keeps listening and lets you try again or type it.
-
-If voice can’t start, the bar says why and offers **Try again** or **Type instead**. An address like `127.0.0.1` is on your computer, not a download link.
-
-On Windows, if the bar keeps focus when voice starts, MuseDesktop briefly hides it and shows it again without activating it. If MuseDesktop cannot confirm that focus returned to the intended window, it pauses before opening the microphone. Select the target window and try again. Returning to the bar during a command still pauses it.
-
-### Using Whisper with a Codex subscription
-
-Choose **Use Codex** in setup and sign in. Then look at **Settings → Voice → Turn speech into text on this computer**. While it’s on, the sound stays with you. While it’s off, Codex gets a voice clip of each request, if the model understands speech. Mac and Windows start with it on. If you turned it off in an earlier version, it’s still off. On Linux, choosing **Turn on microphone** during setup with Whisper running turns this option on. Otherwise, start Whisper and turn it on here. Try “scroll down”, “a little more” or “new tab”. These run on your computer without sending a screenshot. Try “what does this error mean?” and Codex receives the text and a screenshot. Your usual plan limits apply.
-
-Whisper can start on a short command during the pause at the end. If you keep talking, MuseDesktop discards that attempt. Press Escape to stop. If Whisper goes offline, you can still type.
-
-[See my setup with Terra and rerun the scroll benchmark](fast-voice.md#run-the-test).
-
-## MiniCPM Live
-
-**This can’t be chosen in the new setup.** If you connected MiniCPM Live in an earlier version, it keeps working and these steps still apply. If you’d like it back in setup, [tell us how you use it](https://github.com/huzaifa818/musedesktop/discussions).
-
-MiniCPM-o 4.5 takes both microphone audio and images. It works on its own, without Whisper, Ollama or a second language model. MiniCPM Live answers in text. Its replies can’t click or type. You can still type [built-in commands](../README.md#local-commands) yourself.
-
-From the Studio checkout above, run these commands.
-
-```sh
-npm run setup:musedesktop -- minicpm
-npm run musedesktop -- minicpm --memory-saver
-```
-
-The model files total about 6.8 GB. Allow extra space for the build. For repeated sessions you can omit `--memory-saver` to keep the model loaded between connections. In a current source build of Studio, **Settings → Advanced → MuseDesktop** also has Load and Unload controls for both servers. Choose one way to start each server.
-
-Start listening and ask “What color is the button now?” as you switch windows. MuseDesktop sends one second of audio and one JPEG at a time, including during silence. **Stop** closes the session. In Memory Saver this releases the model. Stop the terminal server with Ctrl+C when you’re finished.
-
-## Local services and privacy
-
-| Service | Default address | Port override in MuseDesktop |
-| --- | --- | --- |
-| Ollama | `127.0.0.1:11434` | `MUSEDESKTOP_OLLAMA_PORT` |
-| MonstarX Studio | `127.0.0.1:8080` | `MUSEDESKTOP_STUDIO_PORT` |
-| Whisper | `127.0.0.1:8178` | `MUSEDESKTOP_WHISPER_PORT` |
-| MiniCPM | `127.0.0.1:9060` | `MUSEDESKTOP_MINICPM_PORT` |
-
-If Ollama listens on port 11435, enter `http://localhost:11435/v1` under **Connect your own server**. For an existing Ollama connection from MuseDesktop 0.8, set `$env:MUSEDESKTOP_OLLAMA_PORT = '11435'` in PowerShell, then start MuseDesktop from that same session.
-
-Overrides change the client port only. Use trusted local services. Loopback keeps traffic on this computer, but other programs on it could impersonate a service. MuseDesktop rejects redirects and requires Studio’s restricted MiniCPM build. That server uses temporary media files. An interrupted process can leave files behind. [Read the privacy notes](../SECURITY.md) before sharing a sensitive window.
-
-If the model list is empty, start the server and refresh the connection. If you see **Text only**, check Whisper. For MiniCPM, unload other large models and give the first connection time to load the weights. No local route automatically falls back to a cloud provider.
+Use **Stop** in the bar or tray to end a current task. Read [SECURITY.md](../SECURITY.md) before allowing desktop actions or sharing screen content.

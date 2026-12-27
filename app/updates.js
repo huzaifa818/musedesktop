@@ -15,8 +15,8 @@ function newer(a, b) {
   return false;
 }
 
-// The newest release can target just one OS. Never offer a prerelease,
-// downgrade, differently named asset, or a URL supplied by the renderer.
+// Only install updates for the supported Windows release. Never accept a
+// prerelease, downgrade, differently named asset, or renderer-supplied URL.
 function findUpdate(releases, current, platform, arch) {
   if (!Array.isArray(releases) || !versionPattern.test(current))
     throw Error("Unexpected release data.");
@@ -43,28 +43,16 @@ function findUpdate(releases, current, platform, arch) {
         .filter((a) => a?.state === "uploaded" && typeof a.name === "string")
         .map((a) => a.name),
     );
-    const target = {
-      darwin: ["mac-" + arch + ".zip", "latest-mac.yml"],
-      win32: ["win-" + arch + "-Setup.exe", "latest.yml"],
-      linux: [
-        "linux-" + arch + ".AppImage",
-        arch === "x64" ? "latest-linux.yml" : "latest-linux-" + arch + ".yml",
-      ],
-    }[platform];
-    if (!target) continue;
+    // MuseDesktop 1.0.0 publishes Windows packages only. Ignore old
+    // cross-platform assets so an unsupported installation is never updated.
+    if (platform !== "win32" || !["x64", "arm64"].includes(arch)) continue;
     const prefix = "MuseDesktop-" + version + "-";
-    const file = prefix + target[0];
-    const manual =
-      platform === "linux"
-        ? prefix + "linux-" + arch + ".tar.gz"
-        : platform === "darwin"
-          ? prefix + "mac-" + arch + ".dmg"
-          : file;
-    if (!assets.has(file) && !assets.has(manual)) continue;
+    const file = prefix + "win-" + arch + "-Setup.exe";
+    if (!assets.has(file)) continue;
     best = {
       version,
       file,
-      automatic: assets.has(file) && assets.has(target[1]),
+      automatic: assets.has("latest.yml"),
     };
   }
   return best;
@@ -78,7 +66,7 @@ function verifyManifest(info, target) {
     info.files.some(
       (f) =>
         !f ||
-        ![target.file, target.file.replace(/\.zip$/, ".dmg")].includes(f.url) ||
+        f.url !== target.file ||
         typeof f.sha512 !== "string" ||
         !/^[a-zA-Z0-9+/]{86}==$/.test(f.sha512),
     )
@@ -86,29 +74,16 @@ function verifyManifest(info, target) {
     throw Error("The update manifest does not match the release.");
 }
 
-// Can this copy replace itself? Not from a disk image, an unpacked archive or
-// a folder MuseDesktop can’t write to. Those get a link to the new version.
+// Only an installed Windows copy has an uninstaller beside the executable.
 function installsItself({
   platform = process.platform,
   execPath = process.execPath,
-  env = process.env,
   exists = fs.existsSync,
-  writable = (folder) => {
-    try {
-      fs.accessSync(folder, fs.constants.W_OK);
-      return true;
-    } catch {
-      return false;
-    }
-  },
 } = {}) {
-  if (platform === "darwin")
-    return !/^\/Volumes\/|\/AppTranslocation\//.test(execPath);
-  if (platform === "win32")
-    return exists(
-      path.join(path.dirname(execPath), "Uninstall MuseDesktop.exe"),
-    );
-  return !!env.APPIMAGE && writable(path.dirname(env.APPIMAGE));
+  if (platform !== "win32") return false;
+  return exists(
+    path.join(path.dirname(execPath), "Uninstall MuseDesktop.exe"),
+  );
 }
 
 class Updates {
@@ -124,7 +99,6 @@ class Updates {
     arch = process.arch,
     progress = () => {},
     offered = () => {},
-    renamed = () => {},
     installs = installsItself,
     engine = () => require("electron-updater").autoUpdater,
   }) {
@@ -141,7 +115,6 @@ class Updates {
       engine,
       progress,
       offered,
-      renamed,
       installs,
     });
     this.offer = null;
@@ -337,10 +310,7 @@ class Updates {
         if (typeof percent !== "number" || !Number.isFinite(percent)) return;
         this.report(Math.max(0, Math.min(100, Math.round(percent))));
       });
-      // The new AppImage has the new version in its name. This comes while
-      // MuseDesktop quits, and it may not open again by itself.
-      engine.on("appimage-filename-updated", (file) => this.renamed(file));
-      // Squirrel can still reject the signature after quitAndInstall is called.
+      // Squirrel can still reject a signature after quitAndInstall is called.
       engine.on("error", () => {
         if (!this.ready) return;
         this.ready = null;

@@ -1,225 +1,184 @@
 # MuseDesktop
 
 <p align="center">
-  <strong>MuseDesktop v1 — your Windows desktop assistant for Muse.</strong><br>
-  Control your computer by voice or text: open apps, click, scroll, type and get answers without leaving what you are doing.
+  <strong>Your Windows desktop assistant for Muse.</strong><br>
+  Use your voice or keyboard to open apps, navigate windows, read what is on screen, and carry out desktop tasks.
 </p>
 
 <p align="center">
-  <a href="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml"><img alt="Build and test" src="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml"><img alt="Windows CI" src="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-1767d6">
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-1767d6">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
-  <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-1767d6">
 </p>
 
 <p align="center">
-  <img src="docs/social.png" width="860" alt="MuseDesktop — your computer, by voice">
-</p>
-<p align="center">
-  <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="docs/demo/musedesktop.gif" width="360" alt="MuseDesktop demo"></a>
+  <img src="docs/social.png" width="860" alt="MuseDesktop for Windows">
 </p>
 
 <p align="center">
-  </p>
-
-| Shopping | Stargazing |
-| --- | --- |
-| [![Shopping_demo](docs/demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo) | [![Stargazing demo](docs/demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing) |
-
-<p align="center">
-  <a href="#download"><strong>Download</strong></a> ·
+  <a href="https://github.com/huzaifa818/musedesktop/releases/latest"><strong>Download MuseDesktop</strong></a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#muse-extension">Muse extension</a> ·
-  <a href="#permissions-and-privacy">Permissions</a> ·
-  <a href="#build-from-source">Build from source</a> ·
-  <a href="docs/languages/README.md">74 languages</a>
+  <a href="#muse-browser-extension">Browser extension</a> ·
+  <a href="#privacy-and-control">Privacy and control</a> ·
+  <a href="#build-from-source">Build from source</a>
 </p>
 
 ---
 
-## Overview
-
-MuseDesktop is a free, open-source desktop assistant. Press a shortcut, speak or type what you want, and MuseDesktop works across your open windows — opening apps, pointing at controls, clicking, scrolling, typing and answering questions in a small bar that stays out of your way.
-
-Version 1 focuses on a fast, dependable Windows experience. The interface is in English, with Roman Urdu and English voice matching, so natural commands such as “scroll karo” and “open downloads” both work.
-
-You choose how MuseDesktop thinks:
-
-- **Muse extension connection** — connect through the bundled browser extension. No API key needed.
-- **Your own account or API key** — use a supported provider with your own credentials.
-- **Local AI** — keep speech and screen understanding on your computer where supported.
-- **Built-in commands** — common navigation commands run locally, with no account and no model call.
-
-## Features
-
-- **Voice and text control** — speak naturally or type in the bar; both use the same commands.
-- **Works across windows** — open apps, switch tabs, click buttons, scroll, zoom, type and label controls on screen.
-- **Local commands** — frequent actions such as scrolling, opening folders and labelling run on your computer for speed and privacy.
-- **Muse extension** — pair the browser extension in [`extension/`](extension/) once; it connects locally on `localhost:8766` with no API key.
-- **Permission controls** — every capability can be set to **Off**, **Ask** or **Allow**. The default is **Allow**, and you can tighten it at any time in Settings.
-- **Ask-before safeguards** — actions that send, buy, delete, move or record can ask for your approval first, showing exactly what will happen.
-- **Always stoppable** — press **Stop**, or `Esc` during a task, to end what MuseDesktop is doing immediately.
-- **Private by design** — local speech recognition where supported, screenshots only when needed, and clear settings for what leaves your computer.
-- **74 languages** — read the guide in your language from [`docs/languages/`](docs/languages/README.md).
-- **Automatic updates** — MuseDesktop checks this repository for new versions and asks before restarting.
+MuseDesktop is an open-source Windows desktop assistant. Bring up its compact bar, describe what you want in plain language, and use a connected AI to understand the screen and plan the next steps. Built-in commands such as opening folders, scrolling, and labelling controls run locally.
 
 ## Download
 
-Download **MuseDesktop 1.0.0** for Windows:
+**Supported platform:** Windows 10 and Windows 11, 64-bit.
 
-| Desktop | Download | Requirements |
+| Package | Use it when | Download |
 | --- | --- | --- |
-| **Windows** | [Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe) · [Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip) | Windows 10/11 |
+| **Setup installer** | You want a normal per-user Windows installation, Start menu shortcut, and automatic update support. | [MuseDesktop 1.0.0 Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/latest/download/MuseDesktop-1.0.0-win-x64-Setup.exe) |
+| **Portable archive** | You want to extract the app and run it without installing it. | [MuseDesktop 1.0.0 Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/latest/download/MuseDesktop-1.0.0-win-x64.zip) |
 
-> Verify downloads with [SHA256SUMS](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/SHA256SUMS).
->
-> If a download link is not live yet, the v1.0.0 release is still being published — you can [build from source](#build-from-source) in the meantime.
+Verify a download against the [SHA-256 checksums](https://github.com/huzaifa818/musedesktop/releases/latest/download/SHA256SUMS). Release files and notes are published on the [GitHub Releases page](https://github.com/huzaifa818/musedesktop/releases).
 
 ### Install
 
-**Windows**
+**Setup installer**
 
-1. Download the Setup (.exe) file above.
-2. Run the installer and follow the prompts. Keep Smart App Control enabled.
-3. Launch **MuseDesktop** from the Start menu and complete the short setup.
+1. Download the Setup .exe.
+2. Run it and follow the installer.
+3. Open **MuseDesktop** from the Start menu and complete setup.
 
-Prefer no installer? Download the Portable (.zip), extract it anywhere, and run `MuseDesktop.exe` from the extracted folder.
+**Portable archive**
+
+1. Download the ZIP archive.
+2. Extract the entire folder to a location you can write to.
+3. Run MuseDesktop.exe from the extracted folder.
+
+Windows may show a SmartScreen warning for a newly downloaded or unsigned build. Verify the file checksum and publisher details before choosing whether to run it. Do not disable Windows security protections to install an application.
 
 ## Quick start
 
-1. Open MuseDesktop and follow setup. It checks your microphone, helps you choose an AI connection, and turns on the permissions you approve.
-2. Press **Ctrl + Space** (or choose **Ask MuseDesktop** from the tray) to show the bar.
-3. Speak, or type a request and press **Enter**.
-4. Press **Stop** at any time to end the current task. Press `Esc` during a task to stop, and again to hide the bar.
+1. Launch MuseDesktop and complete the setup screens.
+2. Press **Ctrl + Space** to show the bar, or choose **Ask MuseDesktop** from the tray menu.
+3. Speak a request or type it into the bar and press **Enter**.
+4. Press **Stop** to end the current task. Press **Esc** during a task to stop it.
 
-Try these first — they run locally, with no account or API key:
+Try these local commands first:
 
 ```text
-label Hello
 open downloads
+open calculator
 scroll down
+label Hello
 ```
 
-### Usage examples
+These commands do not need an AI account or an API key.
 
-| Say or type | What happens |
-| --- | --- |
-| `open calculator` · `open files` · `open browser` | Opens an app |
-| `scroll down` · `scroll up 400` | Scrolls under the pointer |
-| `click` | Clicks at the pointer |
-| `type Hello` | Types into the active app |
-| `press primary+a` | Sends Ctrl+A on Windows |
-| `label Look here` | Shows a temporary label on screen |
-| `screenshot` | Copies the screen to the clipboard |
-| `next tab` · `zoom in` | Browser and window navigation |
-| `point to the Search button` | Marks the matching control on screen |
-| `show numbers` | Labels controls so you can say `click 2` |
+## What it can do
 
-Natural requests work too: “Can you pull up the reviews?”, “Find the cheapest option on this page”, or “Fill in my name and email.” MuseDesktop shows what it is about to do before anything sensitive.
+- **Voice and text control:** give requests naturally or type them into the bar.
+- **Desktop navigation:** open supported apps and folders, switch tabs, scroll, zoom, click, and type.
+- **Screen understanding:** let a connected model inspect the current screen when a task needs visual context.
+- **Local commands:** common navigation and labelling tasks run on your PC.
+- **AI connections:** use the Muse browser extension, a supported account, an API key, or a compatible server you control.
+- **Local processing:** use the bundled speech recognition and local model options where supported by your Windows hardware.
+- **Action review:** configure access levels and approve sensitive operations before they run.
+- **Stop controls:** interrupt a task from the bar or press **Esc**.
 
-## Muse extension
+## Muse browser extension
 
-The bundled browser extension connects MuseDesktop to Muse without an API key.
+The bundled Chrome extension connects MuseDesktop to Muse through a local bridge at 127.0.0.1:8766. It does not need an API key and does not read or change browser cookies.
 
 1. Open MuseDesktop and go to **Settings → Your AI**.
-2. Choose the **Muse extension** connection.
-3. Load the extension from the [`extension/`](extension/) folder in your browser:
-   - Open your browser's extensions page.
-   - Turn on **Developer mode**.
-   - Choose **Load unpacked** and select the `extension/` folder.
-4. Pair once when prompted. The extension talks to MuseDesktop locally on **`localhost:8766`** — the pairing stays on your computer.
+2. Select the **Muse extension** connection.
+3. Open chrome://extensions in Chrome and enable **Developer mode**.
+4. Choose **Load unpacked** and select the repository's extension/ folder.
+5. Open the **MuseDesktop Bridge** extension, enter the six-digit code displayed in MuseDesktop Settings, and choose **Pair and auto-connect**.
 
-After pairing, requests you make in MuseDesktop can use the Muse connection. You can disconnect at any time from Settings, and removing the extension from your browser ends the connection completely.
+Pairing is one-time. The extension stores its bridge token in Chrome's local extension storage and reconnects when MuseDesktop is running. Pairing attempts are rate-limited. If you reach the temporary lockout, wait for the timer shown by the extension before trying again.
 
-## Permissions and privacy
+To disconnect, remove the extension or clear its stored connection from the browser extension settings.
 
-MuseDesktop only uses the access you give it. Every capability has three levels:
+## Privacy and control
 
-| Level | Meaning |
-| --- | --- |
-| **Off** | MuseDesktop cannot use this capability at all. |
-| **Ask** | MuseDesktop asks before each use and shows exactly what it will do. |
-| **Allow** | MuseDesktop may use it without asking each time. This is the default. |
+MuseDesktop is designed to keep desktop access visible and controllable.
 
-Change any level at any time in **Settings**. Recommended starting point: keep everyday navigation on **Allow**, and set anything that sends, buys, deletes, moves or records to **Ask**.
+- **Permissions:** review the available capabilities in Settings. Each capability can be set to **Off**, **Ask**, or **Allow**.
+- **Sensitive actions:** actions that send, buy, delete, move, run, or record can require your approval before execution.
+- **Screen access:** screen content is used when a request needs visual context or when you explicitly start a live session.
+- **Local speech:** when local speech recognition is selected, the speech-to-text work runs on your PC. A hosted AI provider may still receive the text or screen information needed to answer.
+- **Browser bridge:** the extension communicates with the local desktop bridge only. Its host permission is limited to http://127.0.0.1:8766/*.
+- **Stop at any time:** use **Stop** in the bar or tray. Do not leave an automated task unattended until you understand what it can do.
 
-What each permission is for:
+Read [SECURITY.md](SECURITY.md) and the in-app privacy settings before connecting accounts, sharing a screen, or allowing desktop actions.
 
-- **Microphone** — voice commands. On Windows, speech is turned into text on your computer by default. Check **Settings → Voice** to see who hears you with your chosen AI connection.
-- **Screen** — screenshots are taken only when a request needs to see the screen, or during a live conversation you start.
-- **Accessibility / automation** — clicking, scrolling and typing in other apps.
-- **Files and folders** — opening folders and files you ask for, such as Downloads.
+## Choose an AI connection
 
-Privacy notes:
+MuseDesktop supports several ways to provide AI:
 
-- Built-in commands and local speech recognition stay on your computer.
-- If you connect a hosted AI, the text, voice clip or screenshot needed for that request goes to that provider — see **Settings → Voice** and [`docs/privacy.md`](docs/privacy.md) for details.
-- Close private windows before sharing your screen, and watch each action until you trust a workflow.
-- Paying and deleting always need a click or a key press from you.
-
-## Choose your AI
-
-| Connection | How it works | What you need |
+| Connection | What it does | What you need |
 | --- | --- | --- |
-| **Muse extension** | Connects through the bundled browser extension | The extension in `extension/`; no API key |
-| **Keep it on this PC** | Speech and screen understanding run locally | One download during setup |
-| **API key** | Sends text and a screenshot on demand to your provider | A key from a supported provider |
-| **Your own server** | Sends requests to an address you control | A compatible server, such as Ollama or LM Studio |
+| **Muse extension** | Connects to Muse through the local browser extension. | Chrome extension and one-time pairing. |
+| **Your account** | Uses a supported account connection. | Sign-in to that provider. |
+| **API key** | Sends a request to your selected hosted provider. | Your own provider API key. |
+| **Your own server** | Connects to a compatible server you control. | Server URL and, if required, an API key. |
+| **Local AI** | Runs supported speech and model components on your PC. | Available disk space and suitable hardware. |
 
-You can change connection later in **Settings → Your AI**. The current connection stays active until the new one works.
+You can change the selected connection later in **Settings → Your AI**. Review the provider's own data-handling and billing terms before using a hosted connection.
 
 ## Build from source
 
-Use **Node.js 24** and npm on Windows.
+### Requirements
 
-```bash
+- Windows 10 or Windows 11, 64-bit.
+- Node.js 24 and npm.
+- Git.
+- Visual Studio Build Tools with the C++ workload and CMake for building the bundled local inference servers.
+
+### Run the app
+
+```powershell
 git clone https://github.com/huzaifa818/musedesktop.git
 cd musedesktop
 npm ci
 npm start
 ```
 
-Useful commands:
+### Useful commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run check` | Check formatting and run the offline tests |
-| `npm run smoke` | Launch an isolated graphical test with synthetic screen data |
-| `npm run cli -- "request"` | Run a text request from the command line |
-| `npm run pack` | Build and inspect an unpacked Windows app |
-| `npm run dist` | Build Windows Setup and Portable archives |
-| `npm run audit:deps` | Check dependencies for known vulnerabilities |
+| `npm run check` | Check formatting and run the automated test suite. |
+| `npm run smoke` | Launch the desktop app in an isolated test profile. |
+| `npm run smoke:browser` | Run browser interaction smoke tests. |
+| `npm run audit:deps` | Check the dependency tree, package advisories, and registry signatures. |
+| `npm run pack` | Build and inspect an unpacked Windows app. |
+| `npm run dist` | Build the Windows Setup installer and portable ZIP. |
 
-## Project structure
+The release workflow also creates latest.yml, which is used by the Windows auto-updater, and a SHA256SUMS file for the published downloads.
+
+## Project layout
 
 ```text
 musedesktop/
-├── app/          Desktop application code
-├── extension/    Muse browser extension (pairs on localhost:8766)
-├── assets/       Icons and application artwork
+├── app/          Electron application and desktop control
+├── extension/    Muse browser extension and local queue bridge
+├── assets/       Application icons and artwork
 ├── bin/          Command-line entry points
-├── design/       Design prototype and screen references
-├── docs/         Guides, screenshots and language documentation
-├── packaging/    Installer and release packaging
-├── scripts/      Build, screenshot and verification scripts
-└── test/         Offline test suite
+├── design/       UI prototypes and design references
+├── docs/         Product, privacy, and engineering documentation
+├── packaging/    Windows helper and native server packaging
+├── scripts/      Build, verification, and test scripts
+└── test/         Automated regression tests
 ```
-
-## Languages
-
-MuseDesktop guides are available in **74 languages**. Start from the [language index](docs/languages/README.md) to read installation, permissions, model setup and usage in your language.
 
 ## Contributing
 
-Bug reports, fixes and translations are welcome. Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request, and run `npm run check` before submitting changes.
+Bug reports and focused fixes are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) before changing code. Add a regression test for each bug fix, run `npm run check`, and include the Windows version and steps you tested.
 
-- Report a bug: [Issues](https://github.com/huzaifa818/musedesktop/issues)
-- Ask a question: [Discussions](https://github.com/huzaifa818/musedesktop/discussions)
-- Security reports: see [`SECURITY.md`](SECURITY.md)
+- [Open an issue](https://github.com/huzaifa818/musedesktop/issues)
+- [View pull requests](https://github.com/huzaifa818/musedesktop/pulls)
+- [Security reporting](SECURITY.md)
 
 ## License
 
-MuseDesktop is an independent, open-source project released under the [MIT license](LICENSE). You can use, change and fork the app, desktop drivers, tests and artwork. No MuseDesktop account or paid plan is required.
-
-Copyright © 2026 Muhammad Huzaifa Khan and MuseDesktop contributors.
+MuseDesktop is an independent open-source project released under the [MIT License](LICENSE).
