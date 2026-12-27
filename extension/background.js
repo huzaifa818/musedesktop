@@ -44,8 +44,15 @@ async function heartbeat() {
     const lastSeenId = stored.musedesktopLastSeenId;
     // Fetch the whole (capped) queue so an app restart, which resets its
     // message ids to 1, is detectable instead of looking like "no news".
-    const { messages } = await api('/muse/queue?since=0');
-    const maxId = messages.reduce((max, m) => Math.max(max, m.id), 0);
+    const since = Number.isInteger(lastSeenId) && lastSeenId > 0 ? lastSeenId : 0;
+  let queue = await api(`/muse/queue?since=${since}`);
+  let messages = queue.messages || [];
+    let maxId = Number.isInteger(queue.latestId) ? queue.latestId : messages.reduce((max, m) => Math.max(max, m.id), 0);
+  if (lastSeenId !== undefined && maxId < lastSeenId) {
+    queue = await api('/muse/queue?since=0');
+    messages = queue.messages || [];
+    maxId = Number.isInteger(queue.latestId) ? queue.latestId : messages.reduce((max, m) => Math.max(max, m.id), 0);
+  }
     let fresh = [];
     if (lastSeenId === undefined) {
       // First run after pairing: adopt the current queue as seen, do not

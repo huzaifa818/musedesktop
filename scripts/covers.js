@@ -21,8 +21,8 @@ const covers = [
     css: `.hero { justify-content: flex-start; overflow: hidden; padding-top: 56px }
       .hero .sky { height: 1140px }
       .pitch { order: -1; padding: 0; text-align: center; width: auto }
-      h1 { align-items: center; display: flex; font-size: 158px; gap: 30px; justify-content: center }
-      h1 svg { fill: currentColor; height: 124px; stroke: none }
+      h1 { align-items: center; display: flex; font-size: 122px; gap: 24px; justify-content: center }
+      h1 svg { fill: currentColor; height: 96px; stroke: none }
       .pitch p { color: #fff; font-size: 43px; margin: 20px 0 0; max-width: none }
       .stage { flex: none; min-height: 0; padding: 34px 0 0 }
       .more { color: #fff; font-size: 33px; font-weight: 560; letter-spacing: -0.01em; margin-top: 40px; text-align: center }
@@ -31,8 +31,8 @@ const covers = [
     mark: true,
     title: "MuseDesktop",
     words: "Your computer, by voice",
-    request: "Show me my next meeting",
-    more: "Open source. Use your Codex plan, your own key or local AI.",
+    request: "Show my next meeting",
+    more: "Open source. Built for Muse.",
   },
 ];
 async function draw({

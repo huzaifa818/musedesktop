@@ -26,7 +26,7 @@ class MuseBridge {
   }
   startPairing() {
     const code = String(crypto.randomInt(100000, 1000000));
-    this.pairing = { codeHash: hash(code), expiresAt: Date.now() + 5 * 60_000 };
+    this.pairing = { codeHash: hash(code), expiresAt: Date.now() + 5 * 60_000, attempts: 0 };
     return code;
   }
   paired() {
@@ -111,7 +111,11 @@ class MuseBridge {
           if (!this.pairing || this.pairing.expiresAt < Date.now())
             return send(res, 410, { error: "pairing_expired" });
           if (!safeEqual(hash(body.code || ""), this.pairing.codeHash))
-            return send(res, 401, { error: "pairing_code_mismatch" });
+            {
+    this.pairing.attempts = (this.pairing.attempts || 0) + 1;
+    if (this.pairing.attempts >= 5) { this.pairing = null; return send(res, 429, { error: "pairing_locked", message: "Too many incorrect codes. Start pairing again in MuseDesktop." }); }
+    return send(res, 401, { error: "pairing_code_mismatch", attemptsRemaining: 5 - this.pairing.attempts });
+  }
           const token = crypto.randomBytes(32).toString("hex");
           this.tokenHash = hash(token);
           this.onTokenHash?.(this.tokenHash);
@@ -139,9 +143,13 @@ class MuseBridge {
             connectionState: this.status(),
           });
         if (url.pathname === "/muse/queue") {
-          const since = Number(url.searchParams.get("since") || 0);
+          const rawSince = url.searchParams.get("since");
+  const since = rawSince === null ? 0 : Number(rawSince);
+  if (!Number.isInteger(since) || since < 0) return send(res, 400, { error: "invalid_since" });
           const messages = this.queue.filter((m) => m.id > since);
-          return send(res, 200, { ok: true, messages, items: messages });
+          // queue cursor
+  const latestId = this.queue.length ? this.queue[this.queue.length - 1].id : 0;
+  return send(res, 200, { ok: true, messages, items: messages, cursor: messages.length ? messages[messages.length - 1].id : since, latestId });
         }
         if (url.pathname === "/muse/reply")
           return send(res, 200, { ok: this.handleReply(body.id, body.text) });

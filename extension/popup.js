@@ -2,6 +2,9 @@
 const BASE = 'http://127.0.0.1:8766';
 const $ = (id) => document.getElementById(id);
 let lastId = 0;
+const lastIdReady = chrome.storage.local.get('musedesktopPopupLastId').then((stored) => {
+  if (Number.isInteger(stored.musedesktopPopupLastId) && stored.musedesktopPopupLastId > 0) lastId = stored.musedesktopPopupLastId;
+}).catch(() => {});
 async function token() { return (await chrome.storage.local.get('musedesktopToken')).musedesktopToken || ''; }
 async function api(path, options = {}) {
   const t = await token();
@@ -12,6 +15,7 @@ async function api(path, options = {}) {
 }
 let refreshing = false;
 async function refresh() {
+  await lastIdReady;
   if (refreshing) return; // concurrent refresh appended queue rows twice
   refreshing = true;
   try {
@@ -19,9 +23,11 @@ async function refresh() {
     await api('/muse/heartbeat', { method: 'POST', body: '{}' });
     $('pairSection').hidden = true; $('mainSection').hidden = false;
     $('status').textContent = 'Connected to MuseDesktop. Auto-connect is on.';
-    const { messages } = await api(`/muse/queue?since=${lastId}`);
+    let { messages, latestId } = await api(`/muse/queue?since=${lastId}`);
+if (Number.isInteger(latestId) && latestId < lastId) { lastId = 0; await chrome.storage.local.set({ musedesktopPopupLastId: 0 }); ({ messages } = await api('/muse/queue?since=0')); }
     for (const m of messages) {
       lastId = Math.max(lastId, m.id);
+  chrome.storage.local.set({ musedesktopPopupLastId: lastId });
       const li = document.createElement('li');
       li.textContent = `${m.from} (${m.kind}): ${m.text}`;
       if (m.kind === 'voice-note' && m.audioId) {
