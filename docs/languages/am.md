@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← ቋንቋዎች](README.md) · አማርኛ · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — ለOpenAI Skydive ምርጡ ክፍት ምንጭ አማራጭ
-
 **MuseDesktop በmacOS፣ Windows እና Linux ላይ የሚሠራ ነፃ የAI ረዳት ነው።** መተግበሪያዎችን እንዲከፍት፣ እንዲጫን ወይም በተለያዩ መስኮቶች እንዲጽፍ በድምፅ ወይም በጽሑፍ ይጠይቁት። [Codex](#connections)ን በCodex በኩል ወይም [Gemini Live](#connections)ን ይጠቀሙ። ያለ በይነመረብ ለመሥራት [Ollama](#local) እና [Whisper](#local)ን ይምረጡ።
-
-**[ማውረድ](#download)** · [በድምፅ መግዛት · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [የመጀመሪያ ማዋቀር](#quick-start) · [MuseDesktop እና OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="በድምፅ መግዛት · 33 s"></a>
@@ -95,21 +93,11 @@
 
 <a id="compare"></a>
 
-## MuseDesktop እና OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| ማውረድ | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| ግንኙነት መምረጥ | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [ወጪ](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Codex ያስፈልገኛል?** አይ። አብረው የተካተቱት ትዕዛዞች ያለ መለያ ይሠራሉ። የደመና አገልግሎቶች ክፍያ ሊጠይቁ ይችላሉ።
 
 **ያለ በይነመረብ በድምፅ ማዘዝ እችላለሁ?** አዎ። **Keep it on this Mac** / **this PC** — ከአንድ የ1.9 GB ማውረድ በኋላ የግል እና ነጻ ነው። [በኮምፒውተርዎ ላይ ሞዴል ማስኬድ](#local)
 
 **ምን ብዬ መጠየቅ እችላለሁ?** “ማይክሮፎኑን የማጠፊያ ቁልፍ አሳየኝ።”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live እና MiniCPM Live ጸጥ ሲሉም ድምፅና ዋና ማያ ያ�
 <a id="latency"></a>
 
 ## የምላሽ ፍጥነት
-
-በሙከራ ማያ ገጽ ንግግር መካከል ቀለሙ ከሰማያዊ ወደ ቀይ ተለወጠ። ስምንቱም ምላሾች ቀይ አሉ። መካከለኛው የግንኙነት እና ከድምፅ መጨረሻ እስከ እርምጃ ጥያቄ ጊዜ በGemini 4 Live 0.83 እና 1.31 s፣ በOpenRouter Gemini 3.8 Live 3.47 እና 1.16 s ነበር። ጠቅታው አልተቆጠረም። Gemini Live [በሰከንድ አንድ ምስል](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ይልካል። [Skydive](https://developers.openai.com/codex) ሙከራ ለውጥን ከማየት እስከ ጠቅታ ይለካል።
 
 48 GB ባለው M3 Max ላይ ዝግጁ Whisper ከመጨረሻ ድምፅ እስከ ማሸብለል 369 ms፣ ሲደገም 309 ms ወሰደ። ምስል አላስፈለገም። ክፍት አሞሌ ላይ የ20 `label` ሙከራዎች መካከለኛ 7.7 ms ነበር። ሰንጠረዡ ለእያንዳንዱ ሞዴል ሰባት ሙከራዎችን ከምስል እስከ ምልክት ፍተሻ ይቆጥራል። MiniCPM አዲሱን ቀለም 6/6 ጊዜ በ1.31 s መካከለኛ ጊዜ ተናገረ። ሌላ ሙከራ Memory Saver የማስታወሻ ጫፍን ከ11.47 ወደ 9.89 GiB ቀንሷል።
 
