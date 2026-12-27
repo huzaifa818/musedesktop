@@ -71,18 +71,27 @@ test("release workflows verify all Windows assets and never overwrite a publishe
     "utf8",
   );
   for (const file of [
-    "MuseDesktop-*-win-x64-Setup.exe",
-    "MuseDesktop-*-win-x64-Setup.exe.blockmap",
-    "MuseDesktop-*-win-x64.zip",
+    "dist/MuseDesktop-*-win-x64-Setup.exe",
+    "dist/MuseDesktop-*-win-x64-Setup.exe.blockmap",
+    "dist/MuseDesktop-*-win-x64.zip",
+    "dist/latest.yml",
+  ])
+    assert.ok(release.includes(file), "release workflow: " + file);
+  for (const name of [
+    "$prefix-Setup.exe",
+    "$prefix-Setup.exe.blockmap",
+    "$prefix.zip",
     "latest.yml",
     "SHA256SUMS",
-  ]) {
-    assert.ok(release.includes(file), "release workflow: " + file);
-    assert.ok(verify.includes(file.replace("*", "$prefix")), "verify workflow: " + file);
-  }
-  assert.match(release, /sha256sum "\$setup" "\$blockmap" "\$portable" latest\.yml/);
+  ])
+    assert.ok(verify.includes(name), "verify workflow: " + name);
+  assert.match(
+    release,
+    /sha256sum "\$setup" "\$blockmap" "\$portable" latest\.yml/,
+  );
   assert.match(release, /Refusing to overwrite published assets/);
   assert.doesNotMatch(release, /--clobber/);
   assert.match(verify, /pull_request:/);
+  assert.match(verify, /v1\.0\.0/);
   assert.match(verify, /SHA-256 mismatch or missing checksum/);
 });

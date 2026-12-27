@@ -129,6 +129,7 @@ jobs:
           cd artifacts
           version="${TAG#v}"
           setup="MuseDesktop-$version-win-x64-Setup.exe"
+          blockmap="${setup}.blockmap"
           portable="MuseDesktop-$version-win-x64.zip"
           cat > notes.md <<EOF
           MuseDesktop $TAG is a Windows desktop assistant for Muse.

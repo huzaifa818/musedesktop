@@ -48,7 +48,7 @@ jobs:
       - name: Verify SHA-256 checksums and updater manifest
         shell: pwsh
         env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name || 'v1.0.0' }}
         run: |
           $ErrorActionPreference = "Stop"
           $version = $env:TAG.Substring(1)
@@ -81,7 +81,7 @@ jobs:
       - name: Inspect portable package contents
         shell: pwsh
         env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name || 'v1.0.0' }}
         run: |
           $ErrorActionPreference = "Stop"
           $version = $env:TAG.Substring(1)
