@@ -1,36 +1,34 @@
-name: Fix MuseDesktop code and README
+name: Regenerate MuseDesktop images
 "on": workflow_dispatch
 permissions:
   contents: write
 jobs:
-  fix:
+  regenerate:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Fix review level and download table
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate images and commit
         run: |
           set -euxo pipefail
-          sed -i 's/reviewModes.includes(config.reviewMode) ? config.reviewMode : "never"/reviewModes.includes(config.reviewMode) ? config.reviewMode : "matters"/' app/providers.js
-          python3 - <<'PY'
-          import pathlib, re
-          p = pathlib.Path("README.md")
-          text = p.read_text()
-          base = "https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0"
-          rows = "\n".join([
-              f"| **Windows** | [Setup (.exe)]({base}/MuseDesktop-Setup-x64.exe) \u00b7 [Portable (.zip)]({base}/MuseDesktop-win-x64.zip) | Windows 10/11 |",
-              f"| **macOS** | [Disk image (.dmg)]({base}/MuseDesktop-mac-arm64.dmg) \u00b7 [Archive (.zip)]({base}/MuseDesktop-mac-arm64.zip) | macOS 13+ (Apple silicon) |",
-              f"| **Linux** | [AppImage]({base}/MuseDesktop-linux-x64.AppImage) \u00b7 [Archive (.tar.gz)]({base}/MuseDesktop-linux-x64.tar.gz) | Ubuntu 22.04+ |",
-          ])
-          text, n = re.subn(r"^\| Windows .*$", rows, text, count=1, flags=re.M)
-          print("download rows replaced:", n)
-          assert n == 1
-          p.write_text(text)
-          PY
-          grep -n "reviewLevel" -A1 app/providers.js
-          sed -n "34,44p" README.md
+          npm ci
+          xvfb-run -a npm run design:screens
+          xvfb-run -a npm run assets
+          xvfb-run -a npm run screenshots
+          xvfb-run -a npm run demo-previews
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr > /dev/null
+          echo "== IMAGES WITH OLD NAME =="
+          find docs design demo assets -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | sort | while read -r f; do if tesseract "$f" stdout 2>/dev/null | grep -qi "open""sky"; then echo "OLDNAME $f"; fi; done
+          echo "== OCR DONE =="
           git config user.name "huzaifa818"
           git config user.email "huzaifa818@users.noreply.github.com"
-          git add app/providers.js README.md
+          git add -A
+          git status --short
           git diff --cached --stat
-          git commit -m "Fix review level default and README downloads"
+          git commit -m "Regenerate MuseDesktop images"
           git push
