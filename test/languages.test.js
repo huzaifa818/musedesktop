@@ -248,9 +248,11 @@ test("the English README presents the Windows 1.0.0 release clearly", () => {
 test("translated READMEs are marked as archived for the Windows-only 1.0.0 release", () => {
   const windowsDownloads = (page) =>
     new Set(
-      (page.match(
-        /https:\/\/github\.com\/huzaifa818\/musedesktop\/releases\/download\/[^)\s"]+/g,
-      ) || []).filter((url) =>
+      (
+        page.match(
+          /https:\/\/github\.com\/huzaifa818\/musedesktop\/releases\/download\/[^)\s"]+/g,
+        ) || []
+      ).filter((url) =>
         /MuseDesktop-1\.0\.0-win-x64-(?:Setup\.exe|\.zip)$/.test(url),
       ),
     );
