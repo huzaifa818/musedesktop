@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Keeled](README.md) · Eesti · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Parim avatud lähtekoodiga alternatiiv OpenAI Skydive’ile
-
 **MuseDesktop on tasuta tehisintellekti abil töötav töölauaabiline macOS-i, Windowsi ja Linuxi jaoks.** Ütle või kirjuta, milliseid rakendusi avada, kuhu klõpsata ja mida eri akendesse sisestada. Kasuta [Codex](#models)-d Codexi kaudu või vali [Gemini Live](#models). Võrguühenduseta saad töötada [Ollama](#local) ja [Whisper](#local)iga.
-
-**[Allalaadimine](#install)** · [Ostlemine häälkäskudega · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Alustamine](#start) · [MuseDesktop ja OpenAI Skydive’i võrdlus](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Ostlemine häälkäskudega · 33 s"></a>
@@ -97,21 +95,11 @@ Huzaifa proovida ka neid ingliskeelseid käske. [`open downloads` · `next tab` 
 
 <a id="compare"></a>
 
-## MuseDesktop ja OpenAI Skydive’i võrdlus
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Allalaadimine | [macOS · Windows · Linux](#install) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Ühendused ja mudelid | [Codex · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Kulud](#cost) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Kas mul on vaja Codex-d?** Ei. Sisseehitatud käsud töötavad ilma kontota. Pilveteenused võivad olla tasulised.
 
 **Kas hääljuhtimine töötab ka võrguühenduseta?** Jah. **Keep it on this Mac** / **this PC** — Privaatne ja tasuta pärast üht 1.9 GB allalaadimist. [Kasutamine võrguühenduseta](#local)
 
 **Mida saan MuseDesktoplt paluda?** „Näita mulle mikrofoni vaigistamise nuppu.“
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="models"></a>
 
@@ -163,8 +151,6 @@ Vahetasin sünteetilise häälkäsu ajal sinise tausta punaseks. Kõik kaheksa A
 | --- | ---: | ---: |
 | Gemini 4 Live · Google AI Studio | 0.83 s | **1.31 s** |
 | Gemini 3.8 Live · OpenRouter | 3.47 s | **1.16 s** |
-
-[OpenAI Skydive](https://developers.openai.com/codex) · Ma ei leidnud kogu seanssi võimaldavat avalikku OpenAI API-t. Gemini Live võtab toimingute ajal vastu heli ja kuni ühe kaadri sekundis. [Gemini Live](https://aistudio.google.com/docs/live-api/capabilities#sending-video)
 
 Minu 48 GB mäluga M3 Maxil kulus käsu „Scroll down“ lõpust kerimistaotluseni 369 ms ja uuesti proovides 309 ms. Whisper oli juba laaditud ja ekraanipilti polnud vaja. Seitsme juhtelemendi katses mõõtsin aega mälus olevast pildist märgi kontrollini, ka ebaõnnestumistel.
 
