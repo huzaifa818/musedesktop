@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Àwọn èdè](README.md) · Yorùbá · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Ètò tó dára jù lọ láti fi rọ́pò OpenAI Skydive tí kóòdù rẹ̀ sì ṣí sí gbogbo ènìyàn
-
 **MuseDesktop jẹ́ olùrànlọ́wọ́ AI ọ̀fẹ́ fún macOS, Windows àti Linux.** Fi ohùn tàbí àkọsílẹ̀ sọ fún un pé kí ó ṣí àwọn ohun èlò, tẹ bọ́tìnì, kí ó sì tẹ ọ̀rọ̀ sí orí àwọn fèrèsé ọ̀tọ̀ọ̀tọ̀. Lo [Codex](#connections) nípasẹ̀ Codex tàbí yan [Gemini Live](#connections). Lo [Ollama](#local) àti [Whisper](#local) láti ṣiṣẹ́ láìsí ìkànnì ayélujára.
-
-**[Ìgbàsílẹ̀](#download)** · [Rírà pẹ̀lú ohùn · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Bí a ṣe bẹ̀rẹ̀](#quick-start) · [Ìfiwéra MuseDesktop àti OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Rírà pẹ̀lú ohùn · 33 s"></a>
@@ -95,21 +93,11 @@ Nínú fídíò MuseDesktop rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, 
 
 <a id="compare"></a>
 
-## Ìfiwéra MuseDesktop àti OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Ìgbàsílẹ̀ | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Yan ìsopọ̀ | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Iye owó](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Ṣé mo nílò Codex?** Rárá. Àwọn àṣẹ tó wà nínú ètò náà ń ṣiṣẹ́ láìsí àkọọ́lẹ̀. Àwọn iṣẹ́ orí íńtánẹ́ẹ̀tì lè gba àfikún owó.
 
 **Ṣé mo lè fi ohùn pàṣẹ láìsí íńtánẹ́ẹ̀tì?** Bẹ́ẹ̀ ni. **Keep it on this Mac** / **this PC** — Ìkọ̀kọ̀ ni, ọ̀fẹ́ sì ni lẹ́yìn gbígba 1.9 GB sílẹ̀ lẹ́ẹ̀kan. [Àwòṣe inú kọ̀ǹpútà](#local)
 
 **Kí ni mo lè ní kí MuseDesktop ṣe?** “Fi bọ́tìnì tó ń pa ohùn máìkì hàn mí.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live àti MiniCPM Live ń pín gbohùngbohùn àti ìbojú àkọ́kọ́
 <a id="latency"></a>
 
 ## Bí ìdáhùn ṣe yára
-
-Nínú ìdánwò, àwọ̀ ẹ̀yìn yí láti búlúù sí pupa nígbà ọ̀rọ̀. Gbogbo ìdáhùn mẹ́jọ sọ pé pupa. Àkókò ìsopọ̀ àti láti òpin ìsọ̀rọ̀ sí ìbéèrè iṣẹ́ jẹ́ 0.83 àti 1.31 s fún Gemini 4 Live, 3.47 àti 1.16 s fún Gemini 3.8 Live ní OpenRouter. A kò ka àkókò títẹ bọ́tìnì. Gemini lè rán [àwòrán kan ní ìṣẹ́jú àáyá kọ̀ọ̀kan](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Ìdánwò [Skydive](https://developers.openai.com/codex) ń ka rírí ìyípadà àti títẹ bọ́tìnì.
 
 Ní M3 Max tó ní 48 GB, Whisper tó ti ṣetán béèrè yíyí ojú ìwé lẹ́yìn 369 ms láti òpin ohùn, àti 309 ms nígbà àtúnṣe. Àwòrán kò ṣe pàtàkì. Àkókò àárín `label` jẹ́ 7.7 ms nínú ìdánwò 20 nígbà tí igi ṣí. Tábìlì ni ìdánwò méje fún àwòṣe kọ̀ọ̀kan, láti àwòrán nínú ìrántí dé ìmúdájú àmì. MiniCPM sọ àwọ̀ tuntun ní ìdánwò mẹ́fà nínú mẹ́fà ní 1.31 s. Nínú ìdánwò míì Memory Saver dín ìrántí tó ga jù láti 11.47 sí 9.89 GiB.
 
