@@ -12,7 +12,6 @@ const { build } = require("../package.json");
 
 const digest = createHash("sha256").update("model").digest("hex");
 for (const [platform, key, arch] of [
-  ["darwin", "mac", "arm64"],
   ["win32", "win", "x64"],
   ["win32", "win", "arm64"],
 ]) {
