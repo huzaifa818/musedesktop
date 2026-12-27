@@ -48,9 +48,10 @@ jobs:
           targets |= set(root.glob('docs/**/*.html'))
           targets.add(root/'.github/workflows/verify-downloads.yml')
           targets.add(root/'extension/manifest.json')
+          targets.add(root/'test/website.test.js')
           for p in sorted(targets):
               if p.exists():
-                  sub(p, lambda t: t.replace(old, new))
+                  sub(p, lambda t: t.replace(old, new).replace('1\\.0\\.0', '1\\.0\\.1'))
           sub(root/'app/updates.js', lambda t: t.replace(f'MuseDesktop {old} publishes', f'MuseDesktop {new} publishes'))
           sub(root/'app/main.js', lambda t: t.replace(f'VERSION = "{old}"', f'VERSION = "{new}"'))
           def assembly(t):
@@ -90,9 +91,9 @@ jobs:
           assert 'macos-' not in release
           print('Changed files:', len(changed))
           for c in changed: print(' -', c)
-          print('Remaining old-version references outside tests/lockfile:')
+          print('Remaining old-version references:')
           for p in sorted(root.rglob('*')):
-              if p.is_file() and '.git' not in p.parts and 'test' not in p.parts and p.name not in ('package-lock.json','prepare-v1.0.1.yml'):
+              if p.is_file() and '.git' not in p.parts and p.name not in ('package-lock.json','prepare-v1.0.1.yml'):
                   try: t = p.read_text(encoding='utf-8')
                   except Exception: continue
                   if old in t: print(' *', p, t.count(old))
