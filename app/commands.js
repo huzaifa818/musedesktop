@@ -7,17 +7,17 @@ const programs = {
   mail: ["Mail", "mailto:"],
   calculator: ["Calculator", "calc.exe"],
   notes: ["Notes", "notepad.exe"],
-  files: ["Finder", "explorer.exe"],
-  browser: ["Safari", "https://www.google.com"],
-  settings: ["System Settings", "ms-settings:"],
+  files: ["File Explorer", "explorer.exe"],
+  browser: ["Browser", "https://www.google.com"],
+  settings: ["Settings", "ms-settings:"],
   music: ["Music", "spotify:"],
-  camera: ["Photo Booth", "microsoft.windows.camera:"],
+  camera: ["Camera", "microsoft.windows.camera:"],
   spotify: ["Spotify", "spotify:"],
   chrome: ["Google Chrome"],
   slack: ["Slack", "slack:"],
   discord: ["Discord", "discord:"],
-  textedit: ["TextEdit", "notepad.exe"],
-  notepad: ["TextEdit", "notepad.exe"],
+  textedit: ["Notepad", "notepad.exe"],
+  notepad: ["Notepad", "notepad.exe"],
 };
 const appNames = [...Object.keys(programs), ...folders];
 if (process.platform === "win32")
@@ -135,7 +135,7 @@ function normalizeShortcut(value) {
 // Whisper can write the greeting as a sentence, such as “Hey MuseDesktop. Scroll down.”
 function withoutCommandPrefix(input) {
   return input
-    .replace(/^(?:hey,?\s+)?(?:muse\s*desktop|maria)[,.!]?\s+/i, "")
+    .replace(/^(?:hey,?\s+)?(?:muse\s*desktop)[,.!]?\s+/i, "")
     .replace(/^(?:please,?\s+)?(?:can|could)\s+you\s+/i, "")
     .replace(/^please,?\s+/i, "");
 }

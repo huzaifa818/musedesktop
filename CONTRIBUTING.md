@@ -4,7 +4,7 @@ Thanks for helping improve MuseDesktop.
 
 ## Supported platform
 
-MuseDesktop 1.0.0 is a Windows-only desktop release. Supported systems are Windows 10 and Windows 11 (64-bit). The installer, portable archive, auto-updater, CI, and release pipeline target Windows.
+MuseDesktop 1.0.1 is a Windows-only desktop release. Supported systems are Windows 10 and Windows 11 (64-bit). The installer, portable archive, auto-updater, CI, and release pipeline target Windows.
 
 Older platform notes retained in benchmark or security history documents refer to previous versions. Do not add new macOS or Linux release targets.
 
@@ -72,10 +72,10 @@ The CI workflow runs the formatting, automated regression, dependency, smoke, de
 
 ## Build and release
 
-The supported v1.0.0 artifacts are:
+The supported v1.0.1 artifacts are:
 
-- `MuseDesktop-1.0.0-win-x64-Setup.exe`: per-user Windows installer.
-- `MuseDesktop-1.0.0-win-x64.zip`: portable Windows archive.
+- `MuseDesktop-1.0.1-win-x64-Setup.exe`: per-user Windows installer.
+- `MuseDesktop-1.0.1-win-x64.zip`: portable Windows archive.
 - `latest.yml`: Windows auto-update metadata.
 - `SHA256SUMS`: checksums for the release files.
 

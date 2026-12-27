@@ -1,7 +1,7 @@
 {
   "name": "musedesktop",
   "productName": "MuseDesktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A Windows desktop assistant for Muse with voice, text and local computer control.",
   "author": "huzaifa818",

@@ -43,7 +43,7 @@ function findUpdate(releases, current, platform, arch) {
         .filter((a) => a?.state === "uploaded" && typeof a.name === "string")
         .map((a) => a.name),
     );
-    // MuseDesktop 1.0.0 publishes Windows packages only. Ignore old
+    // MuseDesktop 1.0.1 publishes Windows packages only. Ignore old
     // cross-platform assets so an unsupported installation is never updated.
     if (platform !== "win32" || !["x64", "arm64"].includes(arch)) continue;
     const prefix = "MuseDesktop-" + version + "-";

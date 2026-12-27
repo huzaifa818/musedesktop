@@ -208,12 +208,12 @@ test("archived translations contain no unsupported platforms or old product comp
   }
 });
 
-test("the English README presents the Windows 1.0.0 release clearly", () => {
+test("the English README presents the Windows 1.0.1 release clearly", () => {
   const page = readFileSync(join(root, "../../README.md"), "utf8");
   assert.match(page, /Your Windows desktop assistant for Muse/);
   assert.match(page, /Windows 10 and Windows 11/);
-  assert.match(page, /MuseDesktop-1\.0\.0-win-x64-Setup\.exe/);
-  assert.match(page, /MuseDesktop-1\.0\.0-win-x64\.zip/);
+  assert.match(page, /MuseDesktop-1\.0\.1-win-x64-Setup\.exe/);
+  assert.match(page, /MuseDesktop-1\.0\.1-win-x64\.zip/);
   assert.match(page, /Muse browser extension/);
   assert.match(page, /Privacy and control/);
   assert.doesNotMatch(page, /macOS|Apple silicon|AppImage|Skydive/);
@@ -227,7 +227,7 @@ test("translated READMEs are marked as archived for the Windows-only 1.0.0 relea
           /https:\/\/github\.com\/huzaifa818\/musedesktop\/releases\/download\/[^)\s"]+/g,
         ) || []
       ).filter((url) =>
-        /MuseDesktop-1\.0\.0-win-x64(?:-Setup\.exe|\.zip)$/.test(url),
+        /MuseDesktop-1\.0\.1-win-x64(?:-Setup\.exe|\.zip)$/.test(url),
       ),
     );
   const expected = windowsDownloads(

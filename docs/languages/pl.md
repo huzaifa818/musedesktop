@@ -6,8 +6,8 @@ Use the [current English Windows download and installation guide](../../README.m
 
 ## Windows downloads
 
-- [MuseDesktop 1.0.0 Setup installer](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64-Setup.exe)
-- [MuseDesktop 1.0.0 portable ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-1.0.0-win-x64.zip)
+- [MuseDesktop 1.0.0 Setup installer](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.1/MuseDesktop-1.0.1-win-x64-Setup.exe)
+- [MuseDesktop 1.0.0 portable ZIP](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.1/MuseDesktop-1.0.1-win-x64.zip)
 - [Release notes and SHA-256 checksums](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.0)
 
 For support, use the [GitHub issues page](https://github.com/huzaifa818/musedesktop/issues).

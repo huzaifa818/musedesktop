@@ -99,6 +99,6 @@ test("release workflows verify Windows assets and preserve releases", () => {
   assert.match(release, /Refusing to overwrite published assets/);
   assert.doesNotMatch(release, /--clobber/);
   assert.match(verify, /pull_request:/);
-  assert.match(verify, /v1\.0\.0/);
+  assert.match(verify, /v1\.0\.1/);
   assert.match(verify, /SHA-256 mismatch or missing checksum/);
 });
