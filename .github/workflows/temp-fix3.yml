@@ -39,7 +39,7 @@ jobs:
           s=re.sub(r'\n  two-screens:.*','\n',s,flags=re.S)
           write('.github/workflows/ci.yml',s)
           pathlib.Path('.github/workflows/linux-downloads.yml').unlink(missing_ok=True)
-          write('.github/workflows/release.yml', '''name: Release
+          rel='''name: Release
           on:
             push:
               tags:
@@ -100,8 +100,8 @@ jobs:
                     cat SHA256SUMS
                 - name: Create or update release
                   env:
-                    GH_TOKEN: ${{ github.token }}
-                    TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+                    GH_TOKEN: __TOKEN_EXPR__
+                    TAG: __TAG_EXPR__
                   shell: bash
                   run: |
                     cd artifacts
@@ -118,7 +118,10 @@ jobs:
                     else
                       gh release create "$TAG" MuseDesktop-* latest.yml SHA256SUMS --title "MuseDesktop $TAG" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
                     fi
-          ''')
+          '''
+          rel=rel.replace('__TOKEN_EXPR__', '$'+'{{ secrets.GITHUB_TOKEN }}')
+          rel=rel.replace('__TAG_EXPR__', '$'+"{{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}")
+          write('.github/workflows/release.yml', rel)
           p=pathlib.Path('.github/workflows/verify-downloads.yml')
           if p.exists():
               t=p.read_text(); t='\n'.join(l for l in t.splitlines() if 'mac-arm64' not in l and 'linux-x64' not in l)+'\n'; p.write_text(t)
