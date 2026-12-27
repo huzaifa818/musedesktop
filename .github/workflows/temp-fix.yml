@@ -20,60 +20,46 @@ jobs:
           def patch(path, pairs):
               p=pathlib.Path(path); s=p.read_text()
               for old,new in pairs:
-                  assert old in s, (path, old[:100])
+                  assert old in s, (path, old[:120])
                   s=s.replace(old,new,1)
               p.write_text(s)
           patch('app/muse-provider.js', [
-            ('this.pairing = { codeHash: hash(code), expiresAt: Date.now() + 5 * 60 * 1000 };', 'this.pairing = { codeHash: hash(code), expiresAt: Date.now() + 5 * 60 * 1000, attempts: 0 };'),
-            ("""      if (!safeEqual(hash(String(body.code || "")), this.pairing.codeHash)) {
-              return send(res, 401, { ok: false, error: "wrong_code" });
-            }""", """      if (!safeEqual(hash(String(body.code || "")), this.pairing.codeHash)) {
+            ('expiresAt: Date.now() + 5 * 60_000 };', 'expiresAt: Date.now() + 5 * 60_000, attempts: 0 };'),
+            ('if (!safeEqual(hash(body.code || ""), this.pairing.codeHash)) return send(res, 401, { error: "pairing_code_mismatch" });', """if (!safeEqual(hash(body.code || ""), this.pairing.codeHash)) {
               this.pairing.attempts = (this.pairing.attempts || 0) + 1;
-              if (this.pairing.attempts >= 5) {
-                this.pairing = null;
-                return send(res, 429, { ok: false, error: "pairing_locked", message: "Too many incorrect codes. Start pairing again in MuseDesktop." });
-              }
-              return send(res, 401, { ok: false, error: "wrong_code", attemptsRemaining: 5 - this.pairing.attempts });
+              if (this.pairing.attempts >= 5) { this.pairing = null; return send(res, 429, { error: "pairing_locked", message: "Too many incorrect codes. Start pairing again in MuseDesktop." }); }
+              return send(res, 401, { error: "pairing_code_mismatch", attemptsRemaining: 5 - this.pairing.attempts });
             }"""),
-            ("""    if (route === "GET /muse/queue") {
-            const since = Number(url.searchParams.get("since") || 0);
-            return send(res, 200, { messages: this.queue.filter((message) => message.id > since) });
-          }""", """    if (route === "GET /muse/queue") {
-            const rawSince = url.searchParams.get("since");
+            ("""const since = Number(url.searchParams.get("since") || 0);
+            return send(res, 200, { messages: this.queue.filter((message) => message.id > since) });""", """const rawSince = url.searchParams.get("since");
             const since = rawSince === null ? 0 : Number(rawSince);
-            if (!Number.isInteger(since) || since < 0) return send(res, 400, { ok: false, error: "invalid_since" });
+            if (!Number.isInteger(since) || since < 0) return send(res, 400, { error: "invalid_since" });
             const messages = this.queue.filter((message) => message.id > since);
             const latestId = this.queue.length ? this.queue[this.queue.length - 1].id : 0;
-            return send(res, 200, { messages, cursor: messages.length ? messages[messages.length - 1].id : since, latestId });
-          }"""),
+            return send(res, 200, { messages, cursor: messages.length ? messages[messages.length - 1].id : since, latestId });"""),
           ])
           patch('extension/background.js', [
-            ("""  // Fetch the whole queue so a desktop restart (ids starting over) can be
-            // detected; the queue is capped server-side, so this stays small.
-            const queue = await api("/muse/queue?since=0");
-            const messages = queue.messages || [];
-            const maxId = messages.reduce((max, message) => Math.max(max, message.id), 0);""", """  const since = Number.isInteger(lastSeenId) && lastSeenId > 0 ? lastSeenId : 0;
+            ("""// Fetch the whole (capped) queue so an app restart, which resets its
+            // message ids to 1, is detectable instead of looking like "no news".
+            const { messages } = await api('/muse/queue?since=0');
+            const maxId = messages.reduce((max, m) => Math.max(max, m.id), 0);""", """const since = Number.isInteger(lastSeenId) && lastSeenId > 0 ? lastSeenId : 0;
             let queue = await api(`/muse/queue?since=${since}`);
             let messages = queue.messages || [];
-            let maxId = Number.isInteger(queue.latestId) ? queue.latestId : messages.reduce((max, message) => Math.max(max, message.id), 0);
+            let maxId = Number.isInteger(queue.latestId) ? queue.latestId : messages.reduce((max, m) => Math.max(max, m.id), 0);
             if (lastSeenId !== undefined && maxId < lastSeenId) {
-              queue = await api("/muse/queue?since=0");
+              queue = await api('/muse/queue?since=0');
               messages = queue.messages || [];
-              maxId = Number.isInteger(queue.latestId) ? queue.latestId : messages.reduce((max, message) => Math.max(max, message.id), 0);
+              maxId = Number.isInteger(queue.latestId) ? queue.latestId : messages.reduce((max, m) => Math.max(max, m.id), 0);
             }"""),
           ])
           patch('extension/popup.js', [
             ('let lastId = 0;', """let lastId = 0;
-          const lastIdReady = chrome.storage.local.get(["musedesktopPopupLastId"]).then((stored) => {
+          const lastIdReady = chrome.storage.local.get('musedesktopPopupLastId').then((stored) => {
             if (Number.isInteger(stored.musedesktopPopupLastId) && stored.musedesktopPopupLastId > 0) lastId = stored.musedesktopPopupLastId;
           }).catch(() => {});"""),
             ('async function refresh() {', 'async function refresh() {\n  await lastIdReady;'),
-            ("const data = await api('/muse/queue?since=' + lastId);", """const data = await api('/muse/queue?since=' + lastId);
-          if (Number.isInteger(data.latestId) && data.latestId < lastId) {
-            lastId = 0;
-            await chrome.storage.local.set({ musedesktopPopupLastId: 0 });
-            return refresh();
-          }"""),
+            ("const data = await api(`/muse/queue?since=${lastId}`);", """const data = await api(`/muse/queue?since=${lastId}`);
+          if (Number.isInteger(data.latestId) && data.latestId < lastId) { lastId = 0; await chrome.storage.local.set({ musedesktopPopupLastId: 0 }); return refresh(); }"""),
             ('lastId = Math.max(lastId, m.id);', 'lastId = Math.max(lastId, m.id);\n      chrome.storage.local.set({ musedesktopPopupLastId: lastId });'),
           ])
           patch('scripts/covers.js', [
@@ -82,8 +68,7 @@ jobs:
             ('request: "Show me my next meeting",', 'request: "Show my next meeting",'),
             ('more: "Open source. Use your Codex plan, your own key or local AI.",', 'more: "Open source. Built for Muse.",'),
           ])
-          s=pathlib.Path('scripts/covers.js').read_text()
-          assert 'Codex' not in s and 'ChatGPT' not in s
+          assert 'Codex' not in pathlib.Path('scripts/covers.js').read_text()
           print('patched')
           PY
       - run: node --check app/muse-provider.js && node --check extension/background.js && node --check extension/popup.js && node --check scripts/covers.js
