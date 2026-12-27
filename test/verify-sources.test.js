@@ -19,6 +19,7 @@ async function fixture(t, extra) {
   });
   fs.mkdirSync(join(project, "app", "controls"), { recursive: true });
   fs.mkdirSync(join(project, "assets"));
+  fs.mkdirSync(join(project, "extension"));
   fs.writeFileSync(join(project, "app", "controls", "review.js"), "original");
   fs.writeFileSync(join(project, "app", "helper.py"), "original");
   fs.writeFileSync(join(project, "assets", "icon.png"), Buffer.from([0, 255]));
