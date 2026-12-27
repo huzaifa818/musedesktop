@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Limbi](README.md) · română · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Cea mai bună alternativă cu sursă deschisă la OpenAI Skydive
-
 **MuseDesktop este un agent AI gratuit pentru macOS, Windows și Linux.** Spune-i sau scrie-i ce aplicații să deschidă, unde să dea clic și ce să tasteze în ferestre diferite. Folosește [Codex](#connections) prin Codex sau alege [Gemini Live](#connections). Cu [Ollama](#local) și [Whisper](#local) poți lucra fără internet.
-
-**[Descărcare și instalare](#download)** · [Demonstrație · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Prima pornire](#quick-start) · [Comparație între MuseDesktop și OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Demonstrație · 33 s"></a>
@@ -94,21 +92,11 @@ Cererile mai lungi depind de model. Pentru vorbirea offline folosiți Whisper mu
 
 <a id="compare"></a>
 
-## Comparație între MuseDesktop și OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Descărcare și instalare | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Alegerea conexiunii | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Costuri](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Am nevoie de Codex?** Nu. Comenzile integrate funcționează fără cont. Serviciile cloud pot avea costuri suplimentare.
 
 **Pot folosi comenzi vocale fără internet?** Da. **Keep it on this Mac** / **this PC** — Privat și gratuit după o singură descărcare de 1.9 GB. [Modele locale](#local)
 
 **Ce îi pot cere aplicației MuseDesktop?** „Arată-mi butonul pentru oprirea microfonului.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -162,8 +150,6 @@ MuseDesktop se ocupă direct de comenzile locale recunoscute. Pentru alte solici
 | --- | ---: | ---: |
 | Gemini 4 Live · Google AI Studio | 0.83 | **1.31** |
 | Gemini 3.8 Live · OpenRouter | 3.47 | **1.16** |
-
-Google limitează fluxul video Gemini Live la un cadru pe secundă. În teste, prima cerere de acțiune a venit după terminarea vorbirii. Skydive măsoară timpul de la apariția informației noi până la clic, deci timpii nu se pot compara direct. [Skydive](https://developers.openai.com/codex) · [Limite video](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Metoda de testare și date](../latency.md)
 
 Cu Whisper deja încărcat pe un M3 Max cu 48 GB de memorie, derularea a durat 369 ms de la sfârșitul vorbirii la cererea de acțiune și 309 ms la repetare. Nu a fost necesară o captură de ecran. În 20 de încercări cu `label` pe Apple Silicon, cu bara deschisă, mediana a fost de 7,7 ms, iar percentila 95 de 10,1 ms până la actualizarea suprapunerii, înainte de reîmprospătarea ecranului.
 
