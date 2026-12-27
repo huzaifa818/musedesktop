@@ -60,7 +60,7 @@ jobs:
               assert needle in readme, needle
           assert old not in readme
           updates = (root/'app/updates.js').read_text()
-          for needle in ['latest.yml', 'autoUpdater', 'downloadUpdate', 'quitAndInstall', 'update-downloaded', 'offered']:
+          for needle in ['latest.yml', 'autoUpdater', 'checkForUpdates', 'downloadUpdate', 'quitAndInstall', 'offered']:
               assert needle in updates, needle
           release = (root/'.github/workflows/release.yml').read_text()
           for needle in ['latest.yml', 'SHA256SUMS', 'windows-latest']:
