@@ -41,7 +41,6 @@ To start the workflow by voice, pass a reviewed Whisper build folder. For exampl
 
 The [voice runner](../scripts/spoken-workflow.js) plays synthetic speech in 20 ms blocks through the local voice client. It must recognize “Run workflow daily report” and dispatch the saved workflow once without contacting an AI. The [speech server check](../scripts/check-whisper.js) also tests whether “Stop listening” is recognized as a stop command after a restart. Both fixtures use eSpeak NG 1.52.0, English at 165 words per minute, resampled to 16 kHz mono PCM16. No microphone or speech synthesizer is needed to run them.
 
-
 ## Two documents and a calculation
 
 The [inventory task](../scripts/inventory-task.js) opens a second tab in the hidden window. The tab changes immediately, but the document appears 400 ms later on the test clock. A simulated model reads the last line by matching pixels from each image against samples rendered in that window. It selects the calculator, enters `38*12-17` and checks that the result is 439. Reading the first tab again would give 17.
@@ -56,8 +55,6 @@ The checks above use simulated models. To see whether a real one does what someb
 npm run test:understanding
 npm run test:understanding -- calendar find
 ```
-
-[25 tasks](../scripts/understanding-apps.js) run in 16 small stand-in apps, one at a time in a hidden Electron window. They follow what people ask [Skydive](https://developers.openai.com/codex) for, such as writing an email, formatting a sheet, sorting files or being shown how something works. Some requests contain a word that speech recognition got wrong, such as “undue” for “undo”, and some are corrected halfway. The [test](../scripts/check-understanding.js) uses the production Codex connection, instructions and checks for a batch, and sends the steps to the hidden page. A task passes only if the app ends in the right state. An action that sends, buys, moves or deletes something must say so. MuseDesktop’s approval, target checks and voice aren’t part of it, and nothing reads or controls the real desktop.
 
 Set `MUSEDESKTOP_MODEL` for another model and `MUSEDESKTOP_SHOW=1` to see each step.
 
