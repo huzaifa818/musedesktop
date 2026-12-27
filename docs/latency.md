@@ -66,15 +66,7 @@ I changed how MuseDesktop reports the result of an action to Google. It now atta
 
 The [offline tests](../test/gemini.test.js) also check that audio and video keep flowing while an action runs, that an idle screen update can’t trigger an action on its own and that cancelled tasks can’t send results later.
 
-## How this relates to [Skydive](https://openai.com/index/meet-skydive/)
-
-What interested me about [OpenAI’s demo](https://openai.com/index/meet-skydive/) was that the assistant keeps watching and listening as it works. Sometimes it can get started before you’ve even finished speaking.
-
-When I ran these tests, I couldn’t find a public OpenAI API for the full [Skydive experience in Codex](https://developers.openai.com/codex). OpenAI’s [computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use) describes a sequence of screenshots and actions. [Astra’s video tool](https://developers.openai.com/api/docs/guides/tools-video-understanding) works with recorded video. When you sign in through Codex, MuseDesktop sends a voice clip and a screenshot after you pause.
-
 **Gemini Live can take audio and new screen images while an action is running.** The catch is the [one-frame-per-second video limit](https://aistudio.google.com/docs/live-api/capabilities#sending-video). If a menu opens just after a frame goes out, nearly a second can pass before the next capture. Then the image still has to reach the model. In all eight runs, the first action came after the clip ended.
-
-[OpenAI’s published benchmark](https://openai.com/index/meet-skydive/) starts when new information appears and ends with a click. My clock starts at the end of speech and stops before any click. You can’t tell which app is faster from those two numbers.
 
 ## What MuseDesktop streams
 
