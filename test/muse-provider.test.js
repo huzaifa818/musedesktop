@@ -203,3 +203,18 @@ test("reply IDs resolve only their matching waiter", async () => {
   assert.equal(await first, "first answer");
   assert.equal(bridge.waiters.size, 0);
 });
+
+test("an already-cancelled request is never added to the extension queue", async () => {
+  const bridge = new MuseBridge();
+  const controller = new AbortController();
+  controller.abort();
+
+  await assert.rejects(
+    bridge.ask("This request was cancelled", {
+      signal: controller.signal,
+    }),
+    /Cancelled/,
+  );
+  assert.equal(bridge.queue.length, 0);
+  assert.equal(bridge.waiters.size, 0);
+});
