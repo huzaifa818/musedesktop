@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Тілдер](README.md) · Қазақ тілі · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — OpenAI Skydive қолданбасының ең үздік ашық кодты баламасы
-
 **MuseDesktop — macOS, Windows және Linux жүйелеріне арналған тегін жасанды интеллект көмекшісі.** Қолданбаларды ашу, әртүрлі терезелерде батырмаларды басу және мәтін теру үшін дауыспен не жазбаша пәрмен беріңіз. [Codex](#connections) қызметін Codex арқылы қолданыңыз немесе [Gemini Live](#connections) таңдаңыз. Интернетсіз жұмыс істеу үшін [Ollama](#local) мен [Whisper](#local) пайдаланыңыз.
-
-**[Жүктеп алу](#download)** · [Дауыспен сатып алу · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Жылдам бастау](#quick-start) · [MuseDesktop мен OpenAI Skydive салыстыру](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Дауыспен сатып алу · 33 s"></a>
@@ -79,21 +77,11 @@ MuseDesktop-ден JB Hi-Fi сайтынан қызғылт Instax Mini 13 із�
 
 <a id="compare"></a>
 
-## MuseDesktop мен OpenAI Skydive салыстыру
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Жүктеп алу | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Қосылым мен модельді таңдау | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Құны](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Codex қажет пе?** Жоқ. Кірістірілген пәрмендер тіркелгісіз жұмыс істейді. Бұлттық қызметтер үшін қосымша ақы алынуы мүмкін.
 
 **Интернетсіз дауыспен басқаруға бола ма?** Иә. **Keep it on this Mac** / **this PC** — Бір рет 1.9 GB жүктегеннен кейін жеке әрі тегін. [Жергілікті іске қосу](#local)
 
 **MuseDesktop-ден не сұрай аламын?** «Микрофонды өшіретін түймені көрсет.»
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,8 +129,6 @@ npm run musedesktop -- whisper
 
 Қолданба экранды қашан түсіретінін, бірнеше модельдің неге бір құсбелгіні өткізіп алғанын және тікелей дыбыс пен бейне сынағынан не байқағанымды жаздым. [Техникалық мақала](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive әрекет кезінде де көріп, естіп отырады. Толық жұмыс үстелі сеансына арналған ашық OpenAI API таппадым. Gemini Live жаңартуларды әрекет кезінде алады, бейне секундына бір кадрмен шектелген. MuseDesktop алдымен кіріктірілген пәрмендерді тексеріп, керек кезде экранды түсіреді.
-
 Сынақта экран дауыс ортасында көктен қызылға өзгерді. Сегіз сынақтың бәрінде қызыл анықталды. Gemini 4 Live және Gemini 3.8 Live қосылуының медианасы 0,83 және 3,47 с, сөз аяқталғаннан әрекет сұрауына дейін 1,31 және 1,16 с болды. Синтезделген дауыс және нақты API қолданылды, уақыт шерту не перне басудан бұрын тоқтатылды.
 
 48 ГБ M3 Max жүйесінде дайын Whisper айналдыруды 369 мс, қайталағанда 309 мс ішінде жіберді. Экран түсірілмеді. Кестеде кескін жадта тұрған сәттен сұралған орын тексерілгенге дейінгі медиана және жеті нысананың қаншасына тигені берілген. Қате көрсетілгендер де есептелді.
@@ -156,8 +142,6 @@ Skydive әрекет кезінде де көріп, естіп отырады. 
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live дайын тұрған алты сынақта жаңа түсті дұрыс тауып, мәтін жауабының медианасы 1,31 с болды. Бөлек сынақта **Memory Saver** өлшенген жад максимумын 11,47-ден 9,89 GiB-қа түсірді.
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
