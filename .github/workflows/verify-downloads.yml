@@ -23,7 +23,7 @@ jobs:
         shell: pwsh
         env:
           TAG: ${{ inputs.tag || github.event.release.tag_name }}
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = "Stop"
           if ($env:TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') {
