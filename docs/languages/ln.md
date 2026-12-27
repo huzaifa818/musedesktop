@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Minɔkɔ](README.md) · Lingála · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Programɛ ya malamu koleka oyo ekoki kozwa esika ya OpenAI Skydive mpe oyo code na yango ezali polele
-
 **MuseDesktop ezali mosungi ya AI ya ofele mpo na macOS, Windows mpe Linux.** Na mongongo to na makomi, sɛngá yango efungola baprogramɛ, efinya babutɔ to ekoma na maninisa ndenge na ndenge. Salelá [Codex](#connections) na nzela ya Codex to poná [Gemini Live](#connections). Soki ozali na internet te, salelá [Ollama](#local) mpe [Whisper](#local).
-
-**[Kozwa MuseDesktop](#download)** · [Kosomba na mongongo · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Kobanda kosalela](#quick-start) · [Bokeseni kati na MuseDesktop mpe OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Kosomba na mongongo · 33 s"></a>
@@ -95,21 +93,11 @@ Na video MuseDesktop ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungol
 
 <a id="compare"></a>
 
-## Bokeseni kati na MuseDesktop mpe OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Kozwa MuseDesktop | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Poná boyokani | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Ntalo](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Nasengeli kozala na Codex?** Te. Mitindo oyo ezali na kati ya programɛ esalaka ata soki ozali na konti te. Bakoki kosɛnga mbongo mpo na misala ya cloud.
 
 **Nakoki kopesa mitindo na mongongo soki internet ezali te?** Ɛɛ. **Keep it on this Mac** / **this PC** — Ya sekele mpe ofele nsima ya kozwa 1.9 GB mbala moko. [Bamodelɛ ya ordinatɛrɛ](#local)
 
 **Nakoki kosɛnga MuseDesktop nini?** “Lakisá ngai butɔ ya kokanga mikro.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live mpe MiniCPM Live ekabolaka mikrofɔne mpe ekran ya liboso ata ozali 
 <a id="latency"></a>
 
 ## Noki ya eyano
-
-Na komeka, langi ya nsima ebongwanaki uta na bule kino motane na katikati ya maloba. Biyano mwambe nyonso elobaki motane. Ntango ya kokangisa mpe uta nsuka ya maloba kino lisɛngi ya liboso ezalaki 0.83 mpe 1.31 s na Gemini 4 Live, 3.47 mpe 1.16 s na Gemini 3.8 Live ya OpenRouter. Kofina etángami te. Gemini ekoki kotinda [elilingi moko na segɔnde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Komeka ya [Skydive](https://developers.openai.com/codex) emekaka komona mbongwana mpe kofina.
 
 Na M3 Max ya 48 GB, Whisper oyo ebongaki esɛngaki kotambwisa lokasa nsima ya 369 ms uta na mongongo ya nsuka mpe 309 ms na mbala mosusu. Elilingi esengamaki te. `label` ezwaki 7.7 ms na katikati ya bomeki 20. Tableau etángi bomeki nsambo na modelɛ, uta na elilingi na mémoire kino na botali elembo. MiniCPM eyebaki langi ya sika mbala motoba na motoba na 1.31 s. Na komeka mosusu Memory Saver ekitisaki mémoire ya likoló uta 11.47 kino 9.89 GiB.
 
