@@ -30,22 +30,18 @@ jobs:
               if (this.pairing.attempts >= 5) { this.pairing = null; return send(res, 429, { error: "pairing_locked", message: "Too many incorrect codes. Start pairing again in MuseDesktop." }); }
               return send(res, 401, { error: "pairing_code_mismatch", attemptsRemaining: 5 - this.pairing.attempts });
             }"""),
-            ("""const since = Number(url.searchParams.get("since") || 0);
-            return send(res, 200, { messages: this.queue.filter((message) => message.id > since) });""", """const rawSince = url.searchParams.get("since");
+            ('const since = Number(url.searchParams.get("since") || 0);', """const rawSince = url.searchParams.get("since");
             const since = rawSince === null ? 0 : Number(rawSince);
-            if (!Number.isInteger(since) || since < 0) return send(res, 400, { error: "invalid_since" });
-            const messages = this.queue.filter((message) => message.id > since);
+            if (!Number.isInteger(since) || since < 0) return send(res, 400, { error: "invalid_since" });"""),
+            ('return send(res, 200, { messages: this.queue.filter((message) => message.id > since) });', """const messages = this.queue.filter((message) => message.id > since);
             const latestId = this.queue.length ? this.queue[this.queue.length - 1].id : 0;
             return send(res, 200, { messages, cursor: messages.length ? messages[messages.length - 1].id : since, latestId });"""),
           ])
           patch('extension/background.js', [
-            ("""// Fetch the whole (capped) queue so an app restart, which resets its
-            // message ids to 1, is detectable instead of looking like "no news".
-            const { messages } = await api('/muse/queue?since=0');
-            const maxId = messages.reduce((max, m) => Math.max(max, m.id), 0);""", """const since = Number.isInteger(lastSeenId) && lastSeenId > 0 ? lastSeenId : 0;
+            ("const { messages } = await api('/muse/queue?since=0');", """const since = Number.isInteger(lastSeenId) && lastSeenId > 0 ? lastSeenId : 0;
             let queue = await api(`/muse/queue?since=${since}`);
-            let messages = queue.messages || [];
-            let maxId = Number.isInteger(queue.latestId) ? queue.latestId : messages.reduce((max, m) => Math.max(max, m.id), 0);
+            let messages = queue.messages || [];"""),
+            ('const maxId = messages.reduce((max, m) => Math.max(max, m.id), 0);', """let maxId = Number.isInteger(queue.latestId) ? queue.latestId : messages.reduce((max, m) => Math.max(max, m.id), 0);
             if (lastSeenId !== undefined && maxId < lastSeenId) {
               queue = await api('/muse/queue?since=0');
               messages = queue.messages || [];
@@ -57,10 +53,12 @@ jobs:
           const lastIdReady = chrome.storage.local.get('musedesktopPopupLastId').then((stored) => {
             if (Number.isInteger(stored.musedesktopPopupLastId) && stored.musedesktopPopupLastId > 0) lastId = stored.musedesktopPopupLastId;
           }).catch(() => {});"""),
-            ('async function refresh() {', 'async function refresh() {\n  await lastIdReady;'),
+            ('async function refresh() {', """async function refresh() {
+            await lastIdReady;"""),
             ("const data = await api(`/muse/queue?since=${lastId}`);", """const data = await api(`/muse/queue?since=${lastId}`);
           if (Number.isInteger(data.latestId) && data.latestId < lastId) { lastId = 0; await chrome.storage.local.set({ musedesktopPopupLastId: 0 }); return refresh(); }"""),
-            ('lastId = Math.max(lastId, m.id);', 'lastId = Math.max(lastId, m.id);\n      chrome.storage.local.set({ musedesktopPopupLastId: lastId });'),
+            ('lastId = Math.max(lastId, m.id);', """lastId = Math.max(lastId, m.id);
+            chrome.storage.local.set({ musedesktopPopupLastId: lastId });"""),
           ])
           patch('scripts/covers.js', [
             ('font-size: 158px; gap: 30px', 'font-size: 122px; gap: 24px'),
