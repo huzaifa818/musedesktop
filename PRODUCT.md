@@ -1,5 +1,7 @@
 # The MuseDesktop product guide
 
+> **Current release scope:** Current support is Windows 10 and Windows 11 (64-bit) only. This product document contains historical design notes from earlier releases; its Mac and Linux references are not supported platform commitments. See the [current download and setup guide](README.md#download).
+
 Everything MuseDesktop does, in one place: what each feature is for, how it behaves, the rules it has to follow, what it looks like, where it works and which files make it happen.
 
 It’s written for someone who joined today. You don’t need to know the code to follow it. If you do want the code, every feature ends with the files and tests behind it.
