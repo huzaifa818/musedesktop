@@ -35,7 +35,9 @@ MuseDesktop with cute icon, Muse extension connection provider (no API key), per
 
 | Desktop               | Download                                                                                                                                                                                                                       | First launch                                                                                                             |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Windows · x64         | [**Windows portable (.exe)**](https://github.com/huzaifa818/musedesktop/releases/tag/v1.0.0) · [Source ZIP](https://github.com/huzaifa818/musedesktop/archive/refs/heads/main.zip) | Run `MuseDesktop.exe`. Unsigned build, SmartScreen may warn.                                                 |
+| **Windows** | [Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-Setup-x64.exe) · [Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-win-x64.zip) | Windows 10/11 |
+| **macOS** | [Disk image (.dmg)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-mac-arm64.dmg) · [Archive (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-mac-arm64.zip) | macOS 13+ (Apple silicon) |
+| **Linux** | [AppImage](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-linux-x64.AppImage) · [Archive (.tar.gz)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/MuseDesktop-linux-x64.tar.gz) | Ubuntu 22.04+ |
 
 **The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.
 
