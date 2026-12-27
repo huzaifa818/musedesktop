@@ -24,7 +24,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, pathlib
+          import json, pathlib, re
           root = pathlib.Path('.')
           old, new = '1.0.0', '1.0.1'
           pkg = json.loads((root/'package.json').read_text())
@@ -59,7 +59,9 @@ jobs:
           for p in root.glob('native/**/*.cs'):
               sub(p, assembly)
           def commands(t):
-              t = t.replace('(?:muse|maria)', 'muse')
+              t = re.sub(r'\|maria\b', '', t)
+              t = re.sub(r'\bmaria\|', '', t)
+              t = t.replace('(?:muse)', 'muse')
               t = t.replace('["Finder",', '["File Explorer",')
               t = t.replace('["Safari",', '["Browser",')
               t = t.replace('["System Settings",', '["Settings",')
@@ -67,7 +69,8 @@ jobs:
               t = t.replace('["TextEdit",', '["Notepad",')
               return t
           sub(root/'app/commands.js', commands)
-          assert 'maria' not in (root/'app/commands.js').read_text().lower()
+          remaining = [l for l in (root/'app/commands.js').read_text().splitlines() if 'maria' in l.lower()]
+          assert not remaining, remaining
           pkg = json.loads((root/'package.json').read_text())
           lockj = json.loads((root/'package-lock.json').read_text())
           assert pkg['version'] == new
