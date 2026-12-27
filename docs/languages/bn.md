@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← ভাষাসমূহ](README.md) · বাংলা · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — OpenAI Skydive-এর সেরা ওপেন সোর্স বিকল্প
-
 **MuseDesktop হলো macOS, Windows ও Linux-এর জন্য বিনামূল্যের AI ডেস্কটপ এজেন্ট।** মুখে বলে বা লিখে এটিকে দিয়ে অ্যাপ খুলুন, বিভিন্ন উইন্ডোতে ক্লিক করুন বা লেখা টাইপ করান। Codex দিয়ে [Codex](#connections) অথবা সরাসরি [Gemini Live](#connections) ব্যবহার করুন। অফলাইনে কাজ করতে বেছে নিন [Ollama](#local) ও [Whisper](#local)।
-
-**[ডাউনলোড](#download)** · [কথা বলে কেনাকাটা · ৩৩ সেকেন্ড](https://huzaifa818.github.io/musedesktop/#demo) · [দ্রুত শুরু](#quick-start) · [MuseDesktop ও OpenAI Skydive-এর তুলনা](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="কথা বলে কেনাকাটা · ৩৩ সেকেন্ড"></a>
@@ -79,21 +77,11 @@ Mac ও Windows-এ ভয়েস সঙ্গেই থাকে। সেখ
 
 <a id="compare"></a>
 
-## MuseDesktop ও OpenAI Skydive-এর তুলনা
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| ডাউনলোড | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| সংযোগ ও মডেল বাছাই | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [খরচ](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Codex কি লাগবে?** না। বিল্ট-ইন কমান্ডের জন্য অ্যাকাউন্ট লাগে না। ক্লাউড পরিষেবার জন্য আলাদা খরচ হতে পারে।
 
 **ইন্টারনেট ছাড়া কি মুখে বলে কাজ করা যায়?** হ্যাঁ। **Keep it on this Mac** / **this PC** — একবার 1.9 GB ডাউনলোডের পর ব্যক্তিগত ও বিনামূল্যে। [নিজের কম্পিউটারে চালান](#local)
 
 **MuseDesktop-কে কী বলতে পারি?** “মাইক বন্ধ করার বোতামটা দেখাও।”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -141,8 +129,6 @@ npm run musedesktop -- whisper
 
 কখন পর্দার ছবি নেওয়া হয়, কয়েকটি মডেল একই চেকবক্স কেন মিস করেছিল এবং লাইভ অডিও ও ভিডিওতে কী দেখেছি, তা লিখেছি। [প্রকৌশল নিবন্ধ](https://huzaifa818.github.io/musedesktop/inside-musedesktop/)
 
-Skydive কাজের মধ্যেও দেখে ও শোনে। পুরো ডেস্কটপ সেশনের জন্য OpenAI-এর পাবলিক API খুঁজে পাইনি। Gemini Live কাজ চলাকালে আপডেট পাঠাতে পারে, ভিডিও সর্বোচ্চ প্রতি সেকেন্ডে এক ফ্রেম। MuseDesktop আগে অন্তর্নির্মিত নির্দেশ মেলায়, দরকার হলে পর্দা ধরে।
-
 পরীক্ষায় কথার মাঝখানে নকল ডেস্কটপ নীল থেকে লাল করেছিলাম। আটবারই লাল বলেছে। Gemini 4 Live ও Gemini 3.8 Live সংযোগের মধ্যক 0.83 ও 3.47 সেকেন্ড, কথা শেষ থেকে প্রথম কাজের অনুরোধে 1.31 ও 1.16 সেকেন্ড। কৃত্রিম কণ্ঠ ও আসল API দিয়ে মাপা হয়েছে, ক্লিক বা টাইপের আগে সময় ধরা বন্ধ হয়েছে।
 
 48 GB M3 Max-এ প্রস্তুত Whisper দিয়ে স্ক্রল নির্দেশে 369 ms, পুনরায় 309 ms লেগেছে, ছবি নেওয়া হয়নি। ছবিটি মেমরিতে থাকা থেকে অবস্থান যাচাই পর্যন্ত মধ্যক এবং সাতটি লক্ষ্যের মধ্যে সঠিক সংখ্যা সারণিতে আছে। ভুল লক্ষ্যেও সময় ধরা হয়েছে।
@@ -156,8 +142,6 @@ Skydive কাজের মধ্যেও দেখে ও শোনে। প�
 | Qwen3-VL 8B · Ollama | 4940 | 7 |
 
 MiniCPM Live প্রস্তুত অবস্থায় ছয়বারই নতুন রং চিনেছে, লিখিত উত্তরের মধ্যক 1.31 সেকেন্ড। আলাদা পরীক্ষায় **Memory Saver** মাপা সর্বোচ্চ মেমরি 11.47 থেকে 9.89 GiB করেছে।
-
-[Gemini Live API](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Skydive](https://developers.openai.com/codex) · [Gemini Live / Ollama / Studio](../latency.md) · [JSON](../benchmarks/)
 
 <a id="costs"></a>
 
