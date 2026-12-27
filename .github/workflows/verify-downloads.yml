@@ -1,5 +1,6 @@
 name: Verify release downloads
 on:
+  pull_request:
   release:
     types: [published]
   workflow_dispatch:
@@ -22,7 +23,7 @@ jobs:
       - name: Download the published release files
         shell: pwsh
         env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name || 'v1.0.0' }}
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = "Stop"
@@ -31,11 +32,12 @@ jobs:
           }
           $version = $env:TAG.Substring(1)
           $prefix = "MuseDesktop-$version-win-x64"
+          $blockmap = "$prefix-Setup.exe.blockmap"
           $download = Join-Path $env:RUNNER_TEMP "musedesktop-release"
           New-Item -ItemType Directory -Path $download -Force | Out-Null
-          gh release download $env:TAG --repo $env:GITHUB_REPOSITORY --dir $download --pattern "$prefix-Setup.exe" --pattern "$prefix.zip" --pattern "latest.yml" --pattern "SHA256SUMS"
+          gh release download $env:TAG --repo $env:GITHUB_REPOSITORY --dir $download --pattern "$prefix-Setup.exe" --pattern "$blockmap" --pattern "$prefix.zip" --pattern "latest.yml" --pattern "SHA256SUMS"
           Set-Location $download
-          foreach ($name in @("$prefix-Setup.exe", "$prefix.zip", "latest.yml", "SHA256SUMS")) {
+          foreach ($name in @("$prefix-Setup.exe", $blockmap, "$prefix.zip", "latest.yml", "SHA256SUMS")) {
             if (!(Test-Path -LiteralPath $name -PathType Leaf)) {
               throw "Missing release asset: $name"
             }
@@ -54,7 +56,7 @@ jobs:
           $download = Join-Path $env:RUNNER_TEMP "musedesktop-release"
           Set-Location $download
           $entries = Get-Content -LiteralPath "SHA256SUMS"
-          foreach ($name in @("$prefix-Setup.exe", "$prefix.zip", "latest.yml")) {
+          foreach ($name in @("$prefix-Setup.exe", "$prefix-Setup.exe.blockmap", "$prefix.zip", "latest.yml")) {
             $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $name).Hash.ToLowerInvariant()
             $expected = $entries | Where-Object { $_ -match "^[0-9a-fA-F]{64}  $([regex]::Escape($name))$" }
             if (@($expected).Count -ne 1 -or $expected[0].Substring(0,64).ToLowerInvariant() -ne $actual) {
@@ -72,6 +74,10 @@ jobs:
           if ($manifest -match "latest-(mac|linux)|\.dmg|\.AppImage") {
             throw "latest.yml contains an unsupported platform asset"
           }
+          Write-Host "--- latest.yml ---"
+          Write-Host $manifest
+          Write-Host "--- SHA256SUMS ---"
+          Get-Content -LiteralPath "SHA256SUMS"
       - name: Inspect portable package contents
         shell: pwsh
         env:

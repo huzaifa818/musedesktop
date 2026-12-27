@@ -60,3 +60,29 @@ test("the website loads nothing from other servers", () => {
       /https?:|fetch\(|XMLHttpRequest|sendBeacon/,
     );
 });
+
+test("release workflows verify all Windows assets and never overwrite a published release", () => {
+  const release = readFileSync(
+    join(__dirname, "../.github/workflows/release.yml"),
+    "utf8",
+  );
+  const verify = readFileSync(
+    join(__dirname, "../.github/workflows/verify-downloads.yml"),
+    "utf8",
+  );
+  for (const file of [
+    "MuseDesktop-*-win-x64-Setup.exe",
+    "MuseDesktop-*-win-x64-Setup.exe.blockmap",
+    "MuseDesktop-*-win-x64.zip",
+    "latest.yml",
+    "SHA256SUMS",
+  ]) {
+    assert.ok(release.includes(file), "release workflow: " + file);
+    assert.ok(verify.includes(file.replace("*", "$prefix")), "verify workflow: " + file);
+  }
+  assert.match(release, /sha256sum "\$setup" "\$blockmap" "\$portable" latest\.yml/);
+  assert.match(release, /Refusing to overwrite published assets/);
+  assert.doesNotMatch(release, /--clobber/);
+  assert.match(verify, /pull_request:/);
+  assert.match(verify, /SHA-256 mismatch or missing checksum/);
+});
