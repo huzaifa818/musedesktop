@@ -200,7 +200,11 @@ test("the language index links archived translations to the current Windows guid
 test("archived translations contain no unsupported platforms or old product comparisons", () => {
   for (const file of guides) {
     const page = readFileSync(join(root, file), "utf8");
-    assert.doesNotMatch(page, /Skydive|macOS|Linux|Apple silicon|AppImage/, file);
+    assert.doesNotMatch(
+      page,
+      /Skydive|macOS|Linux|Apple silicon|AppImage/,
+      file,
+    );
   }
 });
 
