@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Kalbos](README.md) · lietuvių · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Geriausia atvirojo kodo alternatyva „OpenAI Skydive“
-
 **„MuseDesktop“ – nemokamas DI pagalbininkas, skirtas „macOS“, „Windows“ ir „Linux“.** Balsu arba raštu paprašykite atidaryti programas, spustelėti mygtukus ar įvesti tekstą skirtinguose languose. Naudokite „[Codex](#connections)“ per „Codex“ arba rinkitės „[Gemini Live](#connections)“. Be interneto galite dirbti su „[Ollama](#local)“ ir „[Whisper](#local)“.
-
-**[Atsisiuntimas ir diegimas](#download)** · [Demonstracija · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Pirmasis paleidimas](#quick-start) · [„MuseDesktop“ ir „OpenAI Skydive“ palyginimas](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Demonstracija · 33 s"></a>
@@ -94,21 +92,11 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 
 <a id="compare"></a>
 
-## „MuseDesktop“ ir „OpenAI Skydive“ palyginimas
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Atsisiuntimas ir diegimas | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Ryšio pasirinkimas | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Išlaidos](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Ar man reikia „Codex“?** Ne. Įtaisytosios komandos veikia be paskyros. Debesijos paslaugos gali kainuoti papildomai.
 
 **Ar galiu valdyti balsu be interneto?** Taip. **Keep it on this Mac** / **this PC** — Privatu ir nemokama po vieno 1.9 GB atsisiuntimo. [Vietiniai modeliai](#local)
 
 **Ko galiu paprašyti „MuseDesktop“?** „Parodyk mikrofono nutildymo mygtuką.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -162,8 +150,6 @@ Imituojamo darbalaukio fonas įpusėjus balso įrašui pasikeitė iš mėlyno į
 | --- | ---: | ---: |
 | Gemini 4 Live · Google AI Studio | 0.83 | **1.31** |
 | Gemini 3.8 Live · OpenRouter | 3.47 | **1.16** |
-
-„Google“ riboja „Gemini Live“ vaizdą iki vieno kadro per sekundę. Bandymuose pirmoji veiksmo užklausa atėjo po kalbos. „Skydive“ matuoja laiką nuo naujos informacijos pasirodymo iki spustelėjimo, tad rezultatų negalima tiesiogiai palyginti. [Skydive](https://developers.openai.com/codex) · [Video riba](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Bandymų metodas ir duomenys](../latency.md)
 
 Naudojant jau įkeltą „Whisper“ ir M3 Max su 48 GB atminties, slinkimas nuo balso pabaigos iki veiksmo užklausos užtruko 369 ms, o kartojant 309 ms. Ekrano kopijų nereikėjo. Atvėrus juostą „Apple Silicon“ kompiuteryje, 20 `label` bandymų mediana iki žymos atnaujinimo buvo 7,7 ms, 95-asis procentilis 10,1 ms. Ekrano atnaujinimas į laiką neįtrauktas.
 
