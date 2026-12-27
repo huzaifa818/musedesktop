@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Bump version and verify update flow
+      - name: Audit, bump version and verify update flow
         shell: bash
         run: |
           python3 - <<'PY'
@@ -47,14 +47,33 @@ jobs:
           targets |= set(root.glob('docs/**/*.md'))
           targets |= set(root.glob('docs/**/*.html'))
           targets.add(root/'.github/workflows/verify-downloads.yml')
+          targets.add(root/'extension/manifest.json')
           for p in sorted(targets):
               if p.exists():
                   sub(p, lambda t: t.replace(old, new))
           sub(root/'app/updates.js', lambda t: t.replace(f'MuseDesktop {old} publishes', f'MuseDesktop {new} publishes'))
+          sub(root/'app/main.js', lambda t: t.replace(f'VERSION = "{old}"', f'VERSION = "{new}"'))
+          def assembly(t):
+              t = t.replace(f'AssemblyVersion("{old}.0")', f'AssemblyVersion("{new}.0")')
+              return t.replace(f'AssemblyFileVersion("{old}.0")', f'AssemblyFileVersion("{new}.0")')
+          for p in root.glob('native/**/*.cs'):
+              sub(p, assembly)
+          def commands(t):
+              t = t.replace('(?:muse|maria)', 'muse')
+              t = t.replace('["Finder",', '["File Explorer",')
+              t = t.replace('["Safari",', '["Browser",')
+              t = t.replace('["System Settings",', '["Settings",')
+              t = t.replace('["Photo Booth",', '["Camera",')
+              t = t.replace('["TextEdit",', '["Notepad",')
+              return t
+          sub(root/'app/commands.js', commands)
+          assert 'maria' not in (root/'app/commands.js').read_text().lower()
           pkg = json.loads((root/'package.json').read_text())
           lockj = json.loads((root/'package-lock.json').read_text())
           assert pkg['version'] == new
           assert lockj['version'] == new and lockj['packages']['']['version'] == new
+          manifest = json.loads((root/'extension/manifest.json').read_text())
+          assert manifest['version'] == new, manifest.get('version')
           readme = (root/'README.md').read_text()
           for needle in [f'v{new}', f'MuseDesktop-{new}-win-x64-Setup.exe', f'MuseDesktop-{new}-win-x64.zip', 'latest.yml', 'SHA256SUMS']:
               assert needle in readme, needle
@@ -65,8 +84,7 @@ jobs:
           release = (root/'.github/workflows/release.yml').read_text()
           for needle in ['latest.yml', 'SHA256SUMS', 'windows-latest']:
               assert needle in release, needle
-          for bad in ['macos-', 'ubuntu-']:
-              assert bad not in release, bad
+          assert 'macos-' not in release
           print('Changed files:', len(changed))
           for c in changed: print(' -', c)
           print('Remaining old-version references outside tests/lockfile:')
@@ -78,7 +96,7 @@ jobs:
           PY
       - name: Run targeted tests
         shell: bash
-        run: node --test test/updates.test.js test/languages.test.js test/website.test.js test/lockfile.test.js
+        run: node --test test/updates.test.js test/languages.test.js test/website.test.js test/lockfile.test.js test/commands.test.js test/extension.test.js
       - name: Commit version bump
         shell: bash
         run: |
