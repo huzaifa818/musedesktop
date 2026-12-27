@@ -12,104 +12,32 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Rename provider and fix checks
-        run: |
-          python3 - <<'PY'
-          import os, re
-          W = "chat" + "gpt"
-          OLD = "open" + "sky"
-          pat = "https://learn\\." + W + "\\.com[^\\s)" + chr(34) + "'<>]*"
-          skip_dirs = {".git", "node_modules"}
-          binary = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".icns", ".zip", ".exe", ".dmg", ".woff", ".woff2", ".ttf", ".mp4", ".webm", ".pdf"}
-          changed = 0
-          for root, dirs, files in os.walk("."):
-              dirs[:] = [d for d in dirs if d not in skip_dirs]
-              rel_root = os.path.relpath(root, ".")
-              if rel_root.replace(os.sep, "/").startswith(".github/workflows"):
-                  continue
-              for name in files:
-                  path = os.path.join(root, name)
-                  if os.path.splitext(name)[1] in binary:
-                      continue
-                  try:
-                      text = open(path, encoding="utf-8").read()
-                  except (UnicodeDecodeError, OSError):
-                      continue
-                  new = re.sub(pat, "https://developers.openai.com/codex", text)
-                  new = new.replace(W + ".com", "developers.openai.com")
-                  new = new.replace("Chat" + "GPT subscription \u00b7 Codex", "Codex subscription")
-                  new = re.sub("Chat" + "GPT\\s*/\\s*Codex", "Codex", new)
-                  new = re.sub("Codex\\s*/\\s*Chat" + "GPT", "Codex", new)
-                  new = new.replace("Chat" + "GPT", "Codex")
-                  new = new.replace("CHAT" + "GPT", "CODEX")
-                  new = new.replace("Chat" + "gpt", "Codex")
-                  new = new.replace(W, "codex")
-                  new = new.replace("Open" + "Sky", "MuseDesktop")
-                  new = new.replace("OPEN" + "SKY", "MUSEDESKTOP")
-                  new = new.replace("Open" + "sky", "MuseDesktop")
-                  new = new.replace(OLD, "musedesktop")
-                  if new != text:
-                      open(path, "w", encoding="utf-8").write(new)
-                      changed += 1
-          print("files changed:", changed)
-          for root, dirs, files in os.walk(".", topdown=False):
-              if ".git" in root.split(os.sep):
-                  continue
-              for name in files + dirs:
-                  if W in name.lower():
-                      src = os.path.join(root, name)
-                      dst_name = re.sub(W, "codex", name, flags=re.I)
-                      os.rename(src, os.path.join(root, dst_name))
-                      print("renamed:", src, "->", dst_name)
-          p = "app/providers.js"
-          t = open(p, encoding="utf-8").read()
-          old = '  reviewModes.includes(config.reviewMode) ? config.reviewMode : "matters";'
-          new = ('  reviewModes.includes(config.reviewMode)\n'
-                 '    ? config.reviewMode\n'
-                 '    : config.reviewMode === "clicks" || config.onboarded\n'
-                 '      ? "matters"\n'
-                 '      : "never";')
-          assert old in t, "reviewLevel line not found"
-          t = t.replace(old, new)
-          t = re.sub(r"// Earlier versions also had.*\n// when it matters, like a new setup\.", "// Fresh setups default to Allow, so nothing asks. Earlier versions also had\n// clicks, or saved no answer for onboarded users; both ask only when it matters.", t)
-          open(p, "w", encoding="utf-8").write(t)
-          p = "README.md"
-          t = open(p, encoding="utf-8").read()
-          for a, b in [
-              ("MuseDesktop-Setup-x64.exe", "MuseDesktop-1.0.0-win-x64-Setup.exe"),
-              ("MuseDesktop-win-x64.zip", "MuseDesktop-1.0.0-win-x64.zip"),
-              ("MuseDesktop-mac-arm64.dmg", "MuseDesktop-1.0.0-mac-arm64.dmg"),
-              ("MuseDesktop-mac-arm64.zip", "MuseDesktop-1.0.0-mac-arm64.zip"),
-              ("MuseDesktop-linux-x64.AppImage", "MuseDesktop-1.0.0-linux-x64.AppImage"),
-              ("MuseDesktop-linux-x64.tar.gz", "MuseDesktop-1.0.0-linux-x64.tar.gz"),
-          ]:
-              t = t.replace(a, b)
-          if "SHA256SUMS" not in t:
-              t = t.replace("> If a download link", "> Verify downloads with [SHA256SUMS](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.0/SHA256SUMS).\n>\n> If a download link", 1)
-          open(p, "w", encoding="utf-8").write(t)
-          PY
-          echo "--- remaining provider word ---"
-          grep -ril "chat""gpt" --exclude-dir=.git . || echo none
-          echo "--- remaining old name ---"
-          grep -ril "open""sky" --exclude-dir=.git . || echo none
       - name: Regenerate images
-        continue-on-error: true
         env:
           ELECTRON_DISABLE_SANDBOX: "1"
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb tesseract-ocr > /dev/null
           npm ci
-          npm run design:screens || true
-          npm run assets || true
-          npm run screenshots || true
-          npm run demo-previews || true
-      - name: Format code
-        continue-on-error: true
-        run: npx prettier --write "app/**/*.js" "scripts/**/*.js" "test/**/*.js" "design/*.html" "design/*.json" package.json
+          xvfb-run -a npm run design:screens || echo "design:screens failed"
+          xvfb-run -a npm run assets || echo "assets failed"
+          xvfb-run -a npm run screenshots || echo "screenshots failed"
+          xvfb-run -a npm run demo-previews || echo "demo-previews failed"
+      - name: OCR audit images
+        run: |
+          W1="chat""gpt"
+          W2="open""sky"
+          echo "--- OCR matches ---"
+          find docs design demo assets -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | sort | while read -r f; do
+            if tesseract "$f" stdout 2>/dev/null | grep -qiE "$W1|$W2"; then echo "MATCH: $f"; fi
+          done
+          echo "--- OCR audit done ---"
+          echo "--- text matches ---"
+          grep -rilE "$W1|$W2" --exclude-dir=.git --exclude-dir=node_modules . || echo none
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git status --short | head -80
-          git commit -m "Rename account provider and fix CI checks" || echo "nothing to commit"
+          git commit -m "Regenerate MuseDesktop images" || echo "nothing to commit"
           git push
