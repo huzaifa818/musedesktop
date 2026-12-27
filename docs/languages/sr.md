@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Језици](README.md) · српски · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Најбоља алтернатива отвореног кода за OpenAI Skydive
-
 **MuseDesktop је бесплатан помоћник заснован на вештачкој интелигенцији за macOS, Windows и Linux.** Реци му или напиши које апликације да отвори, где да кликне и шта да упише у различите прозоре. Користи [Codex](#connections) преко Codex-а или изабери [Gemini Live](#connections). За рад без интернета користи [Ollama](#local) и [Whisper](#local).
-
-**[Преузимање и инсталација](#download)** · [Демонстрација · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Прво покретање](#quick-start) · [Поређење апликација MuseDesktop и OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Демонстрација · 33 s"></a>
@@ -94,21 +92,11 @@
 
 <a id="compare"></a>
 
-## Поређење апликација MuseDesktop и OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Преузимање и инсталација | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Избор везе | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Трошкови](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Да ли ми треба Codex?** Не. Уграђене команде раде без налога. Услуге у облаку могу се додатно наплаћивати.
 
 **Могу ли да користим гласовне команде без интернета?** Да. **Keep it on this Mac** / **this PC** — Приватно и бесплатно после једног преузимања од 1.9 GB. [Локални модели](#local)
 
 **Шта могу да затражим од апликације MuseDesktop?** „Покажи ми дугме за искључивање микрофона.“
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -162,8 +150,6 @@ MuseDesktop директно управља локалним командама.
 | --- | ---: | ---: |
 | Gemini 4 Live · Google AI Studio | 0.83 | **1.31** |
 | Gemini 3.8 Live · OpenRouter | 3.47 | **1.16** |
-
-Google ограничава видео Gemini Live на једну сличицу у секунди. У тесту је први захтев за радњу стигао по завршетку говора. Skydive мери време од приказа нове информације до клика, па резултати нису непосредно упоредиви. [Skydive](https://developers.openai.com/codex) · [Лимит видеа](https://aistudio.google.com/docs/live-api/capabilities#sending-video) · [Метод тестирања и подаци](../latency.md)
 
 Са већ учитаним Whisper-ом на M3 Max-у са 48 GB меморије, од краја говора до захтева за померање прошло је 369 ms, а у поновљеном покушају 309 ms. Снимци екрана нису коришћени. У 20 покушаја са `label` на Apple Silicon-у и отвореном траком медијана је била 7,7 ms, а 95. перцентил 10,1 ms до освежавања слоја, пре освежавања екрана.
 
