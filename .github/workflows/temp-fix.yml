@@ -20,7 +20,7 @@ jobs:
           def patch(path, pairs):
               p=pathlib.Path(path); s=p.read_text()
               for old,new in pairs:
-                  assert old in s, (path, old[:120])
+                  cands=[old, old.replace('return send','send'), old.replace('(message) => message.id','(m) => m.id'), old.replace('return send','send').replace('(message) => message.id','(m) => m.id')]; old=next((c for c in cands if c in s), old); assert old in s, (path, old[:120])
                   s=s.replace(old,new,1)
               p.write_text(s)
           patch('app/muse-provider.js', [
