@@ -1,7 +1,7 @@
 # MuseDesktop
 
 <p align="center">
-  <strong>MuseDesktop v1 — your Windows desktop assistant for Muse.</strong><br>
+  <strong>MuseDesktop v1 — your desktop assistant for Muse.</strong><br>
   Control your computer by voice or text: open apps, click, scroll, type and get answers without leaving what you are doing.
 </p>
 
@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/social.png" width="720" alt="MuseDesktop — your computer, by voice">
+  <img src="docs/social.png" width="860" alt="MuseDesktop — your computer, by voice">
 </p>
 <p align="center">
-  <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="docs/demo/musedesktop.gif" width="720" alt="MuseDesktop demo"></a>
+  <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="docs/demo/musedesktop.gif" width="360" alt="MuseDesktop demo"></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 
 | Shopping | Stargazing |
 | --- | --- |
-| [![Shopping demo](docs/demo/shopping-preview.jpg)](https://huzaifa818.github.io/musedesktop/#demo) | [![Stargazing demo](docs/demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing) |
+| <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="docs/demo/shopping-preview.jpg" width="420" alt="Shopping demo"></a> | [![Stargazing demo](docs/demo/stargazing-preview.jpg)](https://huzaifa818.github.io/musedesktop/#stargazing) |
 
 <p align="center">
   <a href="#download"><strong>Download</strong></a> ·
