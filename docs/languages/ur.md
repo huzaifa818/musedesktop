@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← زبانیں](README.md) · اردو · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — OpenAI Skydive کا بہترین اوپن سورس متبادل
-
 **MuseDesktop، macOS، Windows اور Linux کے لیے ایک مفت AI ڈیسک ٹاپ اسسٹنٹ ہے۔** اسے بول کر یا لکھ کر ایپس کھولنے، مختلف ونڈوز میں کلک کرنے اور ٹائپ کرنے کو کہیں۔ Codex کے ذریعے [Codex](#connections) استعمال کریں یا [Gemini Live](#connections) منتخب کریں۔ انٹرنیٹ کے بغیر کام کرنے کے لیے [Ollama](#local) اور [Whisper](#local) استعمال کریں۔
-
-**[ڈاؤن لوڈ](#download)** · [آواز سے خریداری · ۳۳ سیکنڈ](https://huzaifa818.github.io/musedesktop/#demo) · [پہلی بار چلائیں](#quick-start) · [MuseDesktop اور OpenAI Skydive کا موازنہ](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="آواز سے خریداری · ۳۳ سیکنڈ"></a>
@@ -95,21 +93,11 @@ Mac اور Windows میں آواز شامل ہے۔ وہاں آپ کی بات ع�
 
 <a id="compare"></a>
 
-## MuseDesktop اور OpenAI Skydive کا موازنہ
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| ڈاؤن لوڈ | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| کنکشن کا انتخاب | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [لاگت](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **کیا Codex ضروری ہے؟** نہیں۔ ایپ میں موجود کمانڈز بغیر اکاؤنٹ کے چلتی ہیں۔ کلاؤڈ سروسز کے لیے الگ فیس لگ سکتی ہے۔
 
 **کیا میں انٹرنیٹ کے بغیر آواز سے ہدایات دے سکتا ہوں؟** جی ہاں۔ **Keep it on this Mac** / **this PC** — ایک بار 1.9 GB ڈاؤن لوڈ کے بعد نجی اور مفت۔ [مقامی ماڈل چلائیں](#local)
 
 **میں MuseDesktop سے کیا کہہ سکتا ہوں؟** “مجھے مائیک بند کرنے والا بٹن دکھاؤ۔”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live اور MiniCPM Live خاموشی میں بھی مائیک اور ب�
 <a id="latency"></a>
 
 ## جواب کی رفتار
-
-فرضی ڈیسک ٹاپ میں بولتے وقت پس منظر نیلے سے سرخ ہوا۔ آٹھوں جوابات سرخ تھے۔ کنکشن اور آواز کے اختتام سے پہلی کارروائی کی درخواست تک درمیانی وقت Google Gemini 4 Live میں 0.83 اور 1.31 سیکنڈ، اور OpenRouter Gemini 3.8 Live میں 3.47 اور 1.16 تھا۔ کلک خود شامل نہیں۔ Gemini Live کی حد [ایک فریم فی سیکنڈ](https://aistudio.google.com/docs/live-api/capabilities#sending-video) ہے۔ [Skydive](https://developers.openai.com/codex) کی پیمائش تبدیلی دیکھنے اور کلک کرنے کا وقت لیتی ہے۔
 
 48 GB یادداشت والے M3 Max پر تیار Whisper سے آخری صوت کے بعد اسکرول کی درخواست میں 369 ملی سیکنڈ، دوبارہ 309 ملی سیکنڈ لگے۔ تصویر درکار نہ تھی۔ کھلی بار پر 20 مرتبہ `label` چلانے کا درمیانی وقت 7.7 ملی سیکنڈ تھا۔ جدول ہر ماڈل کی سات کوششیں، یادداشت میں تصویر سے نشان کی جانچ تک، دکھاتا ہے۔ MiniCPM نے چھ میں سے چھ بار نیا رنگ بتایا، درمیانی وقت 1.31 سیکنڈ۔ الگ آزمائش میں Memory Saver نے زیادہ سے زیادہ یادداشت 11.47 سے 9.89 GiB کر دی۔
 
