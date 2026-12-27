@@ -1,14 +1,12 @@
+> **Current release notice:** MuseDesktop 1.0.0 supports Windows 10 and Windows 11 (64-bit) only. Platform-specific instructions and downloads in this archived translation describe earlier releases. Use the [current Windows download and installation guide](../../README.md#download).
+
 [← Luqadaha](README.md) · Soomaali · [English](../../README.md)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/"><img src="../social.png" width="600" alt="MuseDesktop"></a>
 </p>
 
-# MuseDesktop — Beddelka ugu fiican ee OpenAI Skydive ee koodhkiisu furan yahay
-
 **MuseDesktop waa kaaliye AI oo bilaash ah oo ku shaqeeya macOS, Windows iyo Linux.** Cod ama qoraal ku weydii inuu furo barnaamijyo, gujiyo badhamo ama wax ku qoro daaqado kala duwan. Adeegso [Codex](#connections) adigoo maraya Codex ama dooro [Gemini Live](#connections). Si aad u shaqayso internet la’aan, adeegso [Ollama](#local) iyo [Whisper](#local).
-
-**[Soo dejiso](#download)** · [Cod ku dukaamayso · 33 s](https://huzaifa818.github.io/musedesktop/#demo) · [Bilowga](#quick-start) · [Isbarbardhigga MuseDesktop iyo OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://huzaifa818.github.io/musedesktop/#demo"><img src="../demo/musedesktop.gif" width="640" alt="Cod ku dukaamayso · 33 s"></a>
@@ -95,21 +93,11 @@ Bandhiggu wuxuu tusayaa MuseDesktop oo JB Hi-Fi ka helaya Instax Mini 13 casaan 
 
 <a id="compare"></a>
 
-## Isbarbardhigga MuseDesktop iyo OpenAI Skydive
-
-| | MuseDesktop | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
-| --- | --- | --- |
-| Soo dejiso | [macOS · Windows · Linux](#download) | [Codex · macOS 26+](https://developers.openai.com/codex) |
-| Dooro isku xidhka | [Codex · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · Codex |
-| [Kharashyada](#costs) | $0 · [MIT](../../LICENSE) | [Codex Pro · Business Premium](https://developers.openai.com/codex) |
-
 **Ma u baahanahay Codex?** Maya. Amarada ku dhex jira barnaamijka waxay shaqeeyaan xisaab la’aan. Adeegyada daruurta waxaa laga yaabaa inay lacag dheeraad ah kaa qaadaan.
 
 **Cod ma ku amri karaa anigoon internet haysan?** Haa. **Keep it on this Mac** / **this PC** — Gaar iyo bilaash kadib hal soo dejin oo 1.9 GB ah. [Moodeellada gudaha](#local)
 
 **Maxaan weydiin karaa MuseDesktop?** “I tus badhanka lagu damiyo makarafoonka.”
-
-[MuseDesktop vs. OpenAI Skydive (English)](../../README.md#musedesktop-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -160,8 +148,6 @@ Gemini Live iyo MiniCPM Live waxay wadaagaan makarafoonka iyo shaashadda weyn xi
 <a id="latency"></a>
 
 ## Xawaaraha jawaabta
-
-Tijaabo shaashad la matalay, midabka buluugga ah waxaa hadalka dhexdiisa loo rogay casaan. Siddeedda jawaaboodba casaan ayay sheegeen. Waqtiyada dhexe ee isku xidhka iyo hadalka dhammaadkiisa ilaa amarka koowaad waxay ahaayeen 0.83 iyo 1.31 s Gemini 4 Live, 3.47 iyo 1.16 s Gemini 3.8 Live ee OpenRouter. Gujinta lama tirin. Gemini Live wuxuu diraa ugu badnaan [hal sawir ilbiriqsigiiba](https://aistudio.google.com/docs/live-api/capabilities#sending-video). Tijaabada [Skydive](https://developers.openai.com/codex) waxay cabbirtaa aragtida isbeddelka ilaa gujinta.
 
 M3 Max oo 48 GB RAM leh, Whisper oo diyaar ah wuxuu amarka rogista ku jawaabay 369 ms laga bilaabo codka ugu dambeeya. Ku celintu 309 ms ayay ahayd. Sawir looma baahnayn. `label` wuxuu 20 tijaabo ku qaatay waqti dhexe oo 7.7 ms iyadoo baarku furan yahay. Jadwalku wuxuu tirinayaa toddoba isku day moodeelkiiba laga bilaabo sawirka ku jira xusuusta ilaa hubinta calaamadda. MiniCPM wuxuu midabka cusub gartay lix jeer, jawaabtuna waxay qaadatay 1.31 s. Tijaabo kale Memory Saver wuxuu xusuusta ugu badan ka dhimay 11.47 ilaa 9.89 GiB.
 
