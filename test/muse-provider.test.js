@@ -97,7 +97,11 @@ async function startBridge(bridge) {
 
 test("automatic connection requires the official extension origin", async (t) => {
   let persistedHash = null;
-  const bridge = new MuseBridge({ onTokenHash: (value) => { persistedHash = value; } });
+  const bridge = new MuseBridge({
+    onTokenHash: (value) => {
+      persistedHash = value;
+    },
+  });
   const running = await startBridge(bridge);
   t.after(running.close);
 
@@ -121,7 +125,10 @@ test("automatic connection requires the official extension origin", async (t) =>
   assert.equal(body.ok, true);
   assert.equal(body.token.length, 64);
   assert.equal(bridge.paired(), true);
-  assert.equal(persistedHash, crypto.createHash("sha256").update(body.token).digest("hex"));
+  assert.equal(
+    persistedHash,
+    crypto.createHash("sha256").update(body.token).digest("hex"),
+  );
 
   const status = await fetch(running.url + "/muse/status", {
     headers: {
