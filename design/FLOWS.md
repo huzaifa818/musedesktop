@@ -243,8 +243,8 @@ Settings opens inside the bar, one page at a time. The × on every page closes i
 | Page | Contains | Screen |
 | --- | --- | --- |
 | Settings | Eight rows, each with its current value | `settings`, `win-settings` |
-| Your AI | The selected account or provider, model, status and available controls. Muse shows its local extension bridge status and opens pairing management from **Switch AI** | `settings-ai`, `settings-ai-google` |
-| Switch AI | Offers the Muse local extension bridge plus Codex, local model, API key and own server. Selecting Muse opens the installed extension folder; the page can generate a six-digit local pairing code and refresh connection status. Pairing does not sign in to or control the Muse website. The old AI stays connected until a checked provider choice works | `settings-switch` |
+| Your AI | The account, the model, speed on Codex plans, live conversation where it exists. On a local server, **More models** lists and searches without loading any model. Switching checks only the new choice and keeps the previous model on failure | `settings-ai`, `settings-ai-google` |
+| Switch AI | Offers the four setup options. If an OpenRouter environment key is available, choosing its row checks the key before switching. The old AI stays connected until the new one works | `settings-switch` |
 | Voice | On or off, language, listen when opened. With Codex, whether speech becomes text on this computer. With any other AI, one line says who hears you | `settings-voice`, `settings-voice-codex`, `settings-voice-google` |
 | Language | Automatic, recent ones, search | `settings-language` |
 | Ask before | Only when it matters, every click and keystroke, never | `settings-ask`, `settings-ask-never` |
