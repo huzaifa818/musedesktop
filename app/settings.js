@@ -403,7 +403,9 @@ const pages = {
     const pairingMessage = h(
       "p",
       { role: "status" },
-      tr("Generate a six-digit code, open the existing Muse extension pairing page, and enter it there."),
+      tr(
+        "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.",
+      ),
     );
     const generatePairing = btn("pri", tr("Generate pairing code"), async () => {
       if (generatePairing.disabled) return;
@@ -412,7 +414,9 @@ const pages = {
       try {
         const result = await sky.invoke("musePair");
         code.textContent = result.code;
-        pairingMessage.textContent = tr("Open the existing Muse extension pairing page and enter this code. It expires in five minutes.");
+        pairingMessage.textContent = tr(
+          "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.",
+        );
       } catch (error) {
         code.textContent = tr("No pairing code available.");
         pairingMessage.textContent = tr(reason(error));
@@ -449,7 +453,11 @@ const pages = {
       prefs.provider === "muse" && pairingMessage,
       prefs.provider === "muse" && two(generatePairing, checkBridge),
       prefs.provider === "muse" &&
-        tip(tr("In Chrome, right-click the Muse extension icon and choose Connect MuseDesktop. This uses your existing Muse sign-in. Cookies and passwords are never copied.")),
+        tip(
+          tr(
+            "In Chrome, right-click the Muse extension icon and choose Connect MuseDesktop. This uses your existing Muse sign-in. Cookies and passwords are never copied.",
+          ),
+        ),
       opens("Codex", tr("Uses the plan you already have"), setup("codex")),
       opens(
         tr("On {computer}", { computer: here() }),
