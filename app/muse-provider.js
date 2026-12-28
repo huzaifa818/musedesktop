@@ -477,7 +477,8 @@ class Muse {
         const languageRule = {
           en: "For this request, reply in English.",
           ur: "For this request, use natural Urdu in Urdu script.",
-          "roman-urdu": "For this request, use natural Roman Urdu, not Urdu script.",
+          "roman-urdu":
+            "For this request, use natural Roman Urdu, not Urdu script.",
         }[detectLanguage(text)];
         const prompt = [
           instructions,
