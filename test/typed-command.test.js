@@ -111,6 +111,7 @@ function loadCommand(t, Client, driver = {}, cursor, options = {}) {
   const { sharesNames } = require("../app/providers");
   stub("../app/providers", {
     sharesNames,
+    selectedProvider: (config) => config?.provider || "codex",
     credentials: () => ({}),
     listensOnOpen: () => false,
     takeProviderEnvironment: () => ({}),

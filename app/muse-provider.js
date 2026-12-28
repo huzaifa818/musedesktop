@@ -157,11 +157,35 @@ class MuseBridge {
   }
   listen(port = PORT) {
     if (this.server) return this.server;
-    const send = (res, code, body) => {
-      res.writeHead(code, { "content-type": "application/json" });
-      res.end(JSON.stringify(body));
+    this.serverError = null;
+    const extensionOrigins = new Set([
+      "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+    ]);
+    const send = (req, res, code, body) => {
+      const origin = req.headers.origin;
+      const headers = {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        vary: "Origin",
+      };
+      if (origin && extensionOrigins.has(origin)) {
+        headers["access-control-allow-origin"] = origin;
+        headers["access-control-allow-methods"] = "GET, POST, OPTIONS";
+        headers["access-control-allow-headers"] = "Authorization, Content-Type";
+        headers["access-control-max-age"] = "600";
+      }
+      res.writeHead(code, headers);
+      res.end(body === null ? undefined : JSON.stringify(body));
     };
     this.server = http.createServer((req, res) => {
+      const origin = req.headers.origin;
+      if (origin && !extensionOrigins.has(origin))
+        return send(req, res, 403, { error: "origin_not_allowed" });
+      if (req.method === "OPTIONS") {
+        if (!origin || !extensionOrigins.has(origin))
+          return send(req, res, 403, { error: "origin_not_allowed" });
+        return send(req, res, 204, null);
+      }
       const url = new URL(req.url, "http://127.0.0.1");
       let raw = "";
       req.on("data", (c) => {
@@ -173,30 +197,30 @@ class MuseBridge {
         try {
           body = raw ? JSON.parse(raw) : {};
         } catch {
-          return send(res, 400, { error: "bad_json" });
+          return send(req, res, 400, { error: "bad_json" });
         }
         if (req.method === "POST" && url.pathname === "/pair/confirm") {
           const now = Date.now();
           const retryAfterSeconds = this.pairingLockout(now);
           if (retryAfterSeconds)
-            return send(res, 429, {
+            return send(req, res, 429, {
               error: "pairing_locked",
               retryAfterSeconds,
               message:
                 "Too many incorrect codes. Try pairing again after the lockout.",
             });
           if (!this.pairing || this.pairing.expiresAt < now)
-            return send(res, 410, { error: "pairing_expired" });
+            return send(req, res, 410, { error: "pairing_expired" });
           if (!safeEqual(hash(body.code || ""), this.pairing.codeHash)) {
             const retryAfter = this.failedPairing(now);
             if (retryAfter)
-              return send(res, 429, {
+              return send(req, res, 429, {
                 error: "pairing_locked",
                 retryAfterSeconds: retryAfter,
                 message:
                   "Too many incorrect codes. Try pairing again after the lockout.",
               });
-            return send(res, 401, {
+            return send(req, res, 401, {
               error: "pairing_code_mismatch",
               attemptsRemaining:
                 PAIRING_MAX_FAILURES - this.pairingState.failures,
@@ -208,23 +232,33 @@ class MuseBridge {
           this.pairing = null;
           this.resetPairingFailures();
           this.lastHeartbeat = now;
-          return send(res, 200, { ok: true, token });
+          return send(req, res, 200, { ok: true, token });
         }
         const token = (req.headers.authorization || "").replace(
           /^Bearer\s+/i,
           "",
         );
         if (!this.tokenHash || !safeEqual(hash(token), this.tokenHash))
-          return send(res, 401, { error: "auth_required" });
+          return send(req, res, 401, { error: "auth_required" });
         this.lastHeartbeat = Date.now();
+        if (req.method === "POST" && url.pathname === "/muse/disconnect") {
+          this.tokenHash = null;
+          this.onTokenHash?.(null);
+          this.lastHeartbeat = 0;
+          this.queue = [];
+          this.queueEpoch = crypto.randomUUID();
+          for (const id of this.waiters.keys())
+            this.handleReply(id, "Muse extension disconnected.");
+          return send(req, res, 200, { ok: true, paired: false });
+        }
         if (url.pathname === "/muse/heartbeat")
-          return send(res, 200, {
+          return send(req, res, 200, {
             ok: true,
             paired: true,
             connectionState: "connected",
           });
         if (url.pathname === "/muse/status")
-          return send(res, 200, {
+          return send(req, res, 200, {
             ok: true,
             paired: true,
             connectionState: this.status(),
@@ -233,14 +267,14 @@ class MuseBridge {
           const rawSince = url.searchParams.get("since");
           const since = rawSince === null ? 0 : Number(rawSince);
           if (!Number.isSafeInteger(since) || since < 0)
-            return send(res, 400, { error: "invalid_since" });
+            return send(req, res, 400, { error: "invalid_since" });
           const messages = this.queue.filter((m) => m.id > since);
           const latestId = this.nextId - 1;
           const oldestId = this.queue[0]?.id ?? latestId + 1;
           const cursor = messages.length
             ? messages[messages.length - 1].id
             : Math.max(since, latestId);
-          return send(res, 200, {
+          return send(req, res, 200, {
             ok: true,
             queueEpoch: this.queueEpoch,
             messages,
@@ -252,8 +286,10 @@ class MuseBridge {
           });
         }
         if (url.pathname === "/muse/reply")
-          return send(res, 200, { ok: this.handleReply(body.id, body.text) });
-        return send(res, 404, { error: "not_found" });
+          return send(req, res, 200, {
+            ok: this.handleReply(body.id, body.text),
+          });
+        return send(req, res, 404, { error: "not_found" });
       });
     });
     const server = this.server;
@@ -287,14 +323,51 @@ function parseActions(reply) {
     return { text, actions: [] };
   }
 }
-const detectLanguage = (text) =>
-  /\b(karo|banao|kholo|mujhe|mera|desktop par|nahi|haan)\b/i.test(String(text))
-    ? "roman-urdu"
-    : "en";
-
+const romanUrduWords = [
+  "karo",
+  "kar do",
+  "krdo",
+  "banao",
+  "kholo",
+  "mujhe",
+  "mera",
+  "meri",
+  "mere",
+  "desktop par",
+  "nahi",
+  "nahin",
+  "haan",
+  "hai",
+  "hain",
+  "hy",
+  "karna",
+  "krna",
+  "chahiye",
+  "batao",
+  "btao",
+  "dikhao",
+  "kya",
+  "kaise",
+  "kahan",
+  "theek",
+  "acha",
+  "yar",
+  "yr",
+];
+const romanUrduPattern = new RegExp(
+  "\\b(?:" + romanUrduWords.join("|") + ")\\b",
+  "i",
+);
+const detectLanguage = (text) => {
+  const value = String(text);
+  if (/[\u0600-\u06FF]/u.test(value)) return "ur";
+  return romanUrduPattern.test(value) ? "roman-urdu" : "en";
+};
 const instructions = [
   "You are Muse inside MuseDesktop, controlling this Windows desktop.",
-  "Reply in the same language as the request: Roman Urdu for Roman Urdu, English for English.",
+  "Answer in text only. Never speak, play generated audio, create voice replies or send voice notes.",
+  "Use the same language and writing system as the user’s latest request: English, Urdu script, or Roman Urdu.",
+  "Do not turn a question into an action. Only perform actions the user actually requested.",
   "To act, include exactly one fenced block:",
   "```musedesktop-actions",
   '[{"action":"open","text":"chrome","effect":"none"}]',
@@ -370,6 +443,12 @@ class Muse {
         }
         audio = null;
       }
+      if (this.bridge.serverError)
+        throw Error(
+          this.bridge.serverError.code === "EADDRINUSE"
+            ? "Port 8766 is already in use. Close the other app using it, then restart MuseDesktop."
+            : "The local extension bridge could not start. Restart MuseDesktop and try again.",
+        );
       if (!this.bridge.paired()) {
         const code = this.bridge.startPairing();
         throw Error(
@@ -394,8 +473,15 @@ class Muse {
           image = null;
         }
         if (turn.signal.aborted) return;
+        const languageRule = {
+          en: "For this request, reply in English.",
+          ur: "For this request, use natural Urdu in Urdu script.",
+          "roman-urdu":
+            "For this request, use natural Roman Urdu, not Urdu script.",
+        }[detectLanguage(text)];
         const prompt = [
           instructions,
+          languageRule,
           this.preferences || "",
           "Request: " + text,
           note ? "Previous result: " + note : "",

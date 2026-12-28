@@ -1,4 +1,6 @@
 const { spawn } = require("node:child_process");
+// Generate the current brand assets before any Electron window or tray is created.
+require("./assets");
 const { usesX11Overlay } = require("../app/gnome");
 // Windows needs its screen helper built first. That takes about a second, once.
 require("./windows-helper").build();

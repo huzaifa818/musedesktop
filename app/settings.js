@@ -96,12 +96,22 @@ window.addEventListener("focus", () => {
 
 function aiLine() {
   if (!prefs.configured) return tr("Not set up yet");
+  if (prefs.provider === "muse")
+    return tr("Muse extension") + " · " + aiStatus();
   const name = modelName(prefs.model);
   return tr(serviceName(prefs.provider)) + (name ? ", " + name : "");
 }
 function aiStatus() {
   const id = prefs.provider;
   if (id === "codex") return tr("Signed in");
+  if (id === "muse")
+    return prefs.museBridgeError
+      ? tr("Local bridge unavailable")
+      : prefs.museStatus === "connected"
+        ? tr("Extension connected")
+        : prefs.musePaired
+          ? tr("Paired · waiting for extension")
+          : tr("Extension not paired");
   if (["here", "ollama", "studio", "minicpm"].includes(id))
     return tr("On {computer}", { computer: here() });
   const saved = prefs.credentials[id];
@@ -239,12 +249,21 @@ const pages = {
   ai() {
     const service = serviceFor(prefs.provider);
     const chat = prefs.provider === "codex";
-    const list = chat
-      ? chatModels.map((m) => ({ ...m, connection: "codex" }))
-      : (service?.models || []).filter((m) => !m.live || m.id === prefs.model);
+    const list =
+      prefs.provider === "muse"
+        ? []
+        : chat
+          ? chatModels.map((m) => ({ ...m, connection: "codex" }))
+          : (service?.models || []).filter(
+              (m) => !m.live || m.id === prefs.model,
+            );
     const current = prefs.provider + " " + prefs.model;
     const key = (m) => m.connection + " " + m.id;
-    if (prefs.model && !list.some((m) => key(m) === current))
+    if (
+      prefs.provider !== "muse" &&
+      prefs.model &&
+      !list.some((m) => key(m) === current)
+    )
       list.push({
         connection: prefs.provider,
         id: prefs.model,
@@ -259,7 +278,7 @@ const pages = {
         "switch",
         name,
         prefs.configured ? aiStatus() : tr("Not set up yet"),
-        { value: tr("Switch") },
+        { value: tr(prefs.provider === "muse" ? "Manage" : "Switch") },
       ),
       list.length > 0 && h(".lab", null, tr("Model")),
       list.length > 0 &&
@@ -378,7 +397,90 @@ const pages = {
           }
         }),
       );
+    const bridgeState = () =>
+      prefs.museBridgeError
+        ? tr("Local bridge unavailable")
+        : prefs.museStatus === "connected"
+          ? tr("Extension connected")
+          : prefs.musePaired
+            ? tr("Paired · waiting for extension")
+            : tr("Extension not paired");
+    const code = h(
+      "p",
+      { "aria-live": "polite" },
+      tr("No pairing code generated."),
+    );
+    const pairingMessage = h(
+      "p",
+      { role: "status" },
+      tr(
+        "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.",
+      ),
+    );
+    let generatingPairing = false;
+    const generatePairing = opens(
+      tr("Generate pairing code"),
+      tr(
+        "Create a six-digit code and enter it in the existing Muse extension pairing page.",
+      ),
+      quietly(async () => {
+        if (generatingPairing) return;
+        generatingPairing = true;
+        code.textContent = tr("Generating…");
+        try {
+          const result = await sky.invoke("musePair");
+          code.textContent = result.code;
+          pairingMessage.textContent = tr(
+            "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.",
+          );
+        } catch (error) {
+          code.textContent = tr("No pairing code available.");
+          pairingMessage.textContent = tr(reason(error));
+        } finally {
+          generatingPairing = false;
+        }
+      }),
+    );
+    const checkBridge = opens(
+      tr("Check connection"),
+      tr("Refresh the local Muse extension connection status."),
+      quietly(async () => {
+        try {
+          applyPrefs(await sky.invoke("settings"));
+        } catch (error) {
+          pairingMessage.textContent = tr(reason(error));
+        }
+      }),
+    );
+    const chooseMuse = quietly(async () => {
+      await connect("muse", "muse-extension");
+    });
     return [
+      opens(
+        tr("Muse extension"),
+        tr(
+          "Use the Muse extension already installed in Chrome. No second extension is needed.",
+        ),
+        chooseMuse,
+        { value: tr(prefs.provider === "muse" ? "Selected" : "Connect") },
+      ),
+      prefs.provider === "muse" &&
+        row(
+          tr("Connection status"),
+          tr("The bridge only pairs Chrome with this PC."),
+          bridgeState(),
+          prefs.museStatus === "connected" ? "ok" : "no",
+        ),
+      prefs.provider === "muse" && h(".lab", null, tr("Pairing")),
+      prefs.provider === "muse" && code,
+      prefs.provider === "muse" && pairingMessage,
+      prefs.provider === "muse" && two(generatePairing, checkBridge),
+      prefs.provider === "muse" &&
+        tip(
+          tr(
+            "In Chrome, right-click the Muse extension icon and choose Connect MuseDesktop. This uses your existing Muse sign-in. Cookies and passwords are never copied.",
+          ),
+        ),
       opens("Codex", tr("Uses the plan you already have"), setup("codex")),
       opens(
         tr("On {computer}", { computer: here() }),

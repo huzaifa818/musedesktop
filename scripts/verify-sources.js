@@ -7,7 +7,7 @@ const asar = require("@electron/asar");
 // including the Python helper that runs outside Electron on GNOME.
 function verifySources(archive, project, external = []) {
   const expected = new Set();
-  for (const dir of ["app", "assets", "extension"]) {
+  for (const dir of ["app", "assets"]) {
     for (const name of readdirSync(join(project, dir), { recursive: true })) {
       const path = join(dir, name);
       if (/(^|[\\/])(\.|__pycache__[\\/])/.test(name)) continue;
@@ -35,7 +35,7 @@ function verifySources(archive, project, external = []) {
   for (const entry of entries) {
     if (privateName.test(entry))
       throw Error("Private file in package: " + entry);
-    if (!/^\/(app|assets|extension)\//.test(entry)) continue;
+    if (!/^\/(app|assets)\//.test(entry)) continue;
     const path = normalize(entry.slice(1));
     const info = asar.statFile(archive, path, false);
     if (info.files) continue;

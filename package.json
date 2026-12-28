@@ -10,8 +10,8 @@
     "start": "node scripts/start.js",
     "cli": "node bin/musedesktop-cli.js",
     "test": "node --test",
-    "pack": "npm run servers && electron-builder --win --dir --config.appId=com.musedesktop.app.dev",
-    "dist": "npm run servers && electron-builder --win nsis zip --x64 --publish never",
+    "pack": "node scripts/assets.js && npm run servers && electron-builder --win --dir --config.appId=com.musedesktop.app.dev",
+    "dist": "node scripts/assets.js && npm run servers && electron-builder --win nsis zip --x64 --publish never",
     "servers": "node scripts/whisper.js && node scripts/llama.js && node scripts/windows-helper.js",
     "servers:arm64": "node scripts/whisper.js --arm64 && node scripts/llama.js --arm64",
     "whisper": "node scripts/whisper.js",
@@ -34,17 +34,18 @@
     "test:scroll": "node scripts/start.js scripts/check-scroll.js",
     "results": "node scripts/results.js",
     "post": "node scripts/post.js",
-    "assets": "node scripts/assets.js && node scripts/start.js scripts/covers.js",
+    "assets": "node scripts/start.js scripts/covers.js",
     "demo-previews": "node scripts/start.js scripts/demo-previews.js",
     "screenshots": "node scripts/start.js scripts/screenshots.js",
-    "costs": "node scripts/costs.js"
+    "costs": "node scripts/costs.js",
+    "pretest": "node scripts/assets.js",
+    "precheck": "node scripts/assets.js"
   },
   "build": {
     "appId": "com.musedesktop.app",
     "files": [
       "app/**",
       "assets/**",
-      "extension/**",
       "!node_modules/@tesseract.js-data/eng/4.0.0/**"
     ],
     "npmRebuild": false,
@@ -98,11 +99,11 @@
       "files": [
         "app/**",
         "assets/**",
-        "extension/**",
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@koromix/koffi-darwin-*/**",
         "!node_modules/@koromix/koffi-linux-*/**"
-      ]
+      ],
+      "icon": "assets/icon.ico"
     },
     "icon": "assets/icon.png",
     "afterPack": "./scripts/verify-package.js",
