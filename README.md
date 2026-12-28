@@ -86,18 +86,17 @@ These commands do not need an AI account or an API key.
 
 ## Muse browser extension
 
-The bundled Chrome extension pairs Chrome with MuseDesktop through a local-only bridge at `127.0.0.1:8766`. It does not need an API key and does not read or change browser cookies.
+The bundled Chrome extension connects MuseDesktop to Muse through a local bridge at 127.0.0.1:8766. It does not need an API key and does not read or change browser cookies.
 
-**Important limitation:** pairing does not sign in to the Muse website or control its page. The current popup is a manual text relay: MuseDesktop places a request in the popup queue, and you copy the request into the Muse page and paste Muse's text reply back into the popup. Automatic website login and page interaction are not implemented yet.
+1. Open MuseDesktop and go to **Settings → Your AI**.
+2. Select the **Muse extension** connection.
+3. Open chrome://extensions in Chrome and enable **Developer mode**.
+4. Choose **Load unpacked** and select the repository's extension/ folder.
+5. Open the **MuseDesktop Bridge** extension, enter the six-digit code displayed in MuseDesktop Settings, and choose **Pair and auto-connect**.
 
-1. Open MuseDesktop and go to **Settings → Your AI → Switch AI → Muse extension**.
-2. Choose **Open extension folder**. In Chrome, open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the opened `extension` folder.
-3. In MuseDesktop Settings, choose **Generate pairing code**.
-4. Open the **MuseDesktop Bridge** extension, enter the six-digit code, and choose **Pair and auto-connect**.
+Pairing is one-time. The extension stores its bridge token in Chrome's local extension storage and reconnects when MuseDesktop is running. Pairing attempts are rate-limited. If you reach the temporary lockout, wait for the timer shown by the extension before trying again.
 
-Pairing is saved in Chrome's local extension storage and reconnects when MuseDesktop is running. Pairing attempts are rate-limited. A code expires after five minutes. Use **Check connection** in MuseDesktop Settings to refresh its status.
-
-To disconnect, remove the extension or clear its stored connection from the browser extension settings. The bridge uses localhost only; it does not copy website cookies, passwords or account tokens.
+To disconnect, remove the extension or clear its stored connection from the browser extension settings.
 
 ## Privacy and control
 
