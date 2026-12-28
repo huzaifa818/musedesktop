@@ -2915,7 +2915,8 @@ Object.assign(simplifiedChinese, {
     "正在等待官方 Muse 扩展程序重新连接。",
   "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.":
     "请在 Chrome 中保留官方 Muse 扩展程序并登录 Muse。它会自动连接。",
-  "The official extension connects securely to this PC.": "官方扩展程序会安全地连接到这台电脑。",
+  "The official extension connects securely to this PC.":
+    "官方扩展程序会安全地连接到这台电脑。",
   "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.":
     "请在 Chrome 中启用官方 Muse 扩展程序并保持 Muse 登录状态。MuseDesktop 会使用现有浏览器会话，不会复制 Cookie 或密码。",
 });
@@ -2939,7 +2940,8 @@ Object.assign(traditionalChinese, {
     "正在等待官方 Muse 擴充功能重新連線。",
   "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.":
     "請在 Chrome 中保留官方 Muse 擴充功能並登入 Muse。它會自動連線。",
-  "The official extension connects securely to this PC.": "官方擴充功能會安全地連線到這台電腦。",
+  "The official extension connects securely to this PC.":
+    "官方擴充功能會安全地連線到這台電腦。",
   "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.":
     "請在 Chrome 中啟用官方 Muse 擴充功能並保持 Muse 登入狀態。MuseDesktop 會使用現有的瀏覽器工作階段，不會複製 Cookie 或密碼。",
 });
