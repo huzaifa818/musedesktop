@@ -161,6 +161,7 @@ class MuseBridge {
     const extensionOrigins = new Set([
       "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
       "chrome-extension://caidcaemelnpopmfhimlhcnnhahccjmd",
+      "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
     ]);
     const send = (req, res, code, body) => {
       const origin = req.headers.origin;
