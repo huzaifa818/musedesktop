@@ -1155,13 +1155,6 @@ handle("musePair", async () => {
   const code = bridge.startPairing();
   return { code, expiresAt: bridge.pairing.expiresAt };
 });
-handle("openMuseExtension", async () => {
-  const extensionId = "peepoimgofiaeppbeoipiemipdgfofhf";
-  const url =
-    "chrome-extension://" + extensionId + "/musedesktop-connect.html";
-  await shell.openExternal(url);
-  return true;
-});
 // Connect only after the service accepted the key. Until then, the AI that
 // worked before stays in place. Only the latest choice can replace it.
 let connectionRequest = 0;
