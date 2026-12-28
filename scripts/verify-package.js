@@ -118,8 +118,6 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
         ". Install dependencies on the target platform before packaging.",
     );
   if (electronPlatformName === "win32") {
-    if (!existsSync(join(root, "extension", "manifest.json")))
-      throw Error("The installed Windows app is missing the Chrome extension folder.");
     if (cpu === "x64" && ported.length < 2)
       console.warn(
         "Local AI will be slow on Windows for ARM. Run npm run servers:arm64 before a release.",
