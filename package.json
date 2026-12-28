@@ -44,7 +44,6 @@
     "files": [
       "app/**",
       "assets/**",
-      "extension/**",
       "!node_modules/@tesseract.js-data/eng/4.0.0/**"
     ],
     "npmRebuild": false,
@@ -98,7 +97,6 @@
       "files": [
         "app/**",
         "assets/**",
-        "extension/**",
         "!node_modules/@tesseract.js-data/eng/4.0.0/**",
         "!node_modules/@koromix/koffi-darwin-*/**",
         "!node_modules/@koromix/koffi-linux-*/**"
@@ -108,11 +106,7 @@
     "afterPack": "./scripts/verify-package.js",
     "artifactName": "MuseDesktop-${version}-win-${arch}.${ext}",
     "extraResources": [
-      "LICENSE",
-      {
-        "from": "extension",
-        "to": "extension"
-      }
+      "LICENSE"
     ],
     "compression": "normal",
     "nsis": {
