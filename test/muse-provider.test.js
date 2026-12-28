@@ -3,7 +3,7 @@ const assert = require("node:assert");
 const {
   MuseBridge,
   parseActions,
-  detectLanguage,
+  detectLanguage, BRIDGE_EXTENSION_ID, BRIDGE_ORIGIN, BRIDGE_EDGE_ORIGIN, PORT,
 } = require("../app/muse-provider");
 const { reviewLevel } = require("../app/providers");
 test("muse bridge queues and resolves text replies", async () => {
@@ -95,7 +95,7 @@ async function startBridge(bridge) {
   };
 }
 
-test("automatic connection requires the official extension origin", async (t) => {
+test("bridge diagnostics name the expected extension origin and port", () => { assert.equal(BRIDGE_EXTENSION_ID, "jnakhhjmpmoohbjgfccbccfoifnmbdjd"); assert.equal(BRIDGE_ORIGIN, "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd"); assert.equal(BRIDGE_EDGE_ORIGIN, "extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd"); const diagnostics = new MuseBridge({}).diagnostics(); assert.equal(diagnostics.port, PORT); assert.deepEqual(diagnostics.expectedOrigins, [BRIDGE_ORIGIN, BRIDGE_EDGE_ORIGIN]); assert.equal(diagnostics.listening, false); assert.equal(diagnostics.lastHandshake, null); }); test("bridge answers Chrome private-network preflight for the extension origin", async (t) => { const bridge = new MuseBridge({}); const running = await startBridge(bridge); t.after(running.close); const response = await fetch(`${running.url}/pair/auto`, { method: "OPTIONS", headers: { origin: BRIDGE_ORIGIN, "access-control-request-method": "POST", "access-control-request-headers": "authorization, content-type, x-muse-bridge", "access-control-request-private-network": "true" } }); assert.equal(response.status, 204); assert.equal(response.headers.get("access-control-allow-origin"), BRIDGE_ORIGIN); assert.equal(response.headers.get("access-control-allow-private-network"), "true"); assert.match(response.headers.get("access-control-allow-headers"), /x-muse-bridge/i); }); test("bridge records a rejected handshake origin for diagnostics", async (t) => { const bridge = new MuseBridge({}); const running = await startBridge(bridge); t.after(running.close); const response = await fetch(`${running.url}/pair/auto`, { method: "POST", headers: { origin: "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "content-type": "application/json" }, body: "{}" }); assert.equal(response.status, 403); assert.equal(bridge.diagnostics().lastHandshake.result, "rejected-origin"); }); test("Edge and Chrome bridge builds pair without invalidating each other", async (t) => { const bridge = new MuseBridge({}); const running = await startBridge(bridge); t.after(running.close); const pair = async (origin) => { const response = await fetch(`${running.url}/pair/auto`, { method: "POST", headers: { origin, "content-type": "application/json" }, body: "{}" }); assert.equal(response.status, 200); return (await response.json()).token; }; const edgeToken = await pair(BRIDGE_EDGE_ORIGIN); const chromeToken = await pair(BRIDGE_ORIGIN); assert.notEqual(edgeToken, chromeToken); for (const [origin, token] of [[BRIDGE_EDGE_ORIGIN, edgeToken], [BRIDGE_ORIGIN, chromeToken]]) { const status = await fetch(`${running.url}/muse/status`, { headers: { origin, authorization: `Bearer ${token}` } }); assert.equal(status.status, 200); } }); test("automatic connection requires the bridge extension origin", async (t) => {
   let persistedHash = null;
   const bridge = new MuseBridge({
     onTokenHash: (value) => {
