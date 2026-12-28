@@ -93,6 +93,15 @@ const { OpenAI, Google } = require("./openai");
 const { TrustedRouter, trustedRouterModels } = require("./trustedrouter");
 const { Muse, MuseBridge } = require("./muse-provider");
 const {
+  isNativeHostLaunch,
+  registerNativeHost,
+  runNativeHost,
+} = require("./native-host");
+if (isNativeHostLaunch(process.argv)) {
+  runNativeHost();
+  return;
+}
+const {
   takeProviderEnvironment,
   selectedProvider,
   modelSettings,
@@ -210,9 +219,17 @@ let museBridge;
 function getMuseBridge() {
   museBridge ??= new MuseBridge({
     tokenHash: config.museTokenHash || null,
+    tokenHashes: Array.isArray(config.museTokenHashes)
+      ? config.museTokenHashes
+      : [],
     onTokenHash: (museTokenHash) => write({ ...config, museTokenHash }),
+    onTokenHashes: (museTokenHashes) => write({ ...config, museTokenHashes }),
   });
   museBridge.listen();
+  registerNativeHost({
+    exePath: process.execPath,
+    manifestDir: app.getPath("userData"),
+  }).catch(() => {});
   return museBridge;
 }
 // The choice may have been saved before this AI stopped getting names.
@@ -931,7 +948,8 @@ function settings() {
     updatesItself: updates.installs(),
     updateProgress,
     provider: connection,
-    musePaired: Boolean(config.museTokenHash),
+    musePaired: Boolean(config.museTokenHash || config.museTokenHashes?.length),
+    museBridgeDiagnostics: museBridge?.diagnostics() || null,
     museStatus:
       museBridge?.status() ||
       (config.museTokenHash ? "reconnecting" : "waiting"),

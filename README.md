@@ -35,10 +35,10 @@ MuseDesktop is an open-source Windows desktop assistant. Bring up its compact ba
 
 **Supported platform:** Windows 10 and Windows 11, 64-bit.
 
-| Package | Use it when | Download |
-| --- | --- | --- |
-| **Setup installer** | You want a normal per-user Windows installation, Start menu shortcut, and automatic update support. | [MuseDesktop 1.0.2 Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.2/MuseDesktop-1.0.2-win-x64-Setup.exe) |
-| **Portable archive** | You want to extract the app and run it without installing it. | [MuseDesktop 1.0.2 Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.2/MuseDesktop-1.0.2-win-x64.zip) |
+| Package              | Use it when                                                                                         | Download                                                                                                                                 |
+| -------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Setup installer**  | You want a normal per-user Windows installation, Start menu shortcut, and automatic update support. | [MuseDesktop 1.0.2 Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.2/MuseDesktop-1.0.2-win-x64-Setup.exe) |
+| **Portable archive** | You want to extract the app and run it without installing it.                                       | [MuseDesktop 1.0.2 Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.2/MuseDesktop-1.0.2-win-x64.zip)    |
 
 Verify a download against the [SHA-256 checksums](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.2/SHA256SUMS). Release files and notes are published on the [GitHub Releases page](https://github.com/huzaifa818/musedesktop/releases).
 
@@ -82,12 +82,12 @@ These commands do not need an AI account or an API key.
 - **Desktop navigation:** open supported apps and folders, switch tabs, scroll, zoom, click, and type.
 - **Screen understanding:** let a connected model inspect the current screen when a task needs visual context.
 - **Local commands:** common navigation and labelling tasks run on your PC.
-- **AI connections:** use the official Muse browser extension (it connects automatically — no pairing code), a supported account, an API key, or a compatible server you control.
+- **AI connections:** use the Muse bridge extension (huzaifa818/Muse-Extension in Edge or Chrome, signed in to Muse; it connects through the native-messaging host `com.musedesktop.bridge` MuseDesktop registers for both browsers — the unmodified official Web Store extension has no localhost handshake and cannot connect by itself — no pairing code), a supported account, an API key, or a compatible server you control.
 - **Local processing:** use the bundled speech recognition and local model options where supported by your Windows hardware.
 - **Action review:** configure access levels and approve sensitive operations before they run.
 - **Stop controls:** interrupt a task from the bar or press **Esc**.
 
-## Architecture
+## Muse extension bridge Load huzaifa818/Muse-Extension in Edge and/or Chrome (same extension ID `jnakhhjmpmoohbjgfccbccfoifnmbdjd`; Chrome origin `chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd`, Edge origin `extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd`) and sign in to Muse there. Run MuseDesktop once so it registers the native-messaging host `com.musedesktop.bridge` for both browsers, then reload the extension and keep the browser open. The extension prefers native messaging and falls back to the local bridge at `127.0.0.1:8766`. Edge and Chrome pair separately and can stay connected at the same time. If Settings says not connected, its diagnostics line shows the bridge port, expected origins, and whether any handshake arrived or was rejected. Voice input stays enabled; Muse job replies are text plus full laptop-control actions (open, move, click, double_click, right_click, scroll, press, type, wait, label, box, zoom, line, copy_region, record). ## Architecture
 
 MuseDesktop separates the user interface, task planning, AI connections, and Windows execution. Common commands stay local, an AI connection is used only when a request needs it, and every desktop capability is gated by the permissions you choose in Settings.
 
@@ -100,10 +100,10 @@ flowchart TB
   core --> screen["Screen understanding<br/>visual context when a task needs it"]
   core --> control["Windows desktop control<br/>apps · windows · tabs · clicking · typing"]
   core --> ai{"AI connection"}
-  ai --> ext["Official Muse Chrome extension<br/>automatic local bridge · no pairing code"]
+  ai --> ext["Muse bridge extension in Edge/Chrome<br/>native messaging com.musedesktop.bridge · no pairing code"]
   ai --> hosted["Supported account, API key,<br/>or a server you control"]
   ai --> localai["Local AI<br/>where your hardware supports it"]
-  ext --> muse["Muse in Chrome<br/>session and cookies stay in Chrome"]
+  ext --> muse["Muse in Edge/Chrome<br/>session and cookies stay in the browser"]
   control --> windows["Windows 10 / 11<br/>applications and folders"]
 
   classDef primary fill:#1767d6,color:#ffffff,stroke:#0f4c9c,stroke-width:2px
@@ -116,21 +116,21 @@ flowchart TB
   class settings guard
 ```
 
-| Layer | Responsibility |
-| --- | --- |
-| **Interface** | The compact bar, tray menu, voice and text input, Settings, and Stop controls. |
-| **Desktop core** | Interprets each request, decides whether it can run locally, plans the steps, and applies your permission settings before anything executes. |
-| **AI connection** | Provides model reasoning through the official Muse extension, a supported account, an API key, your own server, or local AI. |
-| **Execution** | Carries out approved actions on Windows: opening apps and folders, switching windows and tabs, scrolling, clicking, and typing. |
-| **Safety boundary** | Sensitive actions can require approval, the local bridge accepts only the official Muse extension, and a task can be stopped at any time. |
+| Layer               | Responsibility                                                                                                                                             |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Interface**       | The compact bar, tray menu, voice and text input, Settings, and Stop controls.                                                                             |
+| **Desktop core**    | Interprets each request, decides whether it can run locally, plans the steps, and applies your permission settings before anything executes.               |
+| **AI connection**   | Provides model reasoning through the Muse bridge extension (Edge/Chrome, native messaging), a supported account, an API key, your own server, or local AI. |
+| **Execution**       | Carries out approved actions on Windows: opening apps and folders, switching windows and tabs, scrolling, clicking, and typing.                            |
+| **Safety boundary** | Sensitive actions can require approval, the local bridge accepts only the Muse bridge extension, and a task can be stopped at any time.                    |
 
 A typical request flows through the layers in order: you speak or type in the bar, the core first tries a local command, it asks the selected AI connection only when reasoning or screen context is needed, and the resulting actions run on Windows only within the permissions you have set.
 
 ## Muse browser extension
 
-The official Muse Chrome extension connects MuseDesktop to Muse automatically through a local bridge at 127.0.0.1:8766. There is no pairing code to enter and no API key is needed. The extension does not read or change browser cookies, and your Muse session stays inside Chrome.
+The Muse bridge extension in Edge or Chrome via native messaging (com.musedesktop.bridge), with localhost fallback connects MuseDesktop to Muse automatically through a local bridge at 127.0.0.1:8766. There is no pairing code to enter and no API key is needed. The extension does not read or change browser cookies, and your Muse session stays inside Chrome.
 
-1. Install the official Muse extension in Chrome, make sure it is enabled, and sign in to Muse in Chrome.
+1. Install the Muse bridge extension in Chrome, make sure it is enabled, and sign in to Muse in Edge/Chrome.
 2. Open MuseDesktop and go to **Settings → Your AI**.
 3. Select the **Muse extension** connection.
 4. Keep MuseDesktop and Chrome running. The extension connects and reconnects automatically, and MuseDesktop shows the connection status in Settings.
@@ -147,7 +147,7 @@ MuseDesktop is designed to keep desktop access visible and controllable.
 - **Sensitive actions:** actions that send, buy, delete, move, run, or record can require your approval before execution.
 - **Screen access:** screen content is used when a request needs visual context or when you explicitly start a live session.
 - **Local speech:** when local speech recognition is selected, the speech-to-text work runs on your PC. A hosted AI provider may still receive the text or screen information needed to answer.
-- **Browser bridge:** the local bridge accepts only the official Muse extension. Your Muse session, cookies, and account credentials stay inside Chrome and are not copied to MuseDesktop.
+- **Browser bridge:** the local bridge accepts only the Muse bridge extension. Your Muse session, cookies, and account credentials stay inside Chrome and are not copied to MuseDesktop.
 - **Stop at any time:** use **Stop** in the bar or tray. Do not leave an automated task unattended until you understand what it can do.
 
 Read [SECURITY.md](SECURITY.md) and the in-app privacy settings before connecting accounts, sharing a screen, or allowing desktop actions.
@@ -156,13 +156,13 @@ Read [SECURITY.md](SECURITY.md) and the in-app privacy settings before connectin
 
 MuseDesktop supports several ways to provide AI:
 
-| Connection | What it does | What you need |
-| --- | --- | --- |
-| **Muse extension** | Connects to Muse through the official Muse Chrome extension. | The official Muse extension in Chrome. It connects automatically — no pairing code. |
-| **Your account** | Uses a supported account connection. | Sign-in to that provider. |
-| **API key** | Sends a request to your selected hosted provider. | Your own provider API key. |
-| **Your own server** | Connects to a compatible server you control. | Server URL and, if required, an API key. |
-| **Local AI** | Runs supported speech and model components on your PC. | Available disk space and suitable hardware. |
+| Connection          | What it does                                                                                                                                 | What you need                                                                             |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| **Muse extension**  | Connects to Muse through the Muse bridge extension in Edge or Chrome via native messaging (com.musedesktop.bridge), with localhost fallback. | The Muse bridge extension in Edge or Chrome. It connects automatically — no pairing code. |
+| **Your account**    | Uses a supported account connection.                                                                                                         | Sign-in to that provider.                                                                 |
+| **API key**         | Sends a request to your selected hosted provider.                                                                                            | Your own provider API key.                                                                |
+| **Your own server** | Connects to a compatible server you control.                                                                                                 | Server URL and, if required, an API key.                                                  |
+| **Local AI**        | Runs supported speech and model components on your PC.                                                                                       | Available disk space and suitable hardware.                                               |
 
 You can change the selected connection later in **Settings → Your AI**. Review the provider's own data-handling and billing terms before using a hosted connection.
 
@@ -186,14 +186,14 @@ npm start
 
 ### Useful commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm run check` | Check formatting and run the automated test suite. |
-| `npm run smoke` | Launch the desktop app in an isolated test profile. |
-| `npm run smoke:browser` | Run browser interaction smoke tests. |
-| `npm run audit:deps` | Check the dependency tree, package advisories, and registry signatures. |
-| `npm run pack` | Build and inspect an unpacked Windows app. |
-| `npm run dist` | Build the Windows Setup installer and portable ZIP. |
+| Command                 | Purpose                                                                 |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `npm run check`         | Check formatting and run the automated test suite.                      |
+| `npm run smoke`         | Launch the desktop app in an isolated test profile.                     |
+| `npm run smoke:browser` | Run browser interaction smoke tests.                                    |
+| `npm run audit:deps`    | Check the dependency tree, package advisories, and registry signatures. |
+| `npm run pack`          | Build and inspect an unpacked Windows app.                              |
+| `npm run dist`          | Build the Windows Setup installer and portable ZIP.                     |
 
 The release workflow also creates latest.yml, which is used by the Windows auto-updater, and a SHA256SUMS file for the published downloads.
 

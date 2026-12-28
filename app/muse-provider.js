@@ -8,27 +8,58 @@ const { validate, maxRounds, LocalCommands } = require("./commands");
 const { View } = require("./zoom");
 
 const PORT = Number(process.env.MUSEDESKTOP_PORT || 8766);
+const BRIDGE_EXTENSION_ID = "jnakhhjmpmoohbjgfccbccfoifnmbdjd";
+const BRIDGE_ORIGIN = `chrome-extension://${BRIDGE_EXTENSION_ID}`;
+const BRIDGE_EDGE_ORIGIN = `extension://${BRIDGE_EXTENSION_ID}`;
+const BRIDGE_ORIGINS = [BRIDGE_ORIGIN, BRIDGE_EDGE_ORIGIN];
 const hash = (v) => crypto.createHash("sha256").update(String(v)).digest("hex");
 const safeEqual = (a, b) =>
   a.length === b.length &&
   crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 class MuseBridge {
-  constructor({ tokenHash = null, onTokenHash = null } = {}) {
+  constructor({
+    tokenHash = null,
+    tokenHashes = [],
+    onTokenHash = null,
+    onTokenHashes = null,
+  } = {}) {
     this.queue = [];
     this.queueEpoch = crypto.randomUUID();
     this.waiters = new Map();
     this.tokenHash = tokenHash;
+    this.tokenHashes = new Set([tokenHash, ...tokenHashes].filter(Boolean));
     this.onTokenHash = onTokenHash;
+    this.onTokenHashes = onTokenHashes;
     this.lastHeartbeat = 0;
     this.server = null;
     this.nextId = 1;
   }
   paired() {
-    return Boolean(this.tokenHash);
+    return this.tokenHashes.size > 0;
   }
   connected() {
     return this.paired() && Date.now() - this.lastHeartbeat < 5 * 60_000;
+  }
+  recordHandshake(req, result) {
+    this.lastHandshake = {
+      at: new Date().toISOString(),
+      origin: req.headers.origin || null,
+      result,
+    };
+  }
+  diagnostics() {
+    return {
+      port: PORT,
+      extensionId: BRIDGE_EXTENSION_ID,
+      expectedOrigin: BRIDGE_ORIGIN,
+      expectedOrigins: BRIDGE_ORIGINS,
+      listening: Boolean(this.server?.listening),
+      serverError: this.serverError?.message || null,
+      paired: this.paired(),
+      connected: this.connected(),
+      lastHandshake: this.lastHandshake || null,
+    };
   }
   status() {
     return this.connected()
@@ -87,9 +118,7 @@ class MuseBridge {
   listen(port = PORT) {
     if (this.server) return this.server;
     this.serverError = null;
-    const extensionOrigins = new Set([
-      "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
-    ]);
+    const extensionOrigins = new Set([...BRIDGE_ORIGINS]);
     const send = (req, res, code, body) => {
       const origin = req.headers.origin;
       const headers = {
@@ -100,7 +129,9 @@ class MuseBridge {
       if (origin && extensionOrigins.has(origin)) {
         headers["access-control-allow-origin"] = origin;
         headers["access-control-allow-methods"] = "GET, POST, OPTIONS";
-        headers["access-control-allow-headers"] = "Authorization, Content-Type";
+        headers["access-control-allow-headers"] =
+          "Authorization, Content-Type, X-Muse-Bridge";
+        headers["access-control-allow-private-network"] = "true";
         headers["access-control-max-age"] = "600";
       }
       res.writeHead(code, headers);
@@ -108,8 +139,10 @@ class MuseBridge {
     };
     this.server = http.createServer((req, res) => {
       const origin = req.headers.origin;
-      if (origin && !extensionOrigins.has(origin))
+      if (origin && !extensionOrigins.has(origin)) {
+        this.recordHandshake(req, "rejected-origin");
         return send(req, res, 403, { error: "origin_not_allowed" });
+      }
       if (req.method === "OPTIONS") {
         if (!origin || !extensionOrigins.has(origin))
           return send(req, res, 403, { error: "origin_not_allowed" });
@@ -129,11 +162,14 @@ class MuseBridge {
           return send(req, res, 400, { error: "bad_json" });
         }
         if (req.method === "POST" && url.pathname === "/pair/auto") {
-          if (origin !== "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd")
+          if (!BRIDGE_ORIGINS.includes(origin))
             return send(req, res, 403, { error: "extension_origin_required" });
           const token = crypto.randomBytes(32).toString("hex");
           this.tokenHash = hash(token);
+          this.tokenHashes.add(this.tokenHash);
+          this.recordHandshake(req, "paired");
           this.onTokenHash?.(this.tokenHash);
+          this.onTokenHashes?.([...this.tokenHashes]);
           this.lastHeartbeat = Date.now();
           for (const id of this.waiters.keys())
             this.handleReply(
@@ -153,12 +189,16 @@ class MuseBridge {
           /^Bearer\s+/i,
           "",
         );
-        if (!this.tokenHash || !safeEqual(hash(token), this.tokenHash))
+        if (
+          ![...this.tokenHashes].some((known) => safeEqual(hash(token), known))
+        )
           return send(req, res, 401, { error: "auth_required" });
         this.lastHeartbeat = Date.now();
         if (req.method === "POST" && url.pathname === "/muse/disconnect") {
-          this.tokenHash = null;
-          this.onTokenHash?.(null);
+          this.tokenHashes.delete(hash(token));
+          this.tokenHash = [...this.tokenHashes].at(-1) || null;
+          this.onTokenHash?.(this.tokenHash);
+          this.onTokenHashes?.([...this.tokenHashes]);
           this.lastHeartbeat = 0;
           this.queue = [];
           this.queueEpoch = crypto.randomUUID();
@@ -288,7 +328,7 @@ const instructions = [
   '[{"action":"open","text":"chrome","effect":"none"}]',
   "```",
   "Actions: open (listed app/folder name in text), move, click, double_click,",
-  "right_click, scroll, press (key/chord in text), type (text), wait, label, box.",
+  "right_click, scroll, press (key/chord in text), type (text), wait, label, box, zoom (x,y,w,h), line (x,y,x2,y2), copy_region (x,y,w,h), record (label).",
   "Every step needs effect: none, pay, delete, send, move, run or agree.",
   "Positions x,y are 0-1000 on each axis of the screenshot you were sent.",
   "Send 1-8 steps, then you will get a fresh screenshot and the result.",
@@ -366,7 +406,7 @@ class Muse {
         );
       if (!this.bridge.paired())
         throw Error(
-          "Muse extension is not connected. Open or restart the official Muse extension in Chrome.",
+          "Muse extension is not connected. Reload the Muse bridge extension in Edge or Chrome and keep that browser open.",
         );
       const view = new View(this);
       let note = "";
@@ -451,4 +491,15 @@ class Muse {
   }
 }
 
-module.exports = { Muse, MuseBridge, parseActions, detectLanguage, PORT };
+module.exports = {
+  Muse,
+  MuseBridge,
+  parseActions,
+  detectLanguage,
+  instructions,
+  PORT,
+  BRIDGE_EXTENSION_ID,
+  BRIDGE_ORIGIN,
+  BRIDGE_EDGE_ORIGIN,
+  BRIDGE_ORIGINS,
+};
