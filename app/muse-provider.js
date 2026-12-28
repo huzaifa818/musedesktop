@@ -157,6 +157,7 @@ class MuseBridge {
   }
   listen(port = PORT) {
     if (this.server) return this.server;
+    this.serverError = null;
     const send = (res, code, body) => {
       res.writeHead(code, { "content-type": "application/json" });
       res.end(JSON.stringify(body));
@@ -374,6 +375,12 @@ class Muse {
         }
         audio = null;
       }
+      if (this.bridge.serverError)
+        throw Error(
+          this.bridge.serverError.code === "EADDRINUSE"
+            ? "Port 8766 is already in use. Close the other app using it, then restart MuseDesktop."
+            : "The local extension bridge could not start. Restart MuseDesktop and try again.",
+        );
       if (!this.bridge.paired()) {
         const code = this.bridge.startPairing();
         throw Error(
