@@ -20,7 +20,10 @@ test("a fresh install stays on Muse even when unrelated API keys are present", (
   // Keys remain available for a deliberate switch; they never select an AI
   // behind the user's back.
   assert.equal(
-    availableKey({}, { OPENAI_API_KEY: "synthetic", GEMINI_API_KEY: "synthetic" }),
+    availableKey(
+      {},
+      { OPENAI_API_KEY: "synthetic", GEMINI_API_KEY: "synthetic" },
+    ),
     "gemini",
   );
 });
