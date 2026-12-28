@@ -403,8 +403,8 @@ const pages = {
         : prefs.museStatus === "connected"
           ? tr("Extension connected")
           : prefs.musePaired
-            ? tr("Paired · waiting for extension")
-            : tr("Extension not paired");
+            ? tr("Waiting for Muse extension")
+            : tr("Extension not connected");
     const connectionMessage = h(
       "p",
       { role: "status", "aria-live": "polite" },
