@@ -225,7 +225,6 @@ test("the English README presents the Windows 1.0.2 release and official Muse pa
     page,
     /Load unpacked|extension\/ folder|MuseDesktop Bridge extension/,
   );
-  );
   assert.doesNotMatch(page, /macOS|Apple silicon|AppImage|Skydive/);
 });
 
