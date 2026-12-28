@@ -219,7 +219,10 @@ test("the English README presents the Windows 1.0.2 release and official Muse pa
   assert.match(page, /one-time local authorization/);
   assert.match(page, /Connect MuseDesktop/);
   assert.match(page, /Privacy and control/);
-  assert.doesNotMatch(page, /Load unpacked|extension\/ folder|MuseDesktop Bridge extension/);
+  assert.doesNotMatch(
+    page,
+    /Load unpacked|extension\\/ folder|MuseDesktop Bridge extension/,
+  );
   assert.doesNotMatch(page, /macOS|Apple silicon|AppImage|Skydive/);
 });
 
