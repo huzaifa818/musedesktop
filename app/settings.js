@@ -403,7 +403,7 @@ const pages = {
     const pairingMessage = h(
       "p",
       { role: "status" },
-      tr("Generate a six-digit code, then enter it in the Chrome extension popup."),
+      tr("Generate a six-digit code, open the existing Muse extension pairing page, and enter it there."),
     );
     const generatePairing = btn("pri", tr("Generate pairing code"), async () => {
       if (generatePairing.disabled) return;
@@ -412,7 +412,7 @@ const pages = {
       try {
         const result = await sky.invoke("musePair");
         code.textContent = result.code;
-        pairingMessage.textContent = tr("Enter this code in MuseDesktop Bridge in Chrome. It expires in five minutes.");
+        pairingMessage.textContent = tr("Open the existing Muse extension pairing page and enter this code. It expires in five minutes.");
       } catch (error) {
         code.textContent = tr("No pairing code available.");
         pairingMessage.textContent = tr(reason(error));
@@ -429,12 +429,12 @@ const pages = {
     });
     const chooseMuse = quietly(async () => {
       if (await connect("muse", "muse-extension"))
-        await sky.invoke("openExtensionFolder");
+        await sky.invoke("openMuseExtension");
     });
     return [
       opens(
         tr("Muse extension"),
-        tr("Select the local Chrome bridge and open its folder for installation."),
+        tr("Connect through the Muse extension already installed in Chrome. No second extension is needed."),
         chooseMuse,
         { value: tr(prefs.provider === "muse" ? "Selected" : "Connect") },
       ),
@@ -450,7 +450,11 @@ const pages = {
       prefs.provider === "muse" && pairingMessage,
       prefs.provider === "muse" && two(generatePairing, checkBridge),
       prefs.provider === "muse" &&
-        tip(tr("Pairing does not sign in to the Muse website. The popup is currently a manual text relay and does not control the website page.")),
+        btn("sec", tr("Open Muse extension"), () =>
+          sky.invoke("openMuseExtension").catch(fail),
+        ),
+      prefs.provider === "muse" &&
+        tip(tr("This uses the Muse extension already installed in Chrome and its existing Muse sign-in. Muse cookies and passwords are never copied to MuseDesktop.")),
       opens("Codex", tr("Uses the plan you already have"), setup("codex")),
       opens(
         tr("On {computer}", { computer: here() }),
