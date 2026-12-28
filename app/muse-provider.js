@@ -287,7 +287,9 @@ class MuseBridge {
           });
         }
         if (url.pathname === "/muse/reply")
-          return send(req, res, 200, { ok: this.handleReply(body.id, body.text) });
+          return send(req, res, 200, {
+            ok: this.handleReply(body.id, body.text),
+          });
         return send(req, res, 404, { error: "not_found" });
       });
     });
