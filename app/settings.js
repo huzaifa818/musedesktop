@@ -410,10 +410,10 @@ const pages = {
       { role: "status", "aria-live": "polite" },
       tr(
         prefs.museStatus === "connected"
-          ? "The official Muse extension is connected automatically."
+          ? "The Muse bridge extension is connected automatically."
           : prefs.musePaired
-            ? "Waiting for the official Muse extension to reconnect."
-            : "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.",
+            ? "Waiting for the Muse bridge extension in Edge or Chrome to reconnect."
+            : "Keep the Muse bridge extension (github.com/huzaifa818/Muse-Extension) enabled and signed in to Muse in Edge or Chrome. It will connect automatically.",
       ),
     );
     const checkBridge = opens(
@@ -446,7 +446,7 @@ const pages = {
           bridgeState(),
           prefs.museStatus === "connected" ? "ok" : "no",
         ),
-      prefs.provider === "muse" && connectionMessage,
+      prefs.provider === "muse" && connectionMessage, prefs.provider === "muse" && prefs.museBridgeDiagnostics && tip("Bridge 127.0.0.1:" + prefs.museBridgeDiagnostics.port + " · " + prefs.museBridgeDiagnostics.expectedOrigins.join(" · ") + " · " + (prefs.museBridgeDiagnostics.lastHandshake ? "Last handshake: " + prefs.museBridgeDiagnostics.lastHandshake.result + " from " + (prefs.museBridgeDiagnostics.lastHandshake.origin || "unknown origin") : "No handshake received yet — reload the bridge extension in Edge or Chrome.")),
       prefs.provider === "muse" && checkBridge,
       prefs.provider === "muse" &&
         tip(
