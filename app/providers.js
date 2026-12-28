@@ -105,7 +105,13 @@ const defaults = {
   muse: "muse-extension",
 };
 
-// Keep existing fallback priority so adding another key does not reroute requests.
+// An explicitly saved provider always wins. A fresh install starts with Muse,
+// even when unrelated API-key variables happen to exist in the Windows environment.
+function selectedProvider(config) {
+  return config.provider || "muse";
+}
+
+// Keep existing fallback priority for key recognition and explicit setup flows.
 function availableKey(config, env = process.env) {
   return [
     "gemini",
@@ -345,6 +351,7 @@ function routerModels(data) {
 module.exports = {
   takeProviderEnvironment,
   availableKey,
+  selectedProvider,
   modelSettings,
   credentials,
   readKey,
