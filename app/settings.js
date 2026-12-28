@@ -102,6 +102,14 @@ function aiLine() {
 function aiStatus() {
   const id = prefs.provider;
   if (id === "codex") return tr("Signed in");
+  if (id === "muse")
+    return prefs.museBridgeError
+      ? tr("Local bridge unavailable")
+      : prefs.museStatus === "connected"
+        ? tr("Extension connected")
+        : prefs.musePaired
+          ? tr("Paired · waiting for extension")
+          : tr("Extension not paired");
   if (["here", "ollama", "studio", "minicpm"].includes(id))
     return tr("On {computer}", { computer: here() });
   const saved = prefs.credentials[id];
@@ -255,12 +263,16 @@ const pages = {
     const live = isLive(prefs.provider);
     const name = tr(serviceName(prefs.provider));
     return [
-      section(
-        "switch",
-        name,
-        prefs.configured ? aiStatus() : tr("Not set up yet"),
-        { value: tr("Switch") },
-      ),
+      prefs.provider === "muse"
+        ? section("muse", tr("Muse extension"), aiStatus(), {
+            value: tr("Manage"),
+          })
+        : section(
+            "switch",
+            name,
+            prefs.configured ? aiStatus() : tr("Not set up yet"),
+            { value: tr("Switch") },
+          ),
       list.length > 0 && h(".lab", null, tr("Model")),
       list.length > 0 &&
         choices(
@@ -356,6 +368,56 @@ const pages = {
     );
     return [find, list];
   },
+  muse() {
+    const statusText = (value = prefs) =>
+      value.museBridgeError
+        ? tr("Local bridge unavailable")
+        : value.museStatus === "connected"
+          ? tr("Extension connected")
+          : value.musePaired
+            ? tr("Paired · waiting for extension")
+            : tr("Extension not paired");
+    const status = h("p", { role: "status" }, statusText());
+    const code = h("p", { "aria-live": "polite" }, tr("No pairing code generated."));
+    const message = h("p", { role: "status" }, tr("Generate a six-digit code, then enter it in the Chrome extension popup."));
+    const generate = btn("pri", tr("Generate pairing code"), async () => {
+      if (generate.disabled) return;
+      generate.disabled = true;
+      code.textContent = tr("Generating…");
+      try {
+        const result = await sky.invoke("musePair");
+        code.textContent = result.code;
+        message.textContent = tr("Enter this code in MuseDesktop Bridge in Chrome. It expires in five minutes.");
+      } catch (error) {
+        code.textContent = tr("No pairing code available.");
+        message.textContent = tr(reason(error));
+      } finally {
+        generate.disabled = false;
+      }
+    });
+    const refreshStatus = btn("sec", tr("Check connection"), async () => {
+      try {
+        const latest = await sky.invoke("settings");
+        applyPrefs(latest);
+        status.textContent = statusText(latest);
+      } catch (error) {
+        status.textContent = tr(reason(error));
+      }
+    });
+    const openFolder = btn("sec", tr("Open extension folder"), () =>
+      sky.invoke("openExtensionFolder").catch(fail),
+    );
+    return [
+      h(".lab", null, tr("Connection status")),
+      status,
+      h(".lab", null, tr("Pair this PC with Chrome")),
+      code,
+      message,
+      two(generate, openFolder),
+      two(refreshStatus),
+      tip(tr("Pairing only connects Chrome to this PC through localhost. It does not sign in to the Muse website or read browser cookies. The current popup is a manual text relay.")),
+    ];
+  },
   switch() {
     const setup = (step) => () => sky.invoke("openSetup", step).catch(fail);
     const variable = prefs.credentials.openrouter?.env;
@@ -379,6 +441,13 @@ const pages = {
         }),
       );
     return [
+      opens(
+        tr("Muse extension"),
+        tr("Connect the Chrome extension on this PC. No API key is needed."),
+        quietly(async () => {
+          if (await connect("muse", "muse-extension")) go("muse");
+        }),
+      ),
       opens("Codex", tr("Uses the plan you already have"), setup("codex")),
       opens(
         tr("On {computer}", { computer: here() }),
@@ -717,6 +786,7 @@ const titles = {
   ai: ["Your AI", "main"],
   models: ["More models", "ai"],
   switch: ["Switch AI", "ai"],
+  muse: ["Muse extension", "ai"],
   voice: ["Voice", "main"],
   language: ["Language", "voice"],
   ask: ["Ask before", "main"],
