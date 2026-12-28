@@ -249,6 +249,14 @@ test("Muse bridge CORS is restricted to the existing official extension", async 
   });
   assert.equal(rejected.status, 403);
   assert.equal((await rejected.json()).error, "origin_not_allowed");
+
+  const obsolete = await fetch(running.url + "/muse/status", {
+    headers: {
+      origin: "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
+    },
+  });
+  assert.equal(obsolete.status, 403);
+  assert.equal((await obsolete.json()).error, "origin_not_allowed");
 });
 
 test("Muse bridge disconnect revokes the extension token and releases pending tasks", async (t) => {
