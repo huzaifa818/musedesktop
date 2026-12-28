@@ -6,7 +6,9 @@ const render = (width) =>
   new Resvg(source, {
     fitTo: { mode: "width", value: width },
     font: { defaultFontFamily: "Arial" },
-  }).render().asPng();
+  })
+    .render()
+    .asPng();
 
 fs.writeFileSync("assets/icon.png", render(1024));
 fs.writeFileSync("assets/tray.png", render(36));
