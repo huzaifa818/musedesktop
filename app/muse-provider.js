@@ -158,11 +158,35 @@ class MuseBridge {
   listen(port = PORT) {
     if (this.server) return this.server;
     this.serverError = null;
-    const send = (res, code, body) => {
-      res.writeHead(code, { "content-type": "application/json" });
-      res.end(JSON.stringify(body));
+    const extensionOrigins = new Set([
+      "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
+      "chrome-extension://caidcaemelnpopmfhimlhcnnhahccjmd",
+    ]);
+    const send = (req, res, code, body) => {
+      const origin = req.headers.origin;
+      const headers = {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        vary: "Origin",
+      };
+      if (origin && extensionOrigins.has(origin)) {
+        headers["access-control-allow-origin"] = origin;
+        headers["access-control-allow-methods"] = "GET, POST, OPTIONS";
+        headers["access-control-allow-headers"] = "Authorization, Content-Type";
+        headers["access-control-max-age"] = "600";
+      }
+      res.writeHead(code, headers);
+      res.end(body === null ? undefined : JSON.stringify(body));
     };
     this.server = http.createServer((req, res) => {
+      const origin = req.headers.origin;
+      if (origin && !extensionOrigins.has(origin))
+        return send(req, res, 403, { error: "origin_not_allowed" });
+      if (req.method === "OPTIONS") {
+        if (!origin || !extensionOrigins.has(origin))
+          return send(req, res, 403, { error: "origin_not_allowed" });
+        return send(req, res, 204, null);
+      }
       const url = new URL(req.url, "http://127.0.0.1");
       let raw = "";
       req.on("data", (c) => {
@@ -174,7 +198,7 @@ class MuseBridge {
         try {
           body = raw ? JSON.parse(raw) : {};
         } catch {
-          return send(res, 400, { error: "bad_json" });
+          return send(req, res, 400, { error: "bad_json" });
         }
         if (req.method === "POST" && url.pathname === "/pair/confirm") {
           const now = Date.now();
@@ -218,6 +242,16 @@ class MuseBridge {
         if (!this.tokenHash || !safeEqual(hash(token), this.tokenHash))
           return send(res, 401, { error: "auth_required" });
         this.lastHeartbeat = Date.now();
+        if (req.method === "POST" && url.pathname === "/muse/disconnect") {
+          this.tokenHash = null;
+          this.onTokenHash?.(null);
+          this.lastHeartbeat = 0;
+          this.queue = [];
+          this.queueEpoch = crypto.randomUUID();
+          for (const id of this.waiters.keys())
+            this.handleReply(id, "Muse extension disconnected.");
+          return send(req, res, 200, { ok: true, paired: false });
+        }
         if (url.pathname === "/muse/heartbeat")
           return send(res, 200, {
             ok: true,
