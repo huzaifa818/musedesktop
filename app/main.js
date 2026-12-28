@@ -215,6 +215,9 @@ function getMuseBridge() {
   museBridge.listen();
   return museBridge;
 }
+// Start the local bridge as soon as Muse is the selected provider. The official
+// extension can then authenticate in the background without waiting for a task.
+if (provider() === "muse") getMuseBridge();
 // The choice may have been saved before this AI stopped getting names.
 const namesShared = () =>
   config.shareControls === true && sharesNames(provider());
@@ -1206,6 +1209,7 @@ handle("connect", async (choice) => {
   next.onboarded = !!config.onboarded;
   const before = reviewMode();
   write(next);
+  if (connection === "muse") getMuseBridge();
   chosen = "";
   stop();
   refreshSettings();
