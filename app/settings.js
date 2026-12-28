@@ -110,8 +110,8 @@ function aiStatus() {
       : prefs.museStatus === "connected"
         ? tr("Extension connected")
         : prefs.musePaired
-          ? tr("Paired · waiting for extension")
-          : tr("Extension not paired");
+          ? tr("Waiting for Muse extension")
+          : tr("Extension not connected");
   if (["here", "ollama", "studio", "minicpm"].includes(id))
     return tr("On {computer}", { computer: here() });
   const saved = prefs.credentials[id];
@@ -403,43 +403,18 @@ const pages = {
         : prefs.museStatus === "connected"
           ? tr("Extension connected")
           : prefs.musePaired
-            ? tr("Paired · waiting for extension")
-            : tr("Extension not paired");
-    const code = h(
+            ? tr("Waiting for Muse extension")
+            : tr("Extension not connected");
+    const connectionMessage = h(
       "p",
-      { "aria-live": "polite" },
-      tr("No pairing code generated."),
-    );
-    const pairingMessage = h(
-      "p",
-      { role: "status" },
+      { role: "status", "aria-live": "polite" },
       tr(
-        "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.",
+        prefs.museStatus === "connected"
+          ? "The official Muse extension is connected automatically."
+          : prefs.musePaired
+            ? "Waiting for the official Muse extension to reconnect."
+            : "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.",
       ),
-    );
-    let generatingPairing = false;
-    const generatePairing = opens(
-      tr("Generate pairing code"),
-      tr(
-        "Create a six-digit code and enter it in the existing Muse extension pairing page.",
-      ),
-      quietly(async () => {
-        if (generatingPairing) return;
-        generatingPairing = true;
-        code.textContent = tr("Generating…");
-        try {
-          const result = await sky.invoke("musePair");
-          code.textContent = result.code;
-          pairingMessage.textContent = tr(
-            "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.",
-          );
-        } catch (error) {
-          code.textContent = tr("No pairing code available.");
-          pairingMessage.textContent = tr(reason(error));
-        } finally {
-          generatingPairing = false;
-        }
-      }),
     );
     const checkBridge = opens(
       tr("Check connection"),
@@ -448,7 +423,7 @@ const pages = {
         try {
           applyPrefs(await sky.invoke("settings"));
         } catch (error) {
-          pairingMessage.textContent = tr(reason(error));
+          connectionMessage.textContent = tr(reason(error));
         }
       }),
     );
@@ -467,18 +442,16 @@ const pages = {
       prefs.provider === "muse" &&
         row(
           tr("Connection status"),
-          tr("The bridge only pairs Chrome with this PC."),
+          tr("The official extension connects securely to this PC."),
           bridgeState(),
           prefs.museStatus === "connected" ? "ok" : "no",
         ),
-      prefs.provider === "muse" && h(".lab", null, tr("Pairing")),
-      prefs.provider === "muse" && code,
-      prefs.provider === "muse" && pairingMessage,
-      prefs.provider === "muse" && two(generatePairing, checkBridge),
+      prefs.provider === "muse" && connectionMessage,
+      prefs.provider === "muse" && checkBridge,
       prefs.provider === "muse" &&
         tip(
           tr(
-            "In Chrome, right-click the Muse extension icon and choose Connect MuseDesktop. This uses your existing Muse sign-in. Cookies and passwords are never copied.",
+            "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.",
           ),
         ),
       opens("Codex", tr("Uses the plan you already have"), setup("codex")),

@@ -2874,19 +2874,7 @@ Object.assign(korean, {
   "Muse extension": "Muse 확장 프로그램",
   "Local bridge unavailable": "로컬 브리지에 연결할 수 없음",
   "Extension connected": "확장 프로그램 연결됨",
-  "Paired · waiting for extension": "페어링됨 · 확장 프로그램 대기 중",
-  "Extension not paired": "확장 프로그램이 페어링되지 않음",
   Manage: "관리",
-  "No pairing code generated.": "페어링 코드가 생성되지 않았습니다.",
-  "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.":
-    "6자리 코드를 생성한 다음 기존 Muse 확장 프로그램의 페어링 페이지를 열어 입력하세요.",
-  "Create a six-digit code and enter it in the existing Muse extension pairing page.":
-    "6자리 코드를 만들어 기존 Muse 확장 프로그램의 페어링 페이지에 입력하세요.",
-  "Generate pairing code": "페어링 코드 생성",
-  "Generating…": "생성 중…",
-  "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.":
-    "기존 Muse 확장 프로그램의 페어링 페이지를 열고 이 코드를 입력하세요. 코드는 5분 후 만료됩니다.",
-  "No pairing code available.": "사용할 수 있는 페어링 코드가 없습니다.",
   "Check connection": "연결 확인",
   "Refresh the local Muse extension connection status.":
     "Muse 확장 프로그램의 로컬 연결 상태를 새로 고칩니다.",
@@ -2894,29 +2882,24 @@ Object.assign(korean, {
     "Chrome에 이미 설치된 Muse 확장 프로그램을 사용합니다. 두 번째 확장 프로그램은 필요하지 않습니다.",
   Selected: "선택됨",
   "Connection status": "연결 상태",
-  "The bridge only pairs Chrome with this PC.":
-    "브리지는 Chrome과 이 PC를 연결하는 용도로만 사용됩니다.",
-  Pairing: "페어링",
-  "In Chrome, right-click the Muse extension icon and choose Connect MuseDesktop. This uses your existing Muse sign-in. Cookies and passwords are never copied.":
-    "Chrome에서 Muse 확장 프로그램 아이콘을 마우스 오른쪽 버튼으로 클릭하고 'MuseDesktop 연결'을 선택하세요. 기존 Muse 로그인을 사용하며 쿠키나 비밀번호는 복사되지 않습니다.",
+  "Waiting for Muse extension": "Muse 확장 프로그램 연결 대기 중",
+  "Extension not connected": "확장 프로그램이 연결되지 않음",
+  "The official Muse extension is connected automatically.":
+    "공식 Muse 확장 프로그램이 자동으로 연결되었습니다.",
+  "Waiting for the official Muse extension to reconnect.":
+    "공식 Muse 확장 프로그램이 다시 연결되기를 기다리는 중입니다.",
+  "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.":
+    "Chrome에 공식 Muse 확장 프로그램을 설치하고 Muse에 로그인된 상태로 유지하세요. 자동으로 연결됩니다.",
+  "The official extension connects securely to this PC.":
+    "공식 확장 프로그램이 이 PC에 안전하게 연결됩니다.",
+  "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.":
+    "Chrome에서 공식 Muse 확장 프로그램을 활성화하고 Muse에 로그인된 상태로 유지하세요. MuseDesktop은 기존 브라우저 세션을 사용하며 쿠키와 비밀번호를 복사하지 않습니다.",
 });
 Object.assign(simplifiedChinese, {
   "Muse extension": "Muse 扩展程序",
   "Local bridge unavailable": "本地桥接不可用",
   "Extension connected": "扩展程序已连接",
-  "Paired · waiting for extension": "已配对 · 正在等待扩展程序",
-  "Extension not paired": "扩展程序尚未配对",
   Manage: "管理",
-  "No pairing code generated.": "尚未生成配对码。",
-  "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.":
-    "生成六位代码后，打开现有 Muse 扩展程序的配对页面并输入代码。",
-  "Create a six-digit code and enter it in the existing Muse extension pairing page.":
-    "创建六位代码，并在现有 Muse 扩展程序的配对页面中输入代码。",
-  "Generate pairing code": "生成配对码",
-  "Generating…": "正在生成…",
-  "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.":
-    "打开现有 Muse 扩展程序的配对页面并输入此代码。代码将在五分钟后过期。",
-  "No pairing code available.": "没有可用的配对码。",
   "Check connection": "检查连接",
   "Refresh the local Muse extension connection status.":
     "刷新 Muse 扩展程序的本地连接状态。",
@@ -2924,29 +2907,24 @@ Object.assign(simplifiedChinese, {
     "使用 Chrome 中已安装的 Muse 扩展程序，无需安装第二个扩展程序。",
   Selected: "已选择",
   "Connection status": "连接状态",
-  "The bridge only pairs Chrome with this PC.":
-    "此桥接仅用于将 Chrome 与这台电脑配对。",
-  Pairing: "配对",
-  "In Chrome, right-click the Muse extension icon and choose Connect MuseDesktop. This uses your existing Muse sign-in. Cookies and passwords are never copied.":
-    "在 Chrome 中右键点击 Muse 扩展程序图标，然后选择“连接 MuseDesktop”。这会使用你现有的 Muse 登录状态，不会复制 Cookie 或密码。",
+  "Waiting for Muse extension": "正在等待 Muse 扩展程序连接",
+  "Extension not connected": "扩展程序未连接",
+  "The official Muse extension is connected automatically.":
+    "官方 Muse 扩展程序已自动连接。",
+  "Waiting for the official Muse extension to reconnect.":
+    "正在等待官方 Muse 扩展程序重新连接。",
+  "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.":
+    "请在 Chrome 中保留官方 Muse 扩展程序并登录 Muse。它会自动连接。",
+  "The official extension connects securely to this PC.":
+    "官方扩展程序会安全地连接到这台电脑。",
+  "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.":
+    "请在 Chrome 中启用官方 Muse 扩展程序并保持 Muse 登录状态。MuseDesktop 会使用现有浏览器会话，不会复制 Cookie 或密码。",
 });
 Object.assign(traditionalChinese, {
   "Muse extension": "Muse 擴充功能",
   "Local bridge unavailable": "本機橋接無法使用",
   "Extension connected": "擴充功能已連線",
-  "Paired · waiting for extension": "已配對 · 等待擴充功能",
-  "Extension not paired": "擴充功能尚未配對",
   Manage: "管理",
-  "No pairing code generated.": "尚未產生配對碼。",
-  "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.":
-    "產生六位數代碼後，開啟現有 Muse 擴充功能的配對頁面並輸入代碼。",
-  "Create a six-digit code and enter it in the existing Muse extension pairing page.":
-    "建立六位數代碼，並在現有 Muse 擴充功能的配對頁面中輸入代碼。",
-  "Generate pairing code": "產生配對碼",
-  "Generating…": "產生中…",
-  "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.":
-    "開啟現有 Muse 擴充功能的配對頁面並輸入此代碼。代碼將於五分鐘後到期。",
-  "No pairing code available.": "沒有可用的配對碼。",
   "Check connection": "檢查連線",
   "Refresh the local Muse extension connection status.":
     "重新整理 Muse 擴充功能的本機連線狀態。",
@@ -2954,11 +2932,18 @@ Object.assign(traditionalChinese, {
     "使用 Chrome 中已安裝的 Muse 擴充功能，不需要安裝第二個擴充功能。",
   Selected: "已選取",
   "Connection status": "連線狀態",
-  "The bridge only pairs Chrome with this PC.":
-    "此橋接僅用於將 Chrome 與這台電腦配對。",
-  Pairing: "配對",
-  "In Chrome, right-click the Muse extension icon and choose Connect MuseDesktop. This uses your existing Muse sign-in. Cookies and passwords are never copied.":
-    "在 Chrome 中按右鍵點選 Muse 擴充功能圖示，並選擇「連接 MuseDesktop」。這會使用你現有的 Muse 登入狀態，不會複製 Cookie 或密碼。",
+  "Waiting for Muse extension": "正在等待 Muse 擴充功能連線",
+  "Extension not connected": "擴充功能尚未連線",
+  "The official Muse extension is connected automatically.":
+    "官方 Muse 擴充功能已自動連線。",
+  "Waiting for the official Muse extension to reconnect.":
+    "正在等待官方 Muse 擴充功能重新連線。",
+  "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.":
+    "請在 Chrome 中保留官方 Muse 擴充功能並登入 Muse。它會自動連線。",
+  "The official extension connects securely to this PC.":
+    "官方擴充功能會安全地連線到這台電腦。",
+  "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.":
+    "請在 Chrome 中啟用官方 Muse 擴充功能並保持 Muse 登入狀態。MuseDesktop 會使用現有的瀏覽器工作階段，不會複製 Cookie 或密碼。",
 });
 const translations = {
   __proto__: null,

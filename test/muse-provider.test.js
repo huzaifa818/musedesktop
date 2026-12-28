@@ -6,10 +6,9 @@ const {
   detectLanguage,
 } = require("../app/muse-provider");
 const { reviewLevel } = require("../app/providers");
-test("muse bridge pairing and reply", async () => {
+test("muse bridge queues and resolves text replies", async () => {
   const b = new MuseBridge();
-  const code = b.startPairing();
-  assert.match(code, /^\d{6}$/);
+  assert.equal(b.paired(), false);
   const p = b.ask("Desktop par Test folder banao");
   assert.equal(b.queue[0].kind, "chat");
   b.handleReply(b.queue[0].id, "Done");
@@ -96,60 +95,62 @@ async function startBridge(bridge) {
   };
 }
 
-async function confirmPairing(url, code) {
-  const response = await fetch(url + "/pair/confirm", {
+test("automatic connection requires the official extension origin", async (t) => {
+  let persistedHash = null;
+  const bridge = new MuseBridge({
+    onTokenHash: (value) => {
+      persistedHash = value;
+    },
+  });
+  const running = await startBridge(bridge);
+  t.after(running.close);
+
+  const blocked = await fetch(running.url + "/pair/auto", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ code }),
+    body: "{}",
+  });
+  assert.equal(blocked.status, 403);
+
+  const allowed = await fetch(running.url + "/pair/auto", {
+    method: "POST",
+    headers: {
+      origin: "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+      "content-type": "application/json",
+    },
+    body: "{}",
+  });
+  assert.equal(allowed.status, 200);
+  const body = await allowed.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.token.length, 64);
+  assert.equal(bridge.paired(), true);
+  assert.equal(
+    persistedHash,
+    crypto.createHash("sha256").update(body.token).digest("hex"),
+  );
+
+  const status = await fetch(running.url + "/muse/status", {
+    headers: {
+      origin: "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+      authorization: "Bearer " + body.token,
+    },
+  });
+  assert.equal(status.status, 200);
+  assert.equal((await status.json()).connectionState, "connected");
+});
+
+async function autoConnect(url) {
+  const response = await fetch(url + "/pair/auto", {
+    method: "POST",
+    headers: {
+      origin: "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+      "content-type": "application/json",
+    },
+    body: "{}",
   });
   return { status: response.status, body: await response.json() };
 }
-
-test("pairing failures remain rate-limited across regenerated codes and app restarts", async (t) => {
-  let persisted;
-  const first = new MuseBridge({
-    onPairingState: (state) => {
-      persisted = state;
-    },
-  });
-  const running = await startBridge(first);
-  t.after(running.close);
-
-  let code = first.startPairing();
-  for (let attempt = 1; attempt <= 5; attempt++) {
-    const wrong = String(((Number(code) - 100000 + 1) % 900000) + 100000);
-    const result = await confirmPairing(running.url, wrong);
-    if (attempt < 5) {
-      assert.equal(result.status, 401);
-      assert.equal(result.body.attemptsRemaining, 5 - attempt);
-      code = first.startPairing();
-    } else {
-      assert.equal(result.status, 429);
-      assert.ok(result.body.retryAfterSeconds > 0);
-    }
-  }
-
-  assert.equal(persisted.failures, 5);
-  assert.ok(persisted.lockedUntil > Date.now());
-
-  const restarted = new MuseBridge({ pairingState: persisted });
-  const restartedServer = await startBridge(restarted);
-  t.after(restartedServer.close);
-  const validCode = restarted.startPairing();
-  const locked = await confirmPairing(restartedServer.url, validCode);
-  assert.equal(locked.status, 429);
-  assert.equal(locked.body.error, "pairing_locked");
-
-  restarted.pairingState = {
-    failures: 5,
-    windowStartedAt: Date.now() - 61_000,
-    lockedUntil: Date.now() - 1,
-  };
-  const freshCode = restarted.startPairing();
-  const unlocked = await confirmPairing(restartedServer.url, freshCode);
-  assert.equal(unlocked.status, 200);
-  assert.equal(unlocked.body.ok, true);
-});
 
 test("queue cursor exposes a process epoch and a stable latest ID", async (t) => {
   const token = "queue-cursor-test-token";
@@ -269,8 +270,7 @@ test("Muse bridge disconnect revokes the extension token and releases pending ta
   const running = await startBridge(bridge);
   t.after(running.close);
 
-  const code = bridge.startPairing();
-  const paired = await confirmPairing(running.url, code);
+  const paired = await autoConnect(running.url);
   assert.equal(paired.status, 200);
   const token = paired.body.token;
   assert.equal(typeof savedTokenHash, "string");
