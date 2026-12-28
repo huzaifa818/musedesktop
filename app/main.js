@@ -1155,12 +1155,11 @@ handle("musePair", async () => {
   const code = bridge.startPairing();
   return { code, expiresAt: bridge.pairing.expiresAt };
 });
-handle("openExtensionFolder", async () => {
-  const folder = app.isPackaged
-    ? path.join(process.resourcesPath, "extension")
-    : path.join(__dirname, "../extension");
-  const problem = await shell.openPath(folder);
-  if (problem) throw Error("Could not open the extension folder: " + problem);
+handle("openMuseExtension", async () => {
+  const extensionId = "peepoimgofiaeppbeoipiemipdgfofhf";
+  const url =
+    "chrome-extension://" + extensionId + "/musedesktop-connect.html";
+  await shell.openExternal(url);
   return true;
 });
 // Connect only after the service accepted the key. Until then, the AI that
