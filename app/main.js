@@ -1131,7 +1131,10 @@ handle("shortcut", async (action, value) => {
 handle("musePair", async () => {
   const bridge = getMuseBridge();
   const server = bridge.server;
-  if (!server) throw Error("The local extension bridge did not start. Restart MuseDesktop and try again.");
+  if (!server)
+    throw Error(
+      "The local extension bridge did not start. Restart MuseDesktop and try again.",
+    );
   if (!server.listening) {
     await new Promise((resolve, reject) => {
       const ready = () => {
