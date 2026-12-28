@@ -958,6 +958,13 @@ const korean = {
     "로컬 모델이 {seconds}초 안에 응답하지 않았습니다. 더 작은 모델을 사용하거나 요청을 줄여 보세요.",
   "Choose an installed Ollama model with vision support.":
     "설치된 Ollama 모델 중 화면을 볼 수 있는 모델을 선택하세요.",
+  "Waiting for Muse extension": "Muse 확장 프로그램 연결 대기 중",
+  "Extension not connected": "확장 프로그램이 연결되지 않음",
+  "The official Muse extension is connected automatically.": "공식 Muse 확장 프로그램이 자동으로 연결되었습니다.",
+  "Waiting for the official Muse extension to reconnect.": "공식 Muse 확장 프로그램이 다시 연결되기를 기다리는 중입니다.",
+  "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.": "Chrome에 공식 Muse 확장 프로그램을 설치하고 Muse에 로그인된 상태로 유지하세요. 자동으로 연결됩니다.",
+  "The official extension connects securely to this PC.": "공식 확장 프로그램이 이 PC에 안전하게 연결됩니다.",
+  "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.": "Chrome에서 공식 Muse 확장 프로그램을 활성화하고 Muse에 로그인된 상태로 유지하세요. MuseDesktop은 기존 브라우저 세션을 사용하며 쿠키와 비밀번호를 복사하지 않습니다.",
 };
 
 const simplifiedChinese = {
@@ -1913,6 +1920,13 @@ const simplifiedChinese = {
     "本地模型超过 {seconds} 秒未回复。请换用更小的模型或缩短请求。",
   "Choose an installed Ollama model with vision support.":
     "请从已安装的 Ollama 模型中选择能看懂屏幕内容的模型。",
+  "Waiting for Muse extension": "正在等待 Muse 扩展程序连接",
+  "Extension not connected": "扩展程序未连接",
+  "The official Muse extension is connected automatically.": "官方 Muse 扩展程序已自动连接。",
+  "Waiting for the official Muse extension to reconnect.": "正在等待官方 Muse 扩展程序重新连接。",
+  "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.": "请在 Chrome 中保留官方 Muse 扩展程序并登录 Muse。它会自动连接。",
+  "The official extension connects securely to this PC.": "官方扩展程序会安全地连接到这台电脑。",
+  "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.": "请在 Chrome 中启用官方 Muse 扩展程序并保持 Muse 登录状态。MuseDesktop 会使用现有浏览器会话，不会复制 Cookie 或密码。",
 };
 
 const traditionalChinese = {
@@ -2868,6 +2882,13 @@ const traditionalChinese = {
     "本機模型超過 {seconds} 秒仍未回覆。請改用較小的模型或縮短請求。",
   "Choose an installed Ollama model with vision support.":
     "請從已安裝的 Ollama 模型中選擇能看懂螢幕內容的模型。",
+  "Waiting for Muse extension": "正在等待 Muse 擴充功能連線",
+  "Extension not connected": "擴充功能尚未連線",
+  "The official Muse extension is connected automatically.": "官方 Muse 擴充功能已自動連線。",
+  "Waiting for the official Muse extension to reconnect.": "正在等待官方 Muse 擴充功能重新連線。",
+  "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.": "請在 Chrome 中保留官方 Muse 擴充功能並登入 Muse。它會自動連線。",
+  "The official extension connects securely to this PC.": "官方擴充功能會安全地連線到這台電腦。",
+  "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.": "請在 Chrome 中啟用官方 Muse 擴充功能並保持 Muse 登入狀態。MuseDesktop 會使用現有的瀏覽器工作階段，不會複製 Cookie 或密碼。",
 };
 
 Object.assign(korean, {
