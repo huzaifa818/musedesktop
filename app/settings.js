@@ -417,12 +417,15 @@ const pages = {
         "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.",
       ),
     );
-    const generatePairing = btn(
-      "pri",
+    let generatingPairing = false;
+    const generatePairing = opens(
       tr("Generate pairing code"),
-      async () => {
-        if (generatePairing.disabled) return;
-        generatePairing.disabled = true;
+      tr(
+        "Create a six-digit code and enter it in the existing Muse extension pairing page.",
+      ),
+      quietly(async () => {
+        if (generatingPairing) return;
+        generatingPairing = true;
         code.textContent = tr("Generating…");
         try {
           const result = await sky.invoke("musePair");
@@ -434,17 +437,21 @@ const pages = {
           code.textContent = tr("No pairing code available.");
           pairingMessage.textContent = tr(reason(error));
         } finally {
-          generatePairing.disabled = false;
+          generatingPairing = false;
         }
-      },
+      }),
     );
-    const checkBridge = btn("sec", tr("Check connection"), async () => {
-      try {
-        applyPrefs(await sky.invoke("settings"));
-      } catch (error) {
-        pairingMessage.textContent = tr(reason(error));
-      }
-    });
+    const checkBridge = opens(
+      tr("Check connection"),
+      tr("Refresh the local Muse extension connection status."),
+      quietly(async () => {
+        try {
+          applyPrefs(await sky.invoke("settings"));
+        } catch (error) {
+          pairingMessage.textContent = tr(reason(error));
+        }
+      }),
+    );
     const chooseMuse = quietly(async () => {
       await connect("muse", "muse-extension");
     });
