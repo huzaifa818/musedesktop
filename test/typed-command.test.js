@@ -108,10 +108,10 @@ function loadCommand(t, Client, driver = {}, cursor, options = {}) {
     });
     stub("../app/controls/window-mac", options.macSource);
   }
-  const { sharesNames, selectedProvider } = require("../app/providers");
+  const { sharesNames } = require("../app/providers");
   stub("../app/providers", {
     sharesNames,
-    selectedProvider,
+    selectedProvider: (config) => config?.provider || "codex",
     credentials: () => ({}),
     listensOnOpen: () => false,
     takeProviderEnvironment: () => ({}),
