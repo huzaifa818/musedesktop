@@ -467,7 +467,7 @@ const pages = {
       prefs.provider === "muse" &&
         tip(
           tr(
-            "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.",
+            "Keep the Muse bridge extension (github.com/huzaifa818/Muse-Extension) enabled and signed in to Muse in Edge or Chrome. It will connect automatically.",
           ),
         ),
       opens("Codex", tr("Uses the plan you already have"), setup("codex")),

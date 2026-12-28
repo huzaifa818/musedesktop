@@ -2906,8 +2906,6 @@ Object.assign(korean, {
     "Chrome에 공식 Muse 확장 프로그램을 설치하고 Muse에 로그인된 상태로 유지하세요. 자동으로 연결됩니다.",
   "The official extension connects securely to this PC.":
     "공식 확장 프로그램이 이 PC에 안전하게 연결됩니다.",
-  "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.":
-    "Chrome에서 공식 Muse 확장 프로그램을 활성화하고 Muse에 로그인된 상태로 유지하세요. MuseDesktop은 기존 브라우저 세션을 사용하며 쿠키와 비밀번호를 복사하지 않습니다.",
 });
 Object.assign(simplifiedChinese, {
   "Muse extension": "Muse 扩展程序",
@@ -2927,8 +2925,6 @@ Object.assign(simplifiedChinese, {
     "请在 Chrome 中保留官方 Muse 扩展程序并登录 Muse。它会自动连接。",
   "The official extension connects securely to this PC.":
     "官方扩展程序会安全地连接到这台电脑。",
-  "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.":
-    "请在 Chrome 中启用官方 Muse 扩展程序并保持 Muse 登录状态。MuseDesktop 会使用现有浏览器会话，不会复制 Cookie 或密码。",
 });
 Object.assign(traditionalChinese, {
   "Muse extension": "Muse 擴充功能",
@@ -2948,8 +2944,6 @@ Object.assign(traditionalChinese, {
     "請在 Chrome 中保留官方 Muse 擴充功能並登入 Muse。它會自動連線。",
   "The official extension connects securely to this PC.":
     "官方擴充功能會安全地連線到這台電腦。",
-  "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.":
-    "請在 Chrome 中啟用官方 Muse 擴充功能並保持 Muse 登入狀態。MuseDesktop 會使用現有的瀏覽器工作階段，不會複製 Cookie 或密碼。",
 });
 const translations = {
   __proto__: null,
