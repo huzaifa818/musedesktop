@@ -249,12 +249,15 @@ const pages = {
   ai() {
     const service = serviceFor(prefs.provider);
     const chat = prefs.provider === "codex";
-    const list = chat
-      ? chatModels.map((m) => ({ ...m, connection: "codex" }))
-      : (service?.models || []).filter((m) => !m.live || m.id === prefs.model);
+    const list =
+      prefs.provider === "muse"
+        ? []
+        : chat
+          ? chatModels.map((m) => ({ ...m, connection: "codex" }))
+          : (service?.models || []).filter((m) => !m.live || m.id === prefs.model);
     const current = prefs.provider + " " + prefs.model;
     const key = (m) => m.connection + " " + m.id;
-    if (prefs.model && !list.some((m) => key(m) === current))
+    if (prefs.provider !== "muse" && prefs.model && !list.some((m) => key(m) === current))
       list.push({
         connection: prefs.provider,
         id: prefs.model,
