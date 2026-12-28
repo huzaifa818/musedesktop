@@ -30,7 +30,7 @@ class MuseBridge {
   connected() {
     return this.paired() && Date.now() - this.lastHeartbeat < 5 * 60_000;
   }
-  recordHandshake(req, result) { this.lastHandshake = { at: new Date().toISOString(), origin: req.headers.origin || null, result }; } diagnostics() { return { port: PORT, extensionId: BRIDGE_EXTENSION_ID, expectedOrigin: BRIDGE_ORIGIN, expectedOrigins: BRIDGE_ORIGINS, listening: Boolean(this.server?.listening), serverError: this.serverError?.message || this.serverError || null, paired: this.tokenHashes.size > 0, connected: this.connected(), lastHandshake: this.lastHandshake }; } status() {
+  recordHandshake(req, result) { this.lastHandshake = { at: new Date().toISOString(), origin: req.headers.origin || null, result }; } diagnostics() { return { port: PORT, extensionId: BRIDGE_EXTENSION_ID, expectedOrigin: BRIDGE_ORIGIN, expectedOrigins: BRIDGE_ORIGINS, listening: Boolean(this.server?.listening), serverError: this.serverError?.message || null, paired: this.paired(), connected: this.connected(), lastHandshake: this.lastHandshake || null }; } status() {
     return this.connected()
       ? "connected"
       : this.paired()
@@ -108,8 +108,7 @@ class MuseBridge {
     };
     this.server = http.createServer((req, res) => {
       const origin = req.headers.origin;
-      if (origin && !extensionOrigins.has(origin))
-        return send(req, res, 403, { error: "origin_not_allowed" });
+      if (origin && !extensionOrigins.has(origin)) { this.recordHandshake(req, "rejected-origin"); return send(req, res, 403, { error: "origin_not_allowed" }); }
       if (req.method === "OPTIONS") {
         if (!origin || !extensionOrigins.has(origin))
           return send(req, res, 403, { error: "origin_not_allowed" });
