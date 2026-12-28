@@ -229,7 +229,7 @@ test("Muse bridge CORS is restricted to the existing official extension", async 
   const allowed = await fetch(running.url + "/muse/status", {
     method: "OPTIONS",
     headers: {
-      origin: "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
+      origin: "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
       "access-control-request-method": "POST",
       "access-control-request-headers": "authorization,content-type",
     },
@@ -237,7 +237,7 @@ test("Muse bridge CORS is restricted to the existing official extension", async 
   assert.equal(allowed.status, 204);
   assert.equal(
     allowed.headers.get("access-control-allow-origin"),
-    "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
+    "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
   );
   assert.match(
     allowed.headers.get("access-control-allow-headers"),
