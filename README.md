@@ -82,12 +82,12 @@ These commands do not need an AI account or an API key.
 - **Desktop navigation:** open supported apps and folders, switch tabs, scroll, zoom, click, and type.
 - **Screen understanding:** let a connected model inspect the current screen when a task needs visual context.
 - **Local commands:** common navigation and labelling tasks run on your PC.
-- **AI connections:** use the official Muse browser extension (it connects automatically — no pairing code), a supported account, an API key, or a compatible server you control.
+- **AI connections:** use the Muse bridge extension (huzaifa818/Muse-Extension in Edge or Chrome, signed in to Muse; it connects through the native-messaging host `com.musedesktop.bridge` MuseDesktop registers for both browsers — the unmodified official Web Store extension has no localhost handshake and cannot connect by itself — no pairing code), a supported account, an API key, or a compatible server you control.
 - **Local processing:** use the bundled speech recognition and local model options where supported by your Windows hardware.
 - **Action review:** configure access levels and approve sensitive operations before they run.
 - **Stop controls:** interrupt a task from the bar or press **Esc**.
 
-## Architecture
+## Muse extension bridge  Load huzaifa818/Muse-Extension in Edge and/or Chrome (same extension ID `jnakhhjmpmoohbjgfccbccfoifnmbdjd`; Chrome origin `chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd`, Edge origin `extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd`) and sign in to Muse there. Run MuseDesktop once so it registers the native-messaging host `com.musedesktop.bridge` for both browsers, then reload the extension and keep the browser open. The extension prefers native messaging and falls back to the local bridge at `127.0.0.1:8766`. Edge and Chrome pair separately and can stay connected at the same time. If Settings says not connected, its diagnostics line shows the bridge port, expected origins, and whether any handshake arrived or was rejected. Voice input stays enabled; Muse job replies are text plus full laptop-control actions (open, move, click, double_click, right_click, scroll, press, type, wait, label, box, zoom, line, copy_region, record).  ## Architecture
 
 MuseDesktop separates the user interface, task planning, AI connections, and Windows execution. Common commands stay local, an AI connection is used only when a request needs it, and every desktop capability is gated by the permissions you choose in Settings.
 
@@ -100,10 +100,10 @@ flowchart TB
   core --> screen["Screen understanding<br/>visual context when a task needs it"]
   core --> control["Windows desktop control<br/>apps · windows · tabs · clicking · typing"]
   core --> ai{"AI connection"}
-  ai --> ext["Official Muse Chrome extension<br/>automatic local bridge · no pairing code"]
+  ai --> ext["Muse bridge extension in Edge/Chrome<br/>native messaging com.musedesktop.bridge · no pairing code"]
   ai --> hosted["Supported account, API key,<br/>or a server you control"]
   ai --> localai["Local AI<br/>where your hardware supports it"]
-  ext --> muse["Muse in Chrome<br/>session and cookies stay in Chrome"]
+  ext --> muse["Muse in Edge/Chrome<br/>session and cookies stay in the browser"]
   control --> windows["Windows 10 / 11<br/>applications and folders"]
 
   classDef primary fill:#1767d6,color:#ffffff,stroke:#0f4c9c,stroke-width:2px
@@ -120,7 +120,7 @@ flowchart TB
 | --- | --- |
 | **Interface** | The compact bar, tray menu, voice and text input, Settings, and Stop controls. |
 | **Desktop core** | Interprets each request, decides whether it can run locally, plans the steps, and applies your permission settings before anything executes. |
-| **AI connection** | Provides model reasoning through the official Muse extension, a supported account, an API key, your own server, or local AI. |
+| **AI connection** | Provides model reasoning through the Muse bridge extension (Edge/Chrome, native messaging), a supported account, an API key, your own server, or local AI. |
 | **Execution** | Carries out approved actions on Windows: opening apps and folders, switching windows and tabs, scrolling, clicking, and typing. |
 | **Safety boundary** | Sensitive actions can require approval, the local bridge accepts only the official Muse extension, and a task can be stopped at any time. |
 
