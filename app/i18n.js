@@ -1,4 +1,12 @@
 const korean = {
+  "The Muse bridge extension is connected automatically.":
+    "Muse 브리지 확장이 자동으로 연결되어 있습니다.",
+  "Waiting for the Muse bridge extension in Edge or Chrome to reconnect.":
+    "Edge 또는 Chrome의 Muse 브리지 확장이 다시 연결되기를 기다리는 중입니다.",
+  "Keep the Muse bridge extension (github.com/huzaifa818/Muse-Extension) enabled and signed in to Muse in Edge or Chrome. Keep the browser open.":
+    "Muse 브리지 확장(github.com/huzaifa818/Muse-Extension)을 Edge 또는 Chrome에서 활성화하고 Muse에 로그인한 상태로 유지하세요. 브라우저를 열어 두세요.",
+  "Use the Muse bridge extension in Edge or Chrome. It connects securely to MuseDesktop on this computer through native messaging. No pairing code is needed.":
+    "Edge 또는 Chrome에서 Muse 브리지 확장을 사용하세요. 네이티브 메시징을 통해 이 컴퓨터의 MuseDesktop에 안전하게 연결됩니다. 페어링 코드는 필요하지 않습니다.",
   "Paused · Open the app in Wayland mode to type.":
     "일시 정지 · 입력하려면 앱을 Wayland 모드로 여세요.",
   "MuseDesktop checks one picture of your screen on this computer, then discards it.":
@@ -961,6 +969,14 @@ const korean = {
 };
 
 const simplifiedChinese = {
+  "The Muse bridge extension is connected automatically.":
+    "Muse 桥接扩展已自动连接。",
+  "Waiting for the Muse bridge extension in Edge or Chrome to reconnect.":
+    "正在等待 Edge 或 Chrome 中的 Muse 桥接扩展重新连接。",
+  "Keep the Muse bridge extension (github.com/huzaifa818/Muse-Extension) enabled and signed in to Muse in Edge or Chrome. Keep the browser open.":
+    "请在 Edge 或 Chrome 中保持 Muse 桥接扩展（github.com/huzaifa818/Muse-Extension）启用并登录 Muse。保持浏览器打开。",
+  "Use the Muse bridge extension in Edge or Chrome. It connects securely to MuseDesktop on this computer through native messaging. No pairing code is needed.":
+    "在 Edge 或 Chrome 中使用 Muse 桥接扩展。它通过原生消息传递安全连接到此计算机上的 MuseDesktop。无需配对码。",
   "Paused · Open the app in Wayland mode to type.":
     "已暂停 · 请以 Wayland 模式打开应用以便输入。",
   "MuseDesktop checks one picture of your screen on this computer, then discards it.":
@@ -1916,6 +1932,14 @@ const simplifiedChinese = {
 };
 
 const traditionalChinese = {
+  "The Muse bridge extension is connected automatically.":
+    "Muse 橋接擴充功能已自動連接。",
+  "Waiting for the Muse bridge extension in Edge or Chrome to reconnect.":
+    "正在等待 Edge 或 Chrome 中的 Muse 橋接擴充功能重新連接。",
+  "Keep the Muse bridge extension (github.com/huzaifa818/Muse-Extension) enabled and signed in to Muse in Edge or Chrome. Keep the browser open.":
+    "請在 Edge 或 Chrome 中保持 Muse 橋接擴充功能（github.com/huzaifa818/Muse-Extension）啟用並登入 Muse。保持瀏覽器開啟。",
+  "Use the Muse bridge extension in Edge or Chrome. It connects securely to MuseDesktop on this computer through native messaging. No pairing code is needed.":
+    "在 Edge 或 Chrome 中使用 Muse 橋接擴充功能。它透過原生訊息傳遞安全連接到此電腦上的 MuseDesktop。無需配對碼。",
   "Paused · Open the app in Wayland mode to type.":
     "已暫停 · 請以 Wayland 模式開啟應用程式以便輸入。",
   "MuseDesktop checks one picture of your screen on this computer, then discards it.":
