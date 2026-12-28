@@ -110,8 +110,8 @@ function aiStatus() {
       : prefs.museStatus === "connected"
         ? tr("Extension connected")
         : prefs.musePaired
-          ? tr("Paired · waiting for extension")
-          : tr("Extension not paired");
+          ? tr("Waiting for Muse extension")
+          : tr("Extension not connected");
   if (["here", "ollama", "studio", "minicpm"].includes(id))
     return tr("On {computer}", { computer: here() });
   const saved = prefs.credentials[id];
@@ -405,7 +405,7 @@ const pages = {
           : prefs.musePaired
             ? tr("Paired · waiting for extension")
             : tr("Extension not paired");
-    const pairingMessage = h(
+    const connectionMessage = h(
       "p",
       { role: "status", "aria-live": "polite" },
       tr(
@@ -413,7 +413,7 @@ const pages = {
           ? "The official Muse extension is connected automatically."
           : prefs.musePaired
             ? "Waiting for the official Muse extension to reconnect."
-            : "Install and sign in to the official Muse extension in Chrome. It will connect automatically.",
+            : "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.",
       ),
     );
     const checkBridge = opens(
@@ -423,7 +423,7 @@ const pages = {
         try {
           applyPrefs(await sky.invoke("settings"));
         } catch (error) {
-          pairingMessage.textContent = tr(reason(error));
+          connectionMessage.textContent = tr(reason(error));
         }
       }),
     );
@@ -446,12 +446,12 @@ const pages = {
           bridgeState(),
           prefs.museStatus === "connected" ? "ok" : "no",
         ),
-      prefs.provider === "muse" && pairingMessage,
+      prefs.provider === "muse" && connectionMessage,
       prefs.provider === "muse" && checkBridge,
       prefs.provider === "muse" &&
         tip(
           tr(
-            "In Chrome, right-click the Muse extension icon and choose Connect MuseDesktop. This uses your existing Muse sign-in. Cookies and passwords are never copied.",
+            "Keep the official Muse extension enabled and signed in to Muse in Chrome. MuseDesktop uses that existing browser session. Cookies and passwords are never copied.",
           ),
         ),
       opens("Codex", tr("Uses the plan you already have"), setup("codex")),
