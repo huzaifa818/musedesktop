@@ -215,9 +215,6 @@ function getMuseBridge() {
   museBridge.listen();
   return museBridge;
 }
-// Start the local bridge as soon as Muse is the selected provider. The official
-// extension can then authenticate in the background without waiting for a task.
-if (provider() === "muse") getMuseBridge();
 // The choice may have been saved before this AI stopped getting names.
 const namesShared = () =>
   config.shareControls === true && sharesNames(provider());
@@ -4287,6 +4284,9 @@ else
         console.warn("Could not read preferences. Using defaults.");
       }
     }
+    // Start the local bridge after preferences load so the official extension
+    // can authenticate in the background without waiting for a first task.
+    if (provider() === "muse") getMuseBridge();
     packagedWhisper();
     useConnectorFolder(path.join(app.getPath("userData"), "connector"));
     // Voice works with every model here. Keep the choice of anyone who made one.
