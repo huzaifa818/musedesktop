@@ -211,9 +211,6 @@ function getMuseBridge() {
   museBridge ??= new MuseBridge({
     tokenHash: config.museTokenHash || null,
     onTokenHash: (museTokenHash) => write({ ...config, museTokenHash }),
-    pairingState: config.musePairingState || null,
-    onPairingState: (musePairingState) =>
-      write({ ...config, musePairingState }),
   });
   museBridge.listen();
   return museBridge;
@@ -1126,38 +1123,6 @@ handle("shortcut", async (action, value) => {
     refreshSettings();
   }
   return result?.error ? { ...result, keys: labels(value) } : result;
-});
-// Pairing is an explicit local action. The bridge never opens the Muse site
-// or handles browser cookies; it only gives the extension a short-lived code.
-handle("musePair", async () => {
-  const bridge = getMuseBridge();
-  const server = bridge.server;
-  if (!server)
-    throw Error(
-      "The local extension bridge did not start. Restart MuseDesktop and try again.",
-    );
-  if (!server.listening) {
-    await new Promise((resolve, reject) => {
-      const ready = () => {
-        server.off("error", failed);
-        resolve();
-      };
-      const failed = (error) => {
-        server.off("listening", ready);
-        reject(error);
-      };
-      server.once("listening", ready);
-      server.once("error", failed);
-    }).catch((error) => {
-      throw Error(
-        error.code === "EADDRINUSE"
-          ? "Port 8766 is already in use. Close the other app using it, then restart MuseDesktop."
-          : "The local extension bridge could not start. Restart MuseDesktop and try again.",
-      );
-    });
-  }
-  const code = bridge.startPairing();
-  return { code, expiresAt: bridge.pairing.expiresAt };
 });
 // Connect only after the service accepted the key. Until then, the AI that
 // worked before stays in place. Only the latest choice can replace it.
