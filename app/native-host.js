@@ -57,7 +57,7 @@ function createDecoder(onMessage) {
 async function relay(message, { origin, port = PORT, fetchImpl = fetch } = {}) {
   const id = message?.id ?? null;
   if (!BRIDGE_ORIGINS.includes(origin)) return { id, status: 403, body: { error: "origin not allowed" } };
-  if (!ALLOWED_PATHS.has(message?.path)) return { id, status: 404, body: { error: "path not allowed" } };
+  const pathname = String(message?.path || "").split("?")[0];  if (!ALLOWED_PATHS.has(pathname)) return { id, status: 404, body: { error: "path not allowed" } };
   const method = message.method === "GET" ? "GET" : "POST";
   try {
     const response = await fetchImpl(`http://127.0.0.1:${port}${message.path}`, {
