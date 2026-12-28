@@ -1,23 +1,19 @@
 # MuseDesktop Bridge Chrome Extension
 
-Clean-room Manifest V3 extension. It connects Muse in Chrome to the
-MuseDesktop desktop pill on the same PC through `http://127.0.0.1:8766`.
-No cookies are read or set, no Muse extension code is used, and no API
-key is required. The only host permission is the localhost bridge.
+Clean-room Manifest V3 extension. It pairs Chrome with the MuseDesktop desktop app on the same PC through `http://127.0.0.1:8766`.
+
+**This is a local manual text relay, not a Muse website integration.** It does not sign in to the Muse website, read its page, or send prompts into the site. You copy a queued request into the Muse page and paste the text reply back into this popup. No cookies are read or set, no website credentials are copied, and no API key is required. The only host permission is the localhost bridge.
 
 ## Install (one time)
 
-1. Open MuseDesktop and right-click the orb, then open Settings.
-2. Click **Open extension folder** in Settings.
-3. In Chrome, open `chrome://extensions`, turn on **Developer mode**,
-   click **Load unpacked**, and select the `extension` folder.
-4. Click the MuseDesktop Bridge icon, enter the pairing code from
-   MuseDesktop Settings once, and click **Pair and auto-connect**.
+1. In MuseDesktop, open **Settings → Your AI → Switch AI → Muse extension**.
+2. Click **Open extension folder**.
+3. In Chrome, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the opened `extension` folder.
+4. In MuseDesktop Settings, click **Generate pairing code**.
+5. Click the MuseDesktop Bridge icon, enter the six-digit code, and click **Pair and auto-connect**.
 
-After that, the extension reconnects automatically whenever MuseDesktop is
-running. The badge shows connection status and waiting messages.
+After that, the extension reconnects automatically whenever MuseDesktop is running. The badge shows connection state and waiting messages. Pairing codes expire after five minutes and repeated incorrect attempts are rate-limited.
 
-## Language matching
+## Language and output
 
-English question → English reply. Roman Urdu or Urdu question → Roman
-Urdu reply. The queue message carries a reply-language hint.
+MuseDesktop asks for a text-only reply in the same language and writing system as the request: English, Urdu script or Roman Urdu. This extension does not speak replies or play generated audio.
