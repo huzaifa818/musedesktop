@@ -1,6 +1,6 @@
 # MuseDesktop roadmap
 
-> **Current release scope:** MuseDesktop 1.0.1 is now a Windows-only desktop release (Windows 10/11, 64-bit). Release notes below v1.0.1 are historical and may describe macOS or Linux behavior that is no longer shipped or supported. See the [current download guide](README.md#download).
+> **Current release scope:** MuseDesktop 1.0.2 is now a Windows-only desktop release (Windows 10/11, 64-bit). Release notes below v1.0.2 are historical and may describe macOS or Linux behavior that is no longer shipped or supported. See the [current download guide](README.md#download).
 
 **First, make everyday commands dependable.** You should be able to install MuseDesktop, open an app, scroll a page, type in the intended window and stop the moment you take over. A missed command is frustrating. A command that reaches the wrong window can do harm. We fix that risk first.
 

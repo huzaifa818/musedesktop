@@ -452,9 +452,9 @@ class Muse {
       if (!this.bridge.paired()) {
         const code = this.bridge.startPairing();
         throw Error(
-          "Pair the MuseDesktop Bridge extension first. Pairing code: " +
+          "Connect the official Muse from Meta Chrome extension to MuseDesktop. Pairing code: " +
             code +
-            " (valid 5 minutes). Open the extension in Chrome and enter it.",
+            " (valid 5 minutes). In Chrome, right-click the Muse extension icon, choose Connect MuseDesktop, and enter this code.",
         );
       }
       const view = new View(this);

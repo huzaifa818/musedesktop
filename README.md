@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml"><img alt="Windows CI" src="https://github.com/huzaifa818/musedesktop/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-1767d6">
+  <img alt="Version 1.0.2" src="https://img.shields.io/badge/version-1.0.2-1767d6">
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-1767d6">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1767d6"></a>
 </p>
@@ -34,8 +34,8 @@ MuseDesktop is an open-source Windows desktop assistant. Bring up its compact ba
 
 | Package | Use it when | Download |
 | --- | --- | --- |
-| **Setup installer** | You want a normal per-user Windows installation, Start menu shortcut, and automatic update support. | [MuseDesktop 1.0.1 Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.1/MuseDesktop-1.0.1-win-x64-Setup.exe) |
-| **Portable archive** | You want to extract the app and run it without installing it. | [MuseDesktop 1.0.1 Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.1/MuseDesktop-1.0.1-win-x64.zip) |
+| **Setup installer** | You want a normal per-user Windows installation, Start menu shortcut, and automatic update support. | [MuseDesktop 1.0.2 Setup (.exe)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.2/MuseDesktop-1.0.2-win-x64-Setup.exe) |
+| **Portable archive** | You want to extract the app and run it without installing it. | [MuseDesktop 1.0.2 Portable (.zip)](https://github.com/huzaifa818/musedesktop/releases/download/v1.0.2/MuseDesktop-1.0.2-win-x64.zip) |
 
 Verify a download against the [SHA-256 checksums](https://github.com/huzaifa818/musedesktop/releases/latest/download/SHA256SUMS). Release files and notes are published on the [GitHub Releases page](https://github.com/huzaifa818/musedesktop/releases).
 
@@ -86,18 +86,17 @@ These commands do not need an AI account or an API key.
 
 ## Muse browser extension
 
-The bundled Chrome extension connects MuseDesktop to Muse through a local bridge at 127.0.0.1:8766. It does not need an API key and does not read or change browser cookies.
+MuseDesktop connects to the **official Muse from Meta Chrome extension** that you already use. It does not bundle a duplicate extension or copy your browser cookies, passwords, or Muse sign-in.
 
-1. Open MuseDesktop and go to **Settings → Your AI**.
-2. Select the **Muse extension** connection.
-3. Open chrome://extensions in Chrome and enable **Developer mode**.
-4. Choose **Load unpacked** and select the repository's extension/ folder.
-5. Open the **MuseDesktop Bridge** extension, enter the six-digit code displayed in MuseDesktop Settings, and choose **Pair and auto-connect**.
+1. Install or update [Muse from Meta in the Chrome Web Store](https://chromewebstore.google.com/detail/muse-from-meta/jnakhhjmpmoohbjgfccbccfoifnmbdjd).
+2. Open Muse in Chrome and sign in to your Muse account as usual.
+3. In MuseDesktop, open **Settings → Your AI → Muse extension**, then choose **Generate pairing code**.
+4. In Chrome, right-click the Muse extension icon and choose **Connect MuseDesktop**. Enter the six-digit code shown in MuseDesktop on the extension's pairing page.
+5. Return to MuseDesktop and choose **Check connection**. The status should change to **Extension connected**.
 
-Pairing is one-time. The extension stores its bridge token in Chrome's local extension storage and reconnects when MuseDesktop is running. Pairing attempts are rate-limited. If you reach the temporary lockout, wait for the timer shown by the extension before trying again.
+**Why is there a pairing code after signing in?** Signing in authenticates you to Muse. The short-lived code is a separate, one-time local authorization that links the already signed-in Chrome extension to this copy of MuseDesktop on your PC. It is not another Muse login. The code expires after five minutes; after pairing, the app stores a local token and reconnects when both apps are running. Pair again only after disconnecting, clearing the app's local data, or revoking the connection.
 
-To disconnect, remove the extension or clear its stored connection from the browser extension settings.
-
+The bridge listens only on `127.0.0.1:8766` and accepts requests from the official Muse extension. It does not access or copy browser cookies or passwords. To disconnect, use the extension's connection controls or clear its connection in Chrome.
 ## Privacy and control
 
 MuseDesktop is designed to keep desktop access visible and controllable.
@@ -117,7 +116,7 @@ MuseDesktop supports several ways to provide AI:
 
 | Connection | What it does | What you need |
 | --- | --- | --- |
-| **Muse extension** | Connects to Muse through the local browser extension. | Chrome extension and one-time pairing. |
+| **Muse extension** | Connects through the official Muse from Meta Chrome extension. | Existing Muse sign-in and one-time local pairing. |
 | **Your account** | Uses a supported account connection. | Sign-in to that provider. |
 | **API key** | Sends a request to your selected hosted provider. | Your own provider API key. |
 | **Your own server** | Connects to a compatible server you control. | Server URL and, if required, an API key. |
@@ -161,7 +160,6 @@ The release workflow also creates latest.yml, which is used by the Windows auto-
 ```text
 musedesktop/
 ├── app/          Electron application and desktop control
-├── extension/    Muse browser extension and local queue bridge
 ├── assets/       Application icons and artwork
 ├── bin/          Command-line entry points
 ├── design/       UI prototypes and design references

@@ -208,18 +208,22 @@ test("archived translations contain no unsupported platforms or old product comp
   }
 });
 
-test("the English README presents the Windows 1.0.1 release clearly", () => {
+test("the English README presents the Windows 1.0.2 release and official Muse pairing", () => {
   const page = readFileSync(join(root, "../../README.md"), "utf8");
   assert.match(page, /Your Windows desktop assistant for Muse/);
   assert.match(page, /Windows 10 and Windows 11/);
-  assert.match(page, /MuseDesktop-1\.0\.1-win-x64-Setup\.exe/);
-  assert.match(page, /MuseDesktop-1\.0\.1-win-x64\.zip/);
+  assert.match(page, /MuseDesktop-1\.0\.2-win-x64-Setup\.exe/);
+  assert.match(page, /MuseDesktop-1\.0\.2-win-x64\.zip/);
   assert.match(page, /Muse browser extension/);
+  assert.match(page, /chromewebstore\.google\.com\/detail\/muse-from-meta/);
+  assert.match(page, /one-time local authorization/);
+  assert.match(page, /Connect MuseDesktop/);
   assert.match(page, /Privacy and control/);
+  assert.doesNotMatch(page, /Load unpacked|extension\/ folder|MuseDesktop Bridge extension/);
   assert.doesNotMatch(page, /macOS|Apple silicon|AppImage|Skydive/);
 });
 
-test("translated READMEs are marked as archived for the Windows-only 1.0.0 release", () => {
+test("translated READMEs remain archived snapshots with their original published downloads", () => {
   const windowsDownloads = (page) =>
     new Set(
       (
@@ -230,13 +234,9 @@ test("translated READMEs are marked as archived for the Windows-only 1.0.0 relea
         /MuseDesktop-1\.0\.1-win-x64(?:-Setup\.exe|\.zip)$/.test(url),
       ),
     );
-  const expected = windowsDownloads(
-    readFileSync(join(root, "../../README.md"), "utf8"),
-  );
-  assert.equal(expected.size, 2);
   for (const file of guides) {
     const page = readFileSync(join(root, file), "utf8");
-    assert.deepEqual(windowsDownloads(page), expected, file);
+    assert.equal(windowsDownloads(page).size, 2, file);
     assert.match(page, /Current release notice/);
     assert.match(page, /Windows 10 and Windows 11/);
     assert.ok(page.includes("../../README.md#download"), file);

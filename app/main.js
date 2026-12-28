@@ -20,7 +20,7 @@ if (
   app.isPackaged &&
   process.platform !== "win32"
 ) {
-  console.error("MuseDesktop 1.0.1 supports Windows 10 and Windows 11 only.");
+  console.error("MuseDesktop 1.0.2 supports Windows 10 and Windows 11 only.");
   app.exit?.(1);
   return;
 }

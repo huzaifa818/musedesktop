@@ -1,6 +1,6 @@
 # How fast is MuseDesktop?
 
-> **Current release scope:** This is historical benchmark material. Some measurements were captured on Mac or Linux; they are not platform-support claims for MuseDesktop 1.0.1, which supports Windows 10/11 (64-bit) only. See the [current Windows guide](../README.md#download).
+> **Current release scope:** This is historical benchmark material. Some measurements were captured on Mac or Linux; they are not platform-support claims for MuseDesktop 1.0.2, which supports Windows 10/11 (64-bit) only. See the [current Windows guide](../README.md#download).
 
 **A local voice shortcut.** I measured **266 ms** from the last voiced audio block to a page moving in an offscreen window with Whisper and Codex connected. All ten warm scrolls ran locally. Whisper alone measured **267 ms**. [Choose a setup, inspect the architecture and rerun the scroll test](fast-voice.md).
 

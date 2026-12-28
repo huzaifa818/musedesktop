@@ -33,6 +33,28 @@ test("permissions default allow", () => {
   assert.equal(reviewLevel({}), "never");
 });
 const { Muse } = require("../app/muse-provider");
+test("an unpaired Muse request explains how to connect the official extension", async () => {
+  let message = "";
+  const bridge = {
+    serverError: null,
+    listen() {},
+    paired: () => false,
+    startPairing: () => "123456",
+  };
+  const client = new Muse("", {
+    museBridge: bridge,
+    status: () => {},
+    prepare: () => {},
+    error: (value) => {
+      message = value;
+    },
+  });
+  await client.ask("Explain this screen");
+  assert.match(message, /official Muse from Meta Chrome extension/);
+  assert.match(message, /Connect MuseDesktop/);
+  assert.match(message, /123456/);
+  assert.doesNotMatch(message, /MuseDesktop Bridge extension/);
+});
 test("muse client runs reply steps through act then done", async () => {
   const { MuseBridge } = require("../app/muse-provider");
   const bridge = new MuseBridge({ tokenHash: "x" });

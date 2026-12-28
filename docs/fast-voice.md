@@ -1,6 +1,6 @@
 # How I got a page to scroll in 266 ms
 
-> **Current release scope:** This is historical voice and latency research. Mac and Linux test notes refer to older test environments, not current desktop support. MuseDesktop 1.0.1 supports Windows 10/11 (64-bit) only. See the [current Windows guide](../README.md#download).
+> **Current release scope:** This is historical voice and latency research. Mac and Linux test notes refer to older test environments, not current desktop support. MuseDesktop 1.0.2 supports Windows 10/11 (64-bit) only. See the [current Windows guide](../README.md#download).
 
 When I say “scroll down”, my computer already knows which window has focus. Sending a picture of it to a model adds a round trip. I let Whisper start transcribing the command during the pause at the end of my sentence. By the time MuseDesktop decides I’ve stopped speaking, the words are usually ready.
 
@@ -10,7 +10,7 @@ When I say “scroll down”, my computer already knows which window has focus. 
 
 ## Choose a setup
 
-[MuseDesktop 1.0.1](../README.md#download) turns speech into text on your Mac or Windows PC, with nothing to install. If you have an older version, choose **Check for updates** in the menu bar or tray.
+[MuseDesktop 1.0.2](../README.md#download) turns speech into text on your Mac or Windows PC, with nothing to install. If you have an older version, choose **Check for updates** in the menu bar or tray.
 
 <p align="center">
   <img src="screenshots/setup-ai.png" width="60%" alt="Choose your AI: Codex, this computer, an API key or your own server">
