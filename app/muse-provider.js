@@ -356,12 +356,12 @@ const romanUrduWords = [
   "yr",
 ];
 const romanUrduPattern = new RegExp(
-  String.raw`\\b(?:${romanUrduWords.join("|")})\\b`,
+  "\\b(?:" + romanUrduWords.join("|") + ")\\b",
   "i",
 );
 const detectLanguage = (text) => {
   const value = String(text);
-  if (/[\\u0600-\\u06FF]/u.test(value)) return "ur";
+  if (/[\u0600-\u06FF]/u.test(value)) return "ur";
   return romanUrduPattern.test(value) ? "roman-urdu" : "en";
 };
 const instructions = [
