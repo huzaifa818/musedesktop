@@ -254,10 +254,16 @@ const pages = {
         ? []
         : chat
           ? chatModels.map((m) => ({ ...m, connection: "codex" }))
-          : (service?.models || []).filter((m) => !m.live || m.id === prefs.model);
+          : (service?.models || []).filter(
+              (m) => !m.live || m.id === prefs.model,
+            );
     const current = prefs.provider + " " + prefs.model;
     const key = (m) => m.connection + " " + m.id;
-    if (prefs.provider !== "muse" && prefs.model && !list.some((m) => key(m) === current))
+    if (
+      prefs.provider !== "muse" &&
+      prefs.model &&
+      !list.some((m) => key(m) === current)
+    )
       list.push({
         connection: prefs.provider,
         id: prefs.model,
@@ -399,7 +405,11 @@ const pages = {
           : prefs.musePaired
             ? tr("Paired · waiting for extension")
             : tr("Extension not paired");
-    const code = h("p", { "aria-live": "polite" }, tr("No pairing code generated."));
+    const code = h(
+      "p",
+      { "aria-live": "polite" },
+      tr("No pairing code generated."),
+    );
     const pairingMessage = h(
       "p",
       { role: "status" },
@@ -407,7 +417,10 @@ const pages = {
         "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.",
       ),
     );
-    const generatePairing = btn("pri", tr("Generate pairing code"), async () => {
+    const generatePairing = btn(
+      "pri",
+      tr("Generate pairing code"),
+      async () => {
       if (generatePairing.disabled) return;
       generatePairing.disabled = true;
       code.textContent = tr("Generating…");
