@@ -322,12 +322,45 @@ function parseActions(reply) {
     return { text, actions: [] };
   }
 }
+const romanUrduWords = [
+  "karo",
+  "kar do",
+  "krdo",
+  "banao",
+  "kholo",
+  "mujhe",
+  "mera",
+  "meri",
+  "mere",
+  "desktop par",
+  "nahi",
+  "nahin",
+  "haan",
+  "hai",
+  "hain",
+  "hy",
+  "karna",
+  "krna",
+  "chahiye",
+  "batao",
+  "btao",
+  "dikhao",
+  "kya",
+  "kaise",
+  "kahan",
+  "theek",
+  "acha",
+  "yar",
+  "yr",
+];
+const romanUrduPattern = new RegExp(
+  String.raw`\\b(?:${romanUrduWords.join("|")})\\b`,
+  "i",
+);
 const detectLanguage = (text) => {
   const value = String(text);
-  if (/[\u0600-\u06FF]/u.test(value)) return "ur";
-  return /\b(karo|kar do|krdo|banao|kholo|mujhe|mera|meri|mere|desktop par|nahi|nahin|haan|hai|hain|hy|karna|krna|chahiye|batao|btao|dikhao|kya|kaise|kahan|theek|acha|yar|yr)\b/i.test(value)
-    ? "roman-urdu"
-    : "en";
+  if (/[\\u0600-\\u06FF]/u.test(value)) return "ur";
+  return romanUrduPattern.test(value) ? "roman-urdu" : "en";
 };
 const instructions = [
   "You are Muse inside MuseDesktop, controlling this Windows desktop.",
