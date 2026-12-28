@@ -405,41 +405,16 @@ const pages = {
           : prefs.musePaired
             ? tr("Paired · waiting for extension")
             : tr("Extension not paired");
-    const code = h(
-      "p",
-      { "aria-live": "polite" },
-      tr("No pairing code generated."),
-    );
     const pairingMessage = h(
       "p",
-      { role: "status" },
+      { role: "status", "aria-live": "polite" },
       tr(
-        "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.",
+        prefs.museStatus === "connected"
+          ? "The official Muse extension is connected automatically."
+          : prefs.musePaired
+            ? "Waiting for the official Muse extension to reconnect."
+            : "Install and sign in to the official Muse extension in Chrome. It will connect automatically.",
       ),
-    );
-    let generatingPairing = false;
-    const generatePairing = opens(
-      tr("Generate pairing code"),
-      tr(
-        "Create a six-digit code and enter it in the existing Muse extension pairing page.",
-      ),
-      quietly(async () => {
-        if (generatingPairing) return;
-        generatingPairing = true;
-        code.textContent = tr("Generating…");
-        try {
-          const result = await sky.invoke("musePair");
-          code.textContent = result.code;
-          pairingMessage.textContent = tr(
-            "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.",
-          );
-        } catch (error) {
-          code.textContent = tr("No pairing code available.");
-          pairingMessage.textContent = tr(reason(error));
-        } finally {
-          generatingPairing = false;
-        }
-      }),
     );
     const checkBridge = opens(
       tr("Check connection"),
@@ -467,14 +442,12 @@ const pages = {
       prefs.provider === "muse" &&
         row(
           tr("Connection status"),
-          tr("The bridge only pairs Chrome with this PC."),
+          tr("The official extension connects securely to this PC."),
           bridgeState(),
           prefs.museStatus === "connected" ? "ok" : "no",
         ),
-      prefs.provider === "muse" && h(".lab", null, tr("Pairing")),
-      prefs.provider === "muse" && code,
       prefs.provider === "muse" && pairingMessage,
-      prefs.provider === "muse" && two(generatePairing, checkBridge),
+      prefs.provider === "muse" && checkBridge,
       prefs.provider === "muse" &&
         tip(
           tr(
