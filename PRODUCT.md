@@ -225,11 +225,12 @@ The order matters. Voice comes before the AI, because hearing it work is the mom
 
 ## Your AI
 
-MuseDesktop doesn’t have an AI of its own. You choose one, and you can change it whenever you like. There are four ways in, and each one ends with a model already picked.
+MuseDesktop doesn’t have an AI of its own. You choose one, and you can change it whenever you like. There are five ways in, including a local browser bridge.
 
 | Way in | What it means | What it costs |
 | --- | --- | --- |
 | **Use Codex** | Sign in with the account you have. Best for most people | Counts toward your plan |
+| **Muse extension** | A localhost-only manual text relay to the Chrome extension. Pairing does not sign in to or control the Muse website. | No API key; website use is manual |
 | **Keep it on this Mac** or **this PC** | A model called Qwen3-VL 2B runs on your computer. Nothing you say or show leaves it. Mac and Windows | Free, after one 1.9 GB download. Needs about 8 GB of memory and 3 GB of space |
 | **Use an API key** | Paste a key. MuseDesktop recognizes whose it is | You pay that company |
 | **Connect your own server** | Ollama, MonstarX Studio, LM Studio, vLLM, Azure OpenAI or anything else that speaks the OpenAI API | Up to you |
