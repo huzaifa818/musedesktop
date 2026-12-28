@@ -11,7 +11,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { execFile } = require("node:child_process");
-const { BRIDGE_EXTENSION_ID, BRIDGE_ORIGINS, PORT } = require("./muse-provider");
+const { BRIDGE_ORIGINS, PORT } = require("./muse-provider");
 
 const HOST_NAME = "com.musedesktop.bridge";
 const ALLOWED_PATHS = new Set([
