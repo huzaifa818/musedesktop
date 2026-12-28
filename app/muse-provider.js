@@ -8,9 +8,6 @@ const { validate, maxRounds, LocalCommands } = require("./commands");
 const { View } = require("./zoom");
 
 const PORT = Number(process.env.MUSEDESKTOP_PORT || 8766);
-const PAIRING_MAX_FAILURES = 5;
-const PAIRING_WINDOW_MS = 60_000;
-const PAIRING_LOCK_MS = 60_000;
 const hash = (v) => crypto.createHash("sha256").update(String(v)).digest("hex");
 const safeEqual = (a, b) =>
   a.length === b.length &&
@@ -20,8 +17,6 @@ class MuseBridge {
   constructor({
     tokenHash = null,
     onTokenHash = null,
-    pairingState = null,
-    onPairingState = null,
   } = {}) {
     this.queue = [];
     this.queueEpoch = crypto.randomUUID();
@@ -29,71 +24,9 @@ class MuseBridge {
     this.pairing = null;
     this.tokenHash = tokenHash;
     this.onTokenHash = onTokenHash;
-    this.pairingState = {
-      failures: Number.isSafeInteger(pairingState?.failures)
-        ? Math.max(0, Math.min(PAIRING_MAX_FAILURES, pairingState.failures))
-        : 0,
-      windowStartedAt: Number.isFinite(pairingState?.windowStartedAt)
-        ? Math.max(0, pairingState.windowStartedAt)
-        : 0,
-      lockedUntil: Number.isFinite(pairingState?.lockedUntil)
-        ? Math.max(0, pairingState.lockedUntil)
-        : 0,
-    };
-    this.onPairingState = onPairingState;
     this.lastHeartbeat = 0;
     this.server = null;
     this.nextId = 1;
-  }
-  savePairingState() {
-    this.onPairingState?.({ ...this.pairingState });
-  }
-  pairingLockout(now = Date.now()) {
-    if (this.pairingState.lockedUntil > now)
-      return Math.ceil((this.pairingState.lockedUntil - now) / 1000);
-    if (
-      this.pairingState.windowStartedAt &&
-      now - this.pairingState.windowStartedAt >= PAIRING_WINDOW_MS
-    ) {
-      this.pairingState = {
-        failures: 0,
-        windowStartedAt: now,
-        lockedUntil: 0,
-      };
-      this.savePairingState();
-    }
-    return 0;
-  }
-  failedPairing(now = Date.now()) {
-    this.pairingLockout(now);
-    if (!this.pairingState.windowStartedAt)
-      this.pairingState.windowStartedAt = now;
-    this.pairingState.failures++;
-    if (this.pairingState.failures >= PAIRING_MAX_FAILURES) {
-      this.pairingState.failures = PAIRING_MAX_FAILURES;
-      this.pairingState.lockedUntil = now + PAIRING_LOCK_MS;
-    }
-    this.savePairingState();
-    return this.pairingState.lockedUntil > now
-      ? Math.ceil((this.pairingState.lockedUntil - now) / 1000)
-      : 0;
-  }
-  resetPairingFailures() {
-    this.pairingState = {
-      failures: 0,
-      windowStartedAt: 0,
-      lockedUntil: 0,
-    };
-    this.savePairingState();
-  }
-  startPairing() {
-    const code = String(crypto.randomInt(100000, 1000000));
-    this.pairing = {
-      codeHash: hash(code),
-      expiresAt: Date.now() + 5 * 60_000,
-      attempts: 0,
-    };
-    return code;
   }
   paired() {
     return Boolean(this.tokenHash);
@@ -199,40 +132,17 @@ class MuseBridge {
         } catch {
           return send(req, res, 400, { error: "bad_json" });
         }
-        if (req.method === "POST" && url.pathname === "/pair/confirm") {
-          const now = Date.now();
-          const retryAfterSeconds = this.pairingLockout(now);
-          if (retryAfterSeconds)
-            return send(req, res, 429, {
-              error: "pairing_locked",
-              retryAfterSeconds,
-              message:
-                "Too many incorrect codes. Try pairing again after the lockout.",
-            });
-          if (!this.pairing || this.pairing.expiresAt < now)
-            return send(req, res, 410, { error: "pairing_expired" });
-          if (!safeEqual(hash(body.code || ""), this.pairing.codeHash)) {
-            const retryAfter = this.failedPairing(now);
-            if (retryAfter)
-              return send(req, res, 429, {
-                error: "pairing_locked",
-                retryAfterSeconds: retryAfter,
-                message:
-                  "Too many incorrect codes. Try pairing again after the lockout.",
-              });
-            return send(req, res, 401, {
-              error: "pairing_code_mismatch",
-              attemptsRemaining:
-                PAIRING_MAX_FAILURES - this.pairingState.failures,
-            });
-          }
+        if (req.method === "POST" && url.pathname === "/pair/auto") {
+          if (origin !== "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd")
+            return send(req, res, 403, { error: "extension_origin_required" });
           const token = crypto.randomBytes(32).toString("hex");
           this.tokenHash = hash(token);
           this.onTokenHash?.(this.tokenHash);
-          this.pairing = null;
-          this.resetPairingFailures();
-          this.lastHeartbeat = now;
-          return send(req, res, 200, { ok: true, token });
+          this.lastHeartbeat = Date.now();
+          this.queue = [];
+          this.queueEpoch = crypto.randomUUID();
+          this.nextId = 1;
+          return send(req, res, 200, { ok: true, token, connectionState: "connected" });
         }
         const token = (req.headers.authorization || "").replace(
           /^Bearer\s+/i,
@@ -449,14 +359,8 @@ class Muse {
             ? "Port 8766 is already in use. Close the other app using it, then restart MuseDesktop."
             : "The local extension bridge could not start. Restart MuseDesktop and try again.",
         );
-      if (!this.bridge.paired()) {
-        const code = this.bridge.startPairing();
-        throw Error(
-          "Pair the MuseDesktop Bridge extension first. Pairing code: " +
-            code +
-            " (valid 5 minutes). Open the extension in Chrome and enter it.",
-        );
-      }
+      if (!this.bridge.paired())
+        throw Error("Muse extension is not connected. Open or restart the official Muse extension in Chrome.");
       const view = new View(this);
       let note = "";
       for (let round = 0; round < maxRounds; round++) {
