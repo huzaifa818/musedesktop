@@ -96,14 +96,43 @@ async function startBridge(bridge) {
   };
 }
 
-async function confirmPairing(url, code) {
-  const response = await fetch(url + "/pair/confirm", {
+test("automatic connection requires the official extension origin", async (t) => {
+  let persistedHash = null;
+  const bridge = new MuseBridge({ onTokenHash: (value) => { persistedHash = value; } });
+  const running = await startBridge(bridge);
+  t.after(running.close);
+
+  const blocked = await fetch(running.url + "/pair/auto", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ code }),
+    body: "{}",
   });
-  return { status: response.status, body: await response.json() };
-}
+  assert.equal(blocked.status, 403);
+
+  const allowed = await fetch(running.url + "/pair/auto", {
+    method: "POST",
+    headers: {
+      origin: "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+      "content-type": "application/json",
+    },
+    body: "{}",
+  });
+  assert.equal(allowed.status, 200);
+  const body = await allowed.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.token.length, 64);
+  assert.equal(bridge.paired(), true);
+  assert.equal(persistedHash, crypto.createHash("sha256").update(body.token).digest("hex"));
+
+  const status = await fetch(running.url + "/muse/status", {
+    headers: {
+      origin: "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+      authorization: "Bearer " + body.token,
+    },
+  });
+  assert.equal(status.status, 200);
+  assert.equal((await status.json()).connectionState, "connected");
+});
 
 test("queue cursor exposes a process epoch and a stable latest ID", async (t) => {
   const token = "queue-cursor-test-token";
