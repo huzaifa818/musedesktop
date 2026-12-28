@@ -14,10 +14,7 @@ const safeEqual = (a, b) =>
   crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 class MuseBridge {
-  constructor({
-    tokenHash = null,
-    onTokenHash = null,
-  } = {}) {
+  constructor({ tokenHash = null, onTokenHash = null } = {}) {
     this.queue = [];
     this.queueEpoch = crypto.randomUUID();
     this.waiters = new Map();
