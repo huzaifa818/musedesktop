@@ -451,7 +451,9 @@ const pages = {
     return [
       opens(
         tr("Muse extension"),
-        tr("Use the Muse extension already installed in Chrome. No second extension is needed."),
+        tr(
+          "Use the Muse extension already installed in Chrome. No second extension is needed.",
+        ),
         chooseMuse,
         { value: tr(prefs.provider === "muse" ? "Selected" : "Connect") },
       ),
