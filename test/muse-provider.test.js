@@ -22,6 +22,8 @@ test("parse actions and language", () => {
   assert.equal(r.text, "Done");
   assert.equal(r.actions.length, 1);
   assert.equal(detectLanguage("Desktop par folder banao"), "roman-urdu");
+  assert.equal(detectLanguage("Mujhe Chrome kholo aur YouTube open karo"), "roman-urdu");
+  assert.equal(detectLanguage("یہ فائل کھولو اور کروم کھول دو"), "ur");
   assert.equal(detectLanguage("Open YouTube"), "en");
 });
 test("permissions default allow", () => {
