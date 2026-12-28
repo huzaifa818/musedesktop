@@ -221,7 +221,6 @@ test("an already-cancelled request is never added to the extension queue", async
   assert.equal(bridge.waiters.size, 0);
 });
 
-
 test("Muse bridge CORS is restricted to the existing official extension", async (t) => {
   const bridge = new MuseBridge();
   const running = await startBridge(bridge);
