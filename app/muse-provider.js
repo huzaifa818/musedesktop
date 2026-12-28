@@ -22,7 +22,7 @@ class MuseBridge {
     this.onTokenHash = onTokenHash;    this.onTokenHashes = onTokenHashes;
     this.lastHeartbeat = 0;
     this.server = null;
-    this.nextId = 1;    this.serverError = null;    this.lastHandshake = null;
+    this.nextId = 1;
   }
   paired() {
     return this.tokenHashes.size > 0;
@@ -142,7 +142,7 @@ class MuseBridge {
             );
           this.queue = [];
           this.queueEpoch = crypto.randomUUID();
-          this.nextId = 1;    this.serverError = null;    this.lastHandshake = null;
+          this.nextId = 1;
           return send(req, res, 200, {
             ok: true,
             token,
@@ -288,7 +288,7 @@ const instructions = [
   '[{"action":"open","text":"chrome","effect":"none"}]',
   "```",
   "Actions: open (listed app/folder name in text), move, click, double_click,",
-  "right_click, scroll, press (key/chord in text), type (text), wait, label, box.",
+  "right_click, scroll, press (key/chord in text), type (text), wait, label, box, zoom (x,y,w,h), line (x,y,x2,y2), copy_region (x,y,w,h), record (label).",
   "Every step needs effect: none, pay, delete, send, move, run or agree.",
   "Positions x,y are 0-1000 on each axis of the screenshot you were sent.",
   "Send 1-8 steps, then you will get a fresh screenshot and the result.",
@@ -451,4 +451,4 @@ class Muse {
   }
 }
 
-module.exports = { Muse, MuseBridge, parseActions, detectLanguage, PORT, BRIDGE_EXTENSION_ID, BRIDGE_ORIGIN, BRIDGE_EDGE_ORIGIN, BRIDGE_ORIGINS };
+module.exports = { Muse, MuseBridge, parseActions, detectLanguage, instructions, PORT, BRIDGE_EXTENSION_ID, BRIDGE_ORIGIN, BRIDGE_EDGE_ORIGIN, BRIDGE_ORIGINS };
