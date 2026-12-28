@@ -204,24 +204,24 @@ class MuseBridge {
           const now = Date.now();
           const retryAfterSeconds = this.pairingLockout(now);
           if (retryAfterSeconds)
-            return send(res, 429, {
+            return send(req, res, 429, {
               error: "pairing_locked",
               retryAfterSeconds,
               message:
                 "Too many incorrect codes. Try pairing again after the lockout.",
             });
           if (!this.pairing || this.pairing.expiresAt < now)
-            return send(res, 410, { error: "pairing_expired" });
+            return send(req, res, 410, { error: "pairing_expired" });
           if (!safeEqual(hash(body.code || ""), this.pairing.codeHash)) {
             const retryAfter = this.failedPairing(now);
             if (retryAfter)
-              return send(res, 429, {
+              return send(req, res, 429, {
                 error: "pairing_locked",
                 retryAfterSeconds: retryAfter,
                 message:
                   "Too many incorrect codes. Try pairing again after the lockout.",
               });
-            return send(res, 401, {
+            return send(req, res, 401, {
               error: "pairing_code_mismatch",
               attemptsRemaining:
                 PAIRING_MAX_FAILURES - this.pairingState.failures,
@@ -233,14 +233,14 @@ class MuseBridge {
           this.pairing = null;
           this.resetPairingFailures();
           this.lastHeartbeat = now;
-          return send(res, 200, { ok: true, token });
+          return send(req, res, 200, { ok: true, token });
         }
         const token = (req.headers.authorization || "").replace(
           /^Bearer\s+/i,
           "",
         );
         if (!this.tokenHash || !safeEqual(hash(token), this.tokenHash))
-          return send(res, 401, { error: "auth_required" });
+          return send(req, res, 401, { error: "auth_required" });
         this.lastHeartbeat = Date.now();
         if (req.method === "POST" && url.pathname === "/muse/disconnect") {
           this.tokenHash = null;
@@ -253,13 +253,13 @@ class MuseBridge {
           return send(req, res, 200, { ok: true, paired: false });
         }
         if (url.pathname === "/muse/heartbeat")
-          return send(res, 200, {
+          return send(req, res, 200, {
             ok: true,
             paired: true,
             connectionState: "connected",
           });
         if (url.pathname === "/muse/status")
-          return send(res, 200, {
+          return send(req, res, 200, {
             ok: true,
             paired: true,
             connectionState: this.status(),
@@ -268,14 +268,14 @@ class MuseBridge {
           const rawSince = url.searchParams.get("since");
           const since = rawSince === null ? 0 : Number(rawSince);
           if (!Number.isSafeInteger(since) || since < 0)
-            return send(res, 400, { error: "invalid_since" });
+            return send(req, res, 400, { error: "invalid_since" });
           const messages = this.queue.filter((m) => m.id > since);
           const latestId = this.nextId - 1;
           const oldestId = this.queue[0]?.id ?? latestId + 1;
           const cursor = messages.length
             ? messages[messages.length - 1].id
             : Math.max(since, latestId);
-          return send(res, 200, {
+          return send(req, res, 200, {
             ok: true,
             queueEpoch: this.queueEpoch,
             messages,
@@ -287,8 +287,8 @@ class MuseBridge {
           });
         }
         if (url.pathname === "/muse/reply")
-          return send(res, 200, { ok: this.handleReply(body.id, body.text) });
-        return send(res, 404, { error: "not_found" });
+          return send(req, res, 200, { ok: this.handleReply(body.id, body.text) });
+        return send(req, res, 404, { error: "not_found" });
       });
     });
     const server = this.server;
