@@ -2884,10 +2884,6 @@ Object.assign(korean, {
   "Connection status": "연결 상태",
   "Waiting for Muse extension": "Muse 확장 프로그램 연결 대기 중",
   "Extension not connected": "확장 프로그램이 연결되지 않음",
-  "The official Muse extension is connected automatically.":
-    "공식 Muse 확장 프로그램이 자동으로 연결되었습니다.",
-  "Waiting for the official Muse extension to reconnect.":
-    "공식 Muse 확장 프로그램이 다시 연결되기를 기다리는 중입니다.",
   "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.":
     "Chrome에 공식 Muse 확장 프로그램을 설치하고 Muse에 로그인된 상태로 유지하세요. 자동으로 연결됩니다.",
   "The official extension connects securely to this PC.":
@@ -2909,10 +2905,6 @@ Object.assign(simplifiedChinese, {
   "Connection status": "连接状态",
   "Waiting for Muse extension": "正在等待 Muse 扩展程序连接",
   "Extension not connected": "扩展程序未连接",
-  "The official Muse extension is connected automatically.":
-    "官方 Muse 扩展程序已自动连接。",
-  "Waiting for the official Muse extension to reconnect.":
-    "正在等待官方 Muse 扩展程序重新连接。",
   "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.":
     "请在 Chrome 中保留官方 Muse 扩展程序并登录 Muse。它会自动连接。",
   "The official extension connects securely to this PC.":
@@ -2934,10 +2926,6 @@ Object.assign(traditionalChinese, {
   "Connection status": "連線狀態",
   "Waiting for Muse extension": "正在等待 Muse 擴充功能連線",
   "Extension not connected": "擴充功能尚未連線",
-  "The official Muse extension is connected automatically.":
-    "官方 Muse 擴充功能已自動連線。",
-  "Waiting for the official Muse extension to reconnect.":
-    "正在等待官方 Muse 擴充功能重新連線。",
   "Keep the official Muse extension installed and signed in to Muse in Chrome. It will connect automatically.":
     "請在 Chrome 中保留官方 Muse 擴充功能並登入 Muse。它會自動連線。",
   "The official extension connects securely to this PC.":
