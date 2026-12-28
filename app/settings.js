@@ -96,6 +96,8 @@ window.addEventListener("focus", () => {
 
 function aiLine() {
   if (!prefs.configured) return tr("Not set up yet");
+  if (prefs.provider === "muse")
+    return tr("Muse extension") + " · " + aiStatus();
   const name = modelName(prefs.model);
   return tr(serviceName(prefs.provider)) + (name ? ", " + name : "");
 }
