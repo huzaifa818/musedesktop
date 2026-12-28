@@ -5,22 +5,21 @@ const path = require("node:path");
 
 const root = path.join(__dirname, "..");
 const read = (name) => fs.readFileSync(path.join(root, name));
+const exists = (name) => fs.existsSync(path.join(root, name));
 
-test("the new Muse M artwork is the single source for app and website branding", () => {
+test("the supplied Muse M artwork is the canonical brand source", () => {
   const app = read("assets/icon.svg").toString("utf8");
-  const website = read("docs/icon.svg").toString("utf8");
-  const wallpapers = read("docs/wallpapers/icon.svg").toString("utf8");
-
-  assert.equal(website, app);
-  assert.equal(wallpapers, app);
-  assert.match(app, /#43C5EC/);
-  assert.match(app, /#167DE6/);
-  assert.match(app, /#064DC8/);
-  assert.match(app, /<path fill="#FFFFFF"/);
+  assert.match(app, /<title[^>]*>MuseDesktop<\/title>/);
+  assert.match(app, /#35c3e8/i);
+  assert.match(app, /#1478e7/i);
+  assert.match(app, /#0648cf/i);
+  assert.match(app, /fill="#fff"/i);
   assert.doesNotMatch(app, /#3844df|#b8ebff/i);
+  assert.equal(exists("docs/icon.svg"), false);
+  assert.equal(exists("docs/wallpapers/icon.svg"), false);
 });
 
-test("the Windows app, installer, taskbar and tray use the new icon family", () => {
+test("the Windows app, installer, taskbar and tray use generated Muse icon assets", () => {
   const pkg = JSON.parse(read("package.json").toString("utf8"));
   assert.equal(pkg.build.icon, "assets/icon.png");
   assert.equal(pkg.build.win.icon, "assets/icon.ico");
@@ -39,6 +38,6 @@ test("the Windows app, installer, taskbar and tray use the new icon family", () 
   assert.equal(ico.readUInt16LE(0), 0);
   assert.equal(ico.readUInt16LE(2), 1);
   assert.equal(ico.readUInt16LE(4), 7);
-  assert.equal(ico[6], 0); // 256-pixel frame is encoded as zero.
+  assert.equal(ico[6], 0);
   assert.equal(ico[7], 0);
 });
