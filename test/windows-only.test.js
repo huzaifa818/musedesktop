@@ -1,12 +1,10 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const path = require("node:path");
 
 const root = require("../package.json");
-const main = fs.readFileSync(
-  new URL("../app/main.js", import.meta.url),
-  "utf8",
-);
+const main = fs.readFileSync(path.join(__dirname, "../app/main.js"), "utf8");
 
 test("MuseDesktop 1.0.2 is packaged for Windows only", () => {
   assert.equal(root.version, "1.0.2");
