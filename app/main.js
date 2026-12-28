@@ -91,7 +91,7 @@ const { Subscription, Server } = require("./codex");
 const { OpenRouter, OpenRouterText, catalog } = require("./openrouter");
 const { OpenAI, Google } = require("./openai");
 const { TrustedRouter, trustedRouterModels } = require("./trustedrouter");
-const { Muse, MuseBridge } = require("./muse-provider"); const { isNativeHostLaunch, registerNativeHost, runNativeHost } = require("./native-host"); // Chrome/Edge launch this executable as the native-messaging host with the // extension origin as an argument; relay to the bridge instead of opening GUI. if (isNativeHostLaunch(process.argv)) {   runNativeHost();   return; }
+const { Muse, MuseBridge } = require("./muse-provider"); const { isNativeHostLaunch, registerNativeHost, runNativeHost } = require("./native-host"); if (isNativeHostLaunch(process.argv)) {   runNativeHost();   return; }
 const {
   takeProviderEnvironment,
   selectedProvider,
