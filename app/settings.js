@@ -446,7 +446,23 @@ const pages = {
           bridgeState(),
           prefs.museStatus === "connected" ? "ok" : "no",
         ),
-      prefs.provider === "muse" && connectionMessage, prefs.provider === "muse" && prefs.museBridgeDiagnostics && tip("Bridge 127.0.0.1:" + prefs.museBridgeDiagnostics.port + " · " + prefs.museBridgeDiagnostics.expectedOrigins.join(" · ") + " · " + (prefs.museBridgeDiagnostics.lastHandshake ? "Last handshake: " + prefs.museBridgeDiagnostics.lastHandshake.result + " from " + (prefs.museBridgeDiagnostics.lastHandshake.origin || "unknown origin") : "No handshake received yet — reload the bridge extension in Edge or Chrome.")),
+      prefs.provider === "muse" && connectionMessage,
+      prefs.provider === "muse" &&
+        prefs.museBridgeDiagnostics &&
+        tip(
+          "Bridge 127.0.0.1:" +
+            prefs.museBridgeDiagnostics.port +
+            " · " +
+            prefs.museBridgeDiagnostics.expectedOrigins.join(" · ") +
+            " · " +
+            (prefs.museBridgeDiagnostics.lastHandshake
+              ? "Last handshake: " +
+                prefs.museBridgeDiagnostics.lastHandshake.result +
+                " from " +
+                (prefs.museBridgeDiagnostics.lastHandshake.origin ||
+                  "unknown origin")
+              : "No handshake received yet — reload the bridge extension in Edge or Chrome."),
+        ),
       prefs.provider === "muse" && checkBridge,
       prefs.provider === "muse" &&
         tip(

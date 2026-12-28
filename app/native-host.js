@@ -25,7 +25,13 @@ const ALLOWED_PATHS = new Set([
 const MAX_MESSAGE_BYTES = 1024 * 1024;
 
 function originFromArgv(argv = []) {
-  return argv.find((arg) => BRIDGE_ORIGINS.some((origin) => arg === origin || arg === origin + "/"))?.replace(/\/$/, "") || null;
+  return (
+    argv
+      .find((arg) =>
+        BRIDGE_ORIGINS.some((origin) => arg === origin || arg === origin + "/"),
+      )
+      ?.replace(/\/$/, "") || null
+  );
 }
 
 function isNativeHostLaunch(argv = []) {
@@ -45,7 +51,8 @@ function createDecoder(onMessage) {
     buffer = Buffer.concat([buffer, chunk]);
     while (buffer.length >= 4) {
       const length = buffer.readUInt32LE(0);
-      if (length > MAX_MESSAGE_BYTES) throw new Error("native message too large");
+      if (length > MAX_MESSAGE_BYTES)
+        throw new Error("native message too large");
       if (buffer.length < 4 + length) return;
       const body = buffer.subarray(4, 4 + length);
       buffer = buffer.subarray(4 + length);
@@ -56,35 +63,64 @@ function createDecoder(onMessage) {
 
 async function relay(message, { origin, port = PORT, fetchImpl = fetch } = {}) {
   const id = message?.id ?? null;
-  if (!BRIDGE_ORIGINS.includes(origin)) return { id, status: 403, body: { error: "origin not allowed" } };
-  const pathname = String(message?.path || "").split("?")[0];  if (!ALLOWED_PATHS.has(pathname)) return { id, status: 404, body: { error: "path not allowed" } };
+  if (!BRIDGE_ORIGINS.includes(origin))
+    return { id, status: 403, body: { error: "origin not allowed" } };
+  const pathname = String(message?.path || "").split("?")[0];
+  if (!ALLOWED_PATHS.has(pathname))
+    return { id, status: 404, body: { error: "path not allowed" } };
   const method = message.method === "GET" ? "GET" : "POST";
   try {
-    const response = await fetchImpl(`http://127.0.0.1:${port}${message.path}`, {
-      method,
-      headers: {
-        origin,
-        "content-type": "application/json",
-        ...(message.token ? { authorization: `Bearer ${message.token}` } : {}),
+    const response = await fetchImpl(
+      `http://127.0.0.1:${port}${message.path}`,
+      {
+        method,
+        headers: {
+          origin,
+          "content-type": "application/json",
+          ...(message.token
+            ? { authorization: `Bearer ${message.token}` }
+            : {}),
+        },
+        ...(method === "POST"
+          ? { body: JSON.stringify(message.body ?? {}) }
+          : {}),
       },
-      ...(method === "POST" ? { body: JSON.stringify(message.body ?? {}) } : {}),
-    });
+    );
     const text = await response.text();
     let body = null;
-    try { body = text ? JSON.parse(text) : null; } catch { body = { error: text }; }
+    try {
+      body = text ? JSON.parse(text) : null;
+    } catch {
+      body = { error: text };
+    }
     return { id, status: response.status, body };
   } catch (error) {
-    return { id, status: 0, body: { error: `bridge unreachable: ${error.message}` } };
+    return {
+      id,
+      status: 0,
+      body: { error: `bridge unreachable: ${error.message}` },
+    };
   }
 }
 
-function runNativeHost({ input = process.stdin, output = process.stdout, argv = process.argv, port = PORT } = {}) {
+function runNativeHost({
+  input = process.stdin,
+  output = process.stdout,
+  argv = process.argv,
+  port = PORT,
+} = {}) {
   const origin = originFromArgv(argv);
   const decode = createDecoder((message) => {
-    relay(message, { origin, port }).then((response) => output.write(encodeMessage(response)));
+    relay(message, { origin, port }).then((response) =>
+      output.write(encodeMessage(response)),
+    );
   });
   input.on("data", (chunk) => {
-    try { decode(chunk); } catch { input.destroy(); }
+    try {
+      decode(chunk);
+    } catch {
+      input.destroy();
+    }
   });
 }
 
@@ -98,21 +134,48 @@ function hostManifest(exePath) {
   };
 }
 
-function nativeHostManifestPaths({ platform = process.platform, home = os.homedir(), manifestDir } = {}) {
-  if (platform === "win32") return [path.join(manifestDir, HOST_NAME + ".json")];
+function nativeHostManifestPaths({
+  platform = process.platform,
+  home = os.homedir(),
+  manifestDir,
+} = {}) {
+  if (platform === "win32")
+    return [path.join(manifestDir, HOST_NAME + ".json")];
   if (platform === "darwin") {
     return [
-      path.join(home, "Library/Application Support/Google/Chrome/NativeMessagingHosts", HOST_NAME + ".json"),
-      path.join(home, "Library/Application Support/Microsoft Edge/NativeMessagingHosts", HOST_NAME + ".json"),
+      path.join(
+        home,
+        "Library/Application Support/Google/Chrome/NativeMessagingHosts",
+        HOST_NAME + ".json",
+      ),
+      path.join(
+        home,
+        "Library/Application Support/Microsoft Edge/NativeMessagingHosts",
+        HOST_NAME + ".json",
+      ),
     ];
   }
   return [
-    path.join(home, ".config/google-chrome/NativeMessagingHosts", HOST_NAME + ".json"),
-    path.join(home, ".config/microsoft-edge/NativeMessagingHosts", HOST_NAME + ".json"),
+    path.join(
+      home,
+      ".config/google-chrome/NativeMessagingHosts",
+      HOST_NAME + ".json",
+    ),
+    path.join(
+      home,
+      ".config/microsoft-edge/NativeMessagingHosts",
+      HOST_NAME + ".json",
+    ),
   ];
 }
 
-async function registerNativeHost({ exePath, manifestDir, platform = process.platform, home, execFileImpl = execFile } = {}) {
+async function registerNativeHost({
+  exePath,
+  manifestDir,
+  platform = process.platform,
+  home,
+  execFileImpl = execFile,
+} = {}) {
   const manifest = JSON.stringify(hostManifest(exePath), null, 2);
   const paths = nativeHostManifestPaths({ platform, home, manifestDir });
   for (const file of paths) {
@@ -124,9 +187,18 @@ async function registerNativeHost({ exePath, manifestDir, platform = process.pla
       `HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\${HOST_NAME}`,
       `HKCU\\Software\\Microsoft\\Edge\\NativeMessagingHosts\\${HOST_NAME}`,
     ];
-    await Promise.all(keys.map((key) => new Promise((resolve, reject) => {
-      execFileImpl("reg", ["add", key, "/ve", "/t", "REG_SZ", "/d", paths[0], "/f"], (error) => error ? reject(error) : resolve());
-    })));
+    await Promise.all(
+      keys.map(
+        (key) =>
+          new Promise((resolve, reject) => {
+            execFileImpl(
+              "reg",
+              ["add", key, "/ve", "/t", "REG_SZ", "/d", paths[0], "/f"],
+              (error) => (error ? reject(error) : resolve()),
+            );
+          }),
+      ),
+    );
   }
   return paths;
 }
