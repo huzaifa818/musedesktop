@@ -936,7 +936,8 @@ function settings() {
     provider: connection,
     musePaired: Boolean(config.museTokenHash),
     museStatus:
-      museBridge?.status() || (config.museTokenHash ? "reconnecting" : "waiting"),
+      museBridge?.status() ||
+      (config.museTokenHash ? "reconnecting" : "waiting"),
     museBridgeError: museBridge?.serverError?.code || "",
     configured: configured(),
     model: modelSettings(config, providerEnv)[connection] || chosen,
