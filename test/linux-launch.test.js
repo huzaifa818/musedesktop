@@ -191,6 +191,7 @@ function sourceArgs(script, env, platform = "linux") {
     "node:os": { tmpdir: () => "/tmp" },
     "node:path": require("node:path"),
     "../app/gnome": require("../app/gnome"),
+    "./assets": {},
     // It has to be there before the app starts.
     "./windows-helper": { build: () => assert.equal(calls.length, 0) },
     electron: "/fake/electron",

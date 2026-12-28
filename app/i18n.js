@@ -2880,8 +2880,8 @@ Object.assign(korean, {
   "No pairing code generated.": "페어링 코드가 생성되지 않았습니다.",
   "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.":
     "6자리 코드를 생성한 다음 기존 Muse 확장 프로그램의 페어링 페이지를 열어 입력하세요.",
-  "Generate a six-digit code and enter it in the existing Muse extension pairing page.":
-    "6자리 코드를 생성한 다음 기존 Muse 확장 프로그램의 페어링 페이지에 입력하세요.",
+  "Create a six-digit code and enter it in the existing Muse extension pairing page.":
+    "6자리 코드를 만들어 기존 Muse 확장 프로그램의 페어링 페이지에 입력하세요.",
   "Generate pairing code": "페어링 코드 생성",
   "Generating…": "생성 중…",
   "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.":
@@ -2910,8 +2910,8 @@ Object.assign(simplifiedChinese, {
   "No pairing code generated.": "尚未生成配对码。",
   "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.":
     "生成六位代码后，打开现有 Muse 扩展程序的配对页面并输入代码。",
-  "Generate a six-digit code and enter it in the existing Muse extension pairing page.":
-    "生成六位代码，然后在现有 Muse 扩展程序的配对页面中输入。",
+  "Create a six-digit code and enter it in the existing Muse extension pairing page.":
+    "创建六位代码，并在现有 Muse 扩展程序的配对页面中输入代码。",
   "Generate pairing code": "生成配对码",
   "Generating…": "正在生成…",
   "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.":
@@ -2940,8 +2940,8 @@ Object.assign(traditionalChinese, {
   "No pairing code generated.": "尚未產生配對碼。",
   "Generate a six-digit code, open the existing Muse extension pairing page, and enter it there.":
     "產生六位數代碼後，開啟現有 Muse 擴充功能的配對頁面並輸入代碼。",
-  "Generate a six-digit code and enter it in the existing Muse extension pairing page.":
-    "產生六位數代碼，然後在現有 Muse 擴充功能的配對頁面中輸入。",
+  "Create a six-digit code and enter it in the existing Muse extension pairing page.":
+    "建立六位數代碼，並在現有 Muse 擴充功能的配對頁面中輸入代碼。",
   "Generate pairing code": "產生配對碼",
   "Generating…": "產生中…",
   "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.":
