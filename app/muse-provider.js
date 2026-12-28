@@ -139,6 +139,8 @@ class MuseBridge {
           this.tokenHash = hash(token);
           this.onTokenHash?.(this.tokenHash);
           this.lastHeartbeat = Date.now();
+          for (const id of this.waiters.keys())
+            this.handleReply(id, "Muse extension reconnected. Please retry the interrupted request.");
           this.queue = [];
           this.queueEpoch = crypto.randomUUID();
           this.nextId = 1;
