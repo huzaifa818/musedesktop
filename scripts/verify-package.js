@@ -52,6 +52,11 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
     throw Error(
       "Unexpected package contents: " + (extra || "missing app/main.js"),
     );
+  if (
+    electronPlatformName === "win32" &&
+    !entries.includes("/assets/icon.ico")
+  )
+    throw Error("The Windows app must include the MuseDesktop ICO artwork.");
   const buildTool = entries.find((s) =>
     /\/node_modules\/(?:@electron\/asar|electron-builder|electron-winstaller|glob)\/package\.json$/.test(
       s,
