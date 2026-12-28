@@ -29,7 +29,6 @@ MuseDesktop can click and type in apps with your desktop permissions. A model ca
 
 | Connection | What gets sent and where |
 | --- | --- |
-| Muse browser extension | Request text, selected screenshots and the text reply travel between MuseDesktop and the Chrome extension over IPv4 loopback at `127.0.0.1:8766`. The extension does not read website cookies, passwords or account tokens. The current popup is a manual text relay, not a website login or page-injection integration. |
 | Built-in commands | No model call. Screenshots replace the clipboard contents. Recordings go to local files. Clipboard managers and sync services may keep copies. Stop any live session first if you want to end sharing. |
 | Ollama or MonstarX Studio | Text and screenshots go to the selected local vision server. For speech, Whisper receives command audio on this computer. An exact built-in transcript runs locally without a vision call. Whisper can mishear commands. |
 | MiniCPM Live | While listening, one second of audio and a screen image at a time go to Studio’s local MiniCPM server. Replies are text only. The server writes temporary media on disk. A crash or forced exit may leave files behind. |
