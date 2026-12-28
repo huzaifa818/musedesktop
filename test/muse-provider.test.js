@@ -222,75 +222,69 @@ test("an already-cancelled request is never added to the extension queue", async
 });
 
 
-test(
-  "Muse bridge CORS is restricted to the existing official extension",
-  async (t) => {
-    const bridge = new MuseBridge();
-    const running = await startBridge(bridge);
-    t.after(running.close);
+test("Muse bridge CORS is restricted to the existing official extension", async (t) => {
+  const bridge = new MuseBridge();
+  const running = await startBridge(bridge);
+  t.after(running.close);
 
-    const allowed = await fetch(running.url + "/muse/status", {
-      method: "OPTIONS",
-      headers: {
-        origin: "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
-        "access-control-request-method": "POST",
-        "access-control-request-headers": "authorization,content-type",
-      },
-    });
-    assert.equal(allowed.status, 204);
-    assert.equal(
-      allowed.headers.get("access-control-allow-origin"),
-      "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
-    );
-    assert.match(
-      allowed.headers.get("access-control-allow-headers"),
-      /authorization/i,
-    );
+  const allowed = await fetch(running.url + "/muse/status", {
+    method: "OPTIONS",
+    headers: {
+      origin: "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
+      "access-control-request-method": "POST",
+      "access-control-request-headers": "authorization,content-type",
+    },
+  });
+  assert.equal(allowed.status, 204);
+  assert.equal(
+    allowed.headers.get("access-control-allow-origin"),
+    "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
+  );
+  assert.match(
+    allowed.headers.get("access-control-allow-headers"),
+    /authorization/i,
+  );
 
-    const rejected = await fetch(running.url + "/muse/status", {
-      headers: { origin: "https://untrusted.example" },
-    });
-    assert.equal(rejected.status, 403);
-    assert.equal((await rejected.json()).error, "origin_not_allowed");
-  },
-);
+  const rejected = await fetch(running.url + "/muse/status", {
+    headers: { origin: "https://untrusted.example" },
+  });
+  assert.equal(rejected.status, 403);
+  assert.equal((await rejected.json()).error, "origin_not_allowed");
+});
 
-test(
-  "Muse bridge disconnect revokes the extension token and releases pending tasks",
-  async (t) => {
-    let savedTokenHash;
-    const bridge = new MuseBridge({
-      onTokenHash: (value) => {
-        savedTokenHash = value;
-      },
-    });
-    const running = await startBridge(bridge);
-    t.after(running.close);
+test("Muse bridge disconnect revokes the extension token and releases pending tasks", async (t) => {
+  let savedTokenHash;
+  const bridge = new MuseBridge({
+    onTokenHash: (value) => {
+      savedTokenHash = value;
+    },
+  });
+  const running = await startBridge(bridge);
+  t.after(running.close);
 
-    const code = bridge.startPairing();
-    const paired = await confirmPairing(running.url, code);
-    assert.equal(paired.status, 200);
-    const token = paired.body.token;
-    assert.equal(typeof savedTokenHash, "string");
+  const code = bridge.startPairing();
+  const paired = await confirmPairing(running.url, code);
+  assert.equal(paired.status, 200);
+  const token = paired.body.token;
+  assert.equal(typeof savedTokenHash, "string");
 
-    const pending = bridge.ask("Open the browser");
-    const disconnect = await fetch(running.url + "/muse/disconnect", {
-      method: "POST",
-      headers: {
-        authorization: "Bearer " + token,
-        "content-type": "application/json",
-      },
-      body: "{}",
-    });
-    assert.equal(disconnect.status, 200);
-    assert.equal((await disconnect.json()).paired, false);
-    assert.equal(savedTokenHash, null);
-    assert.equal(await pending, "Muse extension disconnected.");
-    assert.equal(bridge.paired(), false);
+  const pending = bridge.ask("Open the browser");
+  const disconnect = await fetch(running.url + "/muse/disconnect", {
+    method: "POST",
+    headers: {
+      authorization: "Bearer " + token,
+      "content-type": "application/json",
+    },
+    body: "{}",
+  });
+  assert.equal(disconnect.status, 200);
+  assert.equal((await disconnect.json()).paired, false);
+  assert.equal(savedTokenHash, null);
+  assert.equal(await pending, "Muse extension disconnected.");
+  assert.equal(bridge.paired(), false);
 
-    const staleToken = await fetch(running.url + "/muse/status", {
-      headers: { authorization: "Bearer " + token },
-    });
-    assert.equal(staleToken.status, 401);
-  },
-);
+  const staleToken = await fetch(running.url + "/muse/status", {
+    headers: { authorization: "Bearer " + token },
+  });
+  assert.equal(staleToken.status, 401);
+});
