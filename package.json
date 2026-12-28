@@ -108,7 +108,11 @@
     "afterPack": "./scripts/verify-package.js",
     "artifactName": "MuseDesktop-${version}-win-${arch}.${ext}",
     "extraResources": [
-      "LICENSE"
+      "LICENSE",
+      {
+        "from": "extension",
+        "to": "extension"
+      }
     ],
     "compression": "normal",
     "nsis": {
