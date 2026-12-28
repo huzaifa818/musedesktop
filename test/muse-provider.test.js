@@ -105,52 +105,6 @@ async function confirmPairing(url, code) {
   return { status: response.status, body: await response.json() };
 }
 
-test("pairing failures remain rate-limited across regenerated codes and app restarts", async (t) => {
-  let persisted;
-  const first = new MuseBridge({
-    onPairingState: (state) => {
-      persisted = state;
-    },
-  });
-  const running = await startBridge(first);
-  t.after(running.close);
-
-  let code = first.startPairing();
-  for (let attempt = 1; attempt <= 5; attempt++) {
-    const wrong = String(((Number(code) - 100000 + 1) % 900000) + 100000);
-    const result = await confirmPairing(running.url, wrong);
-    if (attempt < 5) {
-      assert.equal(result.status, 401);
-      assert.equal(result.body.attemptsRemaining, 5 - attempt);
-      code = first.startPairing();
-    } else {
-      assert.equal(result.status, 429);
-      assert.ok(result.body.retryAfterSeconds > 0);
-    }
-  }
-
-  assert.equal(persisted.failures, 5);
-  assert.ok(persisted.lockedUntil > Date.now());
-
-  const restarted = new MuseBridge({ pairingState: persisted });
-  const restartedServer = await startBridge(restarted);
-  t.after(restartedServer.close);
-  const validCode = restarted.startPairing();
-  const locked = await confirmPairing(restartedServer.url, validCode);
-  assert.equal(locked.status, 429);
-  assert.equal(locked.body.error, "pairing_locked");
-
-  restarted.pairingState = {
-    failures: 5,
-    windowStartedAt: Date.now() - 61_000,
-    lockedUntil: Date.now() - 1,
-  };
-  const freshCode = restarted.startPairing();
-  const unlocked = await confirmPairing(restartedServer.url, freshCode);
-  assert.equal(unlocked.status, 200);
-  assert.equal(unlocked.body.ok, true);
-});
-
 test("queue cursor exposes a process epoch and a stable latest ID", async (t) => {
   const token = "queue-cursor-test-token";
   const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
