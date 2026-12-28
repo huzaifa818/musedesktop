@@ -4,12 +4,26 @@ const { execFileSync } = require("node:child_process");
 const {
   takeProviderEnvironment,
   availableKey,
+  selectedProvider,
   modelSettings,
   readKey,
   credentials,
   saveConfig,
   forgetKey,
 } = require("../app/providers");
+
+test("a fresh install stays on Muse even when unrelated API keys are present", () => {
+  assert.equal(selectedProvider({}), "muse");
+  assert.equal(selectedProvider({ provider: "muse" }), "muse");
+  assert.equal(selectedProvider({ provider: "codex" }), "codex");
+  assert.equal(selectedProvider({ provider: "openrouter" }), "openrouter");
+  // Keys remain available for a deliberate switch; they never select an AI
+  // behind the user's back.
+  assert.equal(
+    availableKey({}, { OPENAI_API_KEY: "synthetic", GEMINI_API_KEY: "synthetic" }),
+    "gemini",
+  );
+});
 
 test("provider settings survive isolation without exposing values to the UI", () => {
   const env = {
