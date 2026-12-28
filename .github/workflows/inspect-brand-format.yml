@@ -1,0 +1,25 @@
+name: Inspect brand formatting
+
+on:
+  push:
+    branches:
+      - fix/muse-bridge-text-only-windows-v1.0.2
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Print exact formatting diff
+        shell: pwsh
+        run: |
+          npx prettier --write app/i18n.js scripts/assets.js scripts/verify-package.js
+          git diff -- app/i18n.js scripts/assets.js scripts/verify-package.js
