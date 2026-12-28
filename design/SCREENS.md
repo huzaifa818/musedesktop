@@ -395,7 +395,7 @@
 
 ### Switch AI
 
-`settings-switch` · The same four ways as setup.
+`settings-switch` · Offers the Muse local bridge alongside the account, local model, API key and server choices. Selecting Muse reveals pairing status and a six-digit pairing code.
 
 <img src="screens/settings-switch.jpg" width="500" alt="Switch AI" />
 
