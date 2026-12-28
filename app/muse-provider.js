@@ -287,14 +287,18 @@ function parseActions(reply) {
     return { text, actions: [] };
   }
 }
-const detectLanguage = (text) =>
-  /\b(karo|banao|kholo|mujhe|mera|desktop par|nahi|haan)\b/i.test(String(text))
+const detectLanguage = (text) => {
+  const value = String(text);
+  if (/[\u0600-\u06FF]/u.test(value)) return "ur";
+  return /\b(karo|kar do|krdo|banao|kholo|mujhe|mera|meri|mere|desktop par|nahi|nahin|haan|hai|hain|hy|karna|krna|chahiye|batao|btao|dikhao|kya|kaise|kahan|theek|acha|yar|yr)\b/i.test(value)
     ? "roman-urdu"
     : "en";
-
+};
 const instructions = [
   "You are Muse inside MuseDesktop, controlling this Windows desktop.",
-  "Reply in the same language as the request: Roman Urdu for Roman Urdu, English for English.",
+  "Answer in text only. Never speak, play generated audio, create voice replies or send voice notes.",
+  "Use the same language and writing system as the user’s latest request: English, Urdu script, or Roman Urdu.",
+  "Do not turn a question into an action. Only perform actions the user actually requested.",
   "To act, include exactly one fenced block:",
   "```musedesktop-actions",
   '[{"action":"open","text":"chrome","effect":"none"}]',
@@ -394,8 +398,14 @@ class Muse {
           image = null;
         }
         if (turn.signal.aborted) return;
+        const languageRule = {
+          en: "For this request, reply in English.",
+          ur: "For this request, use natural Urdu in Urdu script.",
+          "roman-urdu": "For this request, use natural Roman Urdu, not Urdu script.",
+        }[detectLanguage(text)];
         const prompt = [
           instructions,
+          languageRule,
           this.preferences || "",
           "Request: " + text,
           note ? "Previous result: " + note : "",
