@@ -428,13 +428,12 @@ const pages = {
       }
     });
     const chooseMuse = quietly(async () => {
-      if (await connect("muse", "muse-extension"))
-        await sky.invoke("openMuseExtension");
+      await connect("muse", "muse-extension");
     });
     return [
       opens(
         tr("Muse extension"),
-        tr("Connect through the Muse extension already installed in Chrome. No second extension is needed."),
+        tr("Use the Muse extension already installed in Chrome. No second extension is needed."),
         chooseMuse,
         { value: tr(prefs.provider === "muse" ? "Selected" : "Connect") },
       ),
@@ -450,11 +449,7 @@ const pages = {
       prefs.provider === "muse" && pairingMessage,
       prefs.provider === "muse" && two(generatePairing, checkBridge),
       prefs.provider === "muse" &&
-        btn("sec", tr("Open Muse extension"), () =>
-          sky.invoke("openMuseExtension").catch(fail),
-        ),
-      prefs.provider === "muse" &&
-        tip(tr("This uses the Muse extension already installed in Chrome and its existing Muse sign-in. Muse cookies and passwords are never copied to MuseDesktop.")),
+        tip(tr("In Chrome, right-click the Muse extension icon and choose Connect MuseDesktop. This uses your existing Muse sign-in. Cookies and passwords are never copied.")),
       opens("Codex", tr("Uses the plan you already have"), setup("codex")),
       opens(
         tr("On {computer}", { computer: here() }),
