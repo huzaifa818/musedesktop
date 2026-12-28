@@ -159,8 +159,6 @@ class MuseBridge {
     if (this.server) return this.server;
     this.serverError = null;
     const extensionOrigins = new Set([
-      "chrome-extension://peepoimgofiaeppbeoipiemipdgfofhf",
-      "chrome-extension://caidcaemelnpopmfhimlhcnnhahccjmd",
       "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
     ]);
     const send = (req, res, code, body) => {
