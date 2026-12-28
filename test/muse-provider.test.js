@@ -6,10 +6,9 @@ const {
   detectLanguage,
 } = require("../app/muse-provider");
 const { reviewLevel } = require("../app/providers");
-test("muse bridge pairing and reply", async () => {
+test("muse bridge queues and resolves text replies", async () => {
   const b = new MuseBridge();
-  const code = b.startPairing();
-  assert.match(code, /^\d{6}$/);
+  assert.equal(b.paired(), false);
   const p = b.ask("Desktop par Test folder banao");
   assert.equal(b.queue[0].kind, "chat");
   b.handleReply(b.queue[0].id, "Done");
@@ -134,6 +133,18 @@ test("automatic connection requires the official extension origin", async (t) =>
   assert.equal((await status.json()).connectionState, "connected");
 });
 
+async function autoConnect(url) {
+  const response = await fetch(url + "/pair/auto", {
+    method: "POST",
+    headers: {
+      origin: "chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd",
+      "content-type": "application/json",
+    },
+    body: "{}",
+  });
+  return { status: response.status, body: await response.json() };
+}
+
 test("queue cursor exposes a process epoch and a stable latest ID", async (t) => {
   const token = "queue-cursor-test-token";
   const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
@@ -252,8 +263,7 @@ test("Muse bridge disconnect revokes the extension token and releases pending ta
   const running = await startBridge(bridge);
   t.after(running.close);
 
-  const code = bridge.startPairing();
-  const paired = await confirmPairing(running.url, code);
+  const paired = await autoConnect(running.url);
   assert.equal(paired.status, 200);
   const token = paired.body.token;
   assert.equal(typeof savedTokenHash, "string");
