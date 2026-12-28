@@ -421,22 +421,23 @@ const pages = {
       "pri",
       tr("Generate pairing code"),
       async () => {
-      if (generatePairing.disabled) return;
-      generatePairing.disabled = true;
-      code.textContent = tr("Generating…");
-      try {
-        const result = await sky.invoke("musePair");
-        code.textContent = result.code;
-        pairingMessage.textContent = tr(
-          "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.",
-        );
-      } catch (error) {
-        code.textContent = tr("No pairing code available.");
-        pairingMessage.textContent = tr(reason(error));
-      } finally {
-        generatePairing.disabled = false;
-      }
-    });
+        if (generatePairing.disabled) return;
+        generatePairing.disabled = true;
+        code.textContent = tr("Generating…");
+        try {
+          const result = await sky.invoke("musePair");
+          code.textContent = result.code;
+          pairingMessage.textContent = tr(
+            "Open the existing Muse extension pairing page and enter this code. It expires in five minutes.",
+          );
+        } catch (error) {
+          code.textContent = tr("No pairing code available.");
+          pairingMessage.textContent = tr(reason(error));
+        } finally {
+          generatePairing.disabled = false;
+        }
+      },
+    );
     const checkBridge = btn("sec", tr("Check connection"), async () => {
       try {
         applyPrefs(await sky.invoke("settings"));
