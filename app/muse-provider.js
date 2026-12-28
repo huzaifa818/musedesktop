@@ -21,7 +21,6 @@ class MuseBridge {
     this.queue = [];
     this.queueEpoch = crypto.randomUUID();
     this.waiters = new Map();
-    this.pairing = null;
     this.tokenHash = tokenHash;
     this.onTokenHash = onTokenHash;
     this.lastHeartbeat = 0;
@@ -140,11 +139,18 @@ class MuseBridge {
           this.onTokenHash?.(this.tokenHash);
           this.lastHeartbeat = Date.now();
           for (const id of this.waiters.keys())
-            this.handleReply(id, "Muse extension reconnected. Please retry the interrupted request.");
+            this.handleReply(
+              id,
+              "Muse extension reconnected. Please retry the interrupted request.",
+            );
           this.queue = [];
           this.queueEpoch = crypto.randomUUID();
           this.nextId = 1;
-          return send(req, res, 200, { ok: true, token, connectionState: "connected" });
+          return send(req, res, 200, {
+            ok: true,
+            token,
+            connectionState: "connected",
+          });
         }
         const token = (req.headers.authorization || "").replace(
           /^Bearer\s+/i,
@@ -362,7 +368,9 @@ class Muse {
             : "The local extension bridge could not start. Restart MuseDesktop and try again.",
         );
       if (!this.bridge.paired())
-        throw Error("Muse extension is not connected. Open or restart the official Muse extension in Chrome.");
+        throw Error(
+          "Muse extension is not connected. Open or restart the official Muse extension in Chrome.",
+        );
       const view = new View(this);
       let note = "";
       for (let round = 0; round < maxRounds; round++) {
